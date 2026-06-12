@@ -25,6 +25,47 @@ function rehypeTableWrap() {
   };
 }
 
+// Gives every h2/h3 a stable, slug-based id so sections can be deep-linked
+// (#10 Copy-Link pro Sektion) and listed in the TOC (#09). Dependency-free:
+// gathers the heading text, slugifies it (umlaut-safe) and dedupes per page.
+function rehypeHeadingIds() {
+  const slugify = (text) =>
+    text
+      .toLowerCase()
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/&/g, ' und ')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  const textOf = (node) => {
+    if (node.type === 'text') return node.value;
+    if (node.children) return node.children.map(textOf).join('');
+    return '';
+  };
+
+  return (tree) => {
+    const seen = new Map();
+    const walk = (node) => {
+      if (!node.children) return;
+      for (const child of node.children) {
+        if (
+          child.type === 'element' &&
+          (child.tagName === 'h2' || child.tagName === 'h3') &&
+          !(child.properties && child.properties.id)
+        ) {
+          let slug = slugify(textOf(child)) || 'abschnitt';
+          const n = seen.get(slug) ?? 0;
+          seen.set(slug, n + 1);
+          if (n > 0) slug = `${slug}-${n}`;
+          child.properties = { ...(child.properties || {}), id: slug };
+        }
+        walk(child);
+      }
+    };
+    walk(tree);
+  };
+}
+
 // GitHub Pages: served at https://juliankartte.github.io/AI-News/
 // -> site = origin, base = repo subpath. import.meta.env.BASE_URL becomes "/AI-News/".
 export default defineConfig({
@@ -33,6 +74,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   markdown: {
-    rehypePlugins: [rehypeTableWrap],
+    rehypePlugins: [rehypeHeadingIds, rehypeTableWrap],
   },
 });
