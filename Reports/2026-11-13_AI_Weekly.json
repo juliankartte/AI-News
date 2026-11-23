@@ -1,0 +1,307 @@
+{
+  "date": "2026-11-13",
+  "period": "2026-11-06/2026-11-13",
+  "executive_summary": {
+    "intro": "Die Woche vom 6. bis 13. November 2026 war geprägt von einer Modell-Release-Welle bei Anthropic und Google, einer milliardenschweren Finanzierungsrunde für OpenAI, dem überraschenden Rücktritt von Nvidia-CEO Jensen Huang sowie einer breiten internationalen KI-Sicherheitserklärung.",
+    "highlights": [
+      "Modelle: Anthropic veröffentlichte Claude Fable 5.2 und Mythos 5.2, Google brachte mit Gemini 4 Carbon, Gemini 4 Hydrogen und Gemini Robotics 2.5 gleich drei neue Modelle heraus.",
+      "Azure: Microsoft Foundry nahm Claude Fable/Mythos 5.2, neue GPT-6-Modelle für Content Understanding sowie das offene Kimi K3.1 Pro in den Modellkatalog auf.",
+      "Finanzierung: OpenAI meldete laut Bloomberg eine erste Tranche von rund 11 Milliarden US-Dollar bei einer Bewertung von 1,25 Billionen US-Dollar.",
+      "Personalie: Nvidia-CEO Jensen Huang trat nach einer Board-Untersuchung fristlos zurück, CFO Colette Kress übernimmt interimistisch.",
+      "Governance: Sechs Staaten und zehn KI-Unternehmen unterzeichneten in Ottawa eine gemeinsame Erklärung zu Frontier-Modell-Sicherheit und Risikobewertung."
+    ]
+  },
+  "models": {
+    "summary": "Die Woche wurde von Google dominiert, das mit Gemini 4 Carbon, Gemini 4 Hydrogen und Gemini Robotics 2.5 gleich drei neue Modelle veröffentlichte, während Anthropic mit Claude Fable 5.2 und Mythos 5.2 nachzog; von OpenAI, Meta, Mistral und xAI gab es im Berichtszeitraum keine primärquellenbestätigten neuen Modell-Releases.",
+    "items": [
+      {
+        "name": "Claude Fable 5.2 / Claude Mythos 5.2",
+        "provider": "Anthropic",
+        "type": "Frontier-LLM (Text/Code/Reasoning)",
+        "context": "API: claude-fable-5-2",
+        "highlight": "Veröffentlicht am 9. November 2026: Fable 5.2 (für alle Nutzer, mit Cyber-/Bio-Schutzmaßnahmen) und Mythos 5.2 (ohne diese Schutzmaßnahmen, nur für verifizierte Organisationen) sind dasselbe zugrundeliegende Modell. Preis: 8 $/Mio. Input- und 40 $/Mio. Output-Token im Standardmodus, 16 $/80 $ im bis zu 2,5x schnelleren Fast-Mode. Benchmarks: FrontierCode 2.0 49,1% (Fable 5.2) vs. 32,4% (Fable 5.1); FrontierSWE v2 69,9% vs. 56,3%; Humanity's Last Exam mit Tools 74,2% vs. 65,6%. Mythos 5.2 erreicht bei CVE-Rediscovery 89,6% (vs. 78,3% Mythos 5.1). Rund 55% weniger Safety-Classifier-Blocks als 5.1. Verfügbar auf AWS, Google Cloud, Microsoft Azure.",
+        "relevance": "high",
+        "sources": [{"label": "Anthropic News: Introducing Claude Fable 5.2 and Claude Mythos 5.2", "url": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2"}]
+      },
+      {
+        "name": "Gemini 4 Carbon",
+        "provider": "Google DeepMind",
+        "type": "Frontier-LLM (Reasoning/Agentisch/Cybersecurity)",
+        "highlight": "Am 10. November 2026 veröffentlicht als Googles stärkstes Modell für Cybersicherheit und lang laufende Agenten-Aufgaben, Nachfolger von Gemini 4 Argon. Rang 1 auf CursorBench 4.0, Perplexitys WANDR und Zapiers AutomationBench bei über 2x geringeren Kosten als das nächstbeste externe Modell. Blockierte 99% der Angriffspfade eines adaptiven Red-Teaming-Agenten; 0% Erfolgsquote bei Gray Swans Indirect-Prompt-Injection-Test. Einführungspreis bis 30. November 2026: 2 $/Mio. Input- und 10 $/Mio. Output-Token (danach 4 $/20 $).",
+        "relevance": "high",
+        "sources": [{"label": "Google Blog: Gemini 4 Carbon is now available", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"}]
+      },
+      {
+        "name": "Gemini 4 Hydrogen",
+        "provider": "Google DeepMind",
+        "type": "Effizientes LLM (Coding/Agentisch)",
+        "context": "1 Mio. Token Kontextfenster",
+        "highlight": "Globaler Rollout ab 12. November 2026 als schnelles, günstiges Modell unterhalb der Frontier-Modelle, mit vier Reasoning-Stufen (low/medium/high/xhigh). Preis: 1,50 $/Mio. Input, 7,50 $/Mio. Output über das volle 1-Mio.-Token-Kontextfenster. Artificial-Analysis-Intelligence-Index 51 (high) bzw. 54 (xhigh) vs. 50 für Argon; ca. 2,5x schneller als Gemini 3.8 Flash. Terminal-Bench 4.1: 57% vs. 18,2% für 3.8 Flash. Overreach bei agentischen Aufgaben um bis zu 81% reduziert.",
+        "relevance": "high",
+        "sources": [{"label": "Google Blog: Introducing Gemini 4 Hydrogen", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"}]
+      },
+      {
+        "name": "Gemini Robotics 2.5",
+        "provider": "Google DeepMind",
+        "type": "Multimodales Vision-Language-Action-Modell (Robotik)",
+        "highlight": "Veröffentlicht am 10. November 2026, getestet an über 200 Aufgaben (z.B. mit Zange servieren, Schleife binden). Erfolgsrate 30–100% höher und Aufgaben 20–30% schneller als bei der Vorgängerbasis. Im Mercedes-Benz-Proof-of-Concept erreichte Apptroniks Apollo-2-Humanoid beim Kommissionieren von Autoteilen 96% Erfolgsquote. Neues Open-Source-Sicherheits-Benchmark ASIMOV-Jailbreak veröffentlicht; Gemini 4 Argon erzielte 99,5% Jailbreak-Resistenz. Rollout bislang nur an Robotik-Partner (Agile, Apptronik, Mercedes-Benz).",
+        "relevance": "medium",
+        "sources": [{"label": "Google DeepMind Blog: Gemini Robotics 2.5 accelerates real-world physical intelligence", "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"}]
+      },
+      {
+        "name": "AlphaProof Code",
+        "provider": "Google DeepMind",
+        "type": "Agentisches Framework für formale Code-Verifikation",
+        "highlight": "Am 10. November 2026 vorgestelltes Multi-Agenten-Framework, das von Gemini-4-Carbon-Agenten generierte formale Beweise durch den Beweisassistenten Lean prüfen lässt. Erstmals wurde Signals Protokoll-Implementierung in vier Wochen formal verifiziert, was Expertenteams sonst Jahre kostet. Agenten erzeugten über sechs Millionen Zeilen Lean-Code; rund 1% wurde für menschliche Prüfung markiert. Verifikationsartefakte sind open-source verfügbar.",
+        "relevance": "medium",
+        "sources": [{"label": "Google DeepMind Blog: Introducing AlphaProof Code", "url": "https://deepmind.google/blog/introducing-alphaproof-code/"}]
+      },
+      {
+        "name": "AlphaGenome 2",
+        "provider": "Google DeepMind",
+        "type": "Spezialisiertes Forschungsmodell (Genomik)",
+        "highlight": "Am 11. November 2026 vorgestelltes DNA-Sequenzmodell mit Einzelzell-Auflösung statt Gewebe-Durchschnitt, trainiert auf über 107 Millionen Einzelzellprofilen aus 68 Geweben. Identifiziert fast doppelt so viele expressionsverändernde Varianten wie der bisherige State of the Art. Verfügbar für nicht-kommerzielle Forschung über die AlphaGenome-API; kommerzieller Zugang in privater Vorschau.",
+        "relevance": "low",
+        "sources": [{"label": "Google DeepMind Blog: AlphaGenome 2", "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/"}]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "Die Woche brachte vor allem Release-Wellen bei AI-Coding-Assistenten (GitHub Copilot, Claude Code, Cursor) sowie ein neues LangChain-Major-Release; bei MCP selbst gab es keine neue Spezifikation, aber mit Hintergrund-Tasks in Claude Code eine konkrete Tooling-Erweiterung.",
+    "items": [
+      {
+        "name": "LangChain 1.5.0 und langchain-core 1.8.0",
+        "release": "langchain 1.5.0 / langchain-core 1.8.0",
+        "date": "2026-11-11",
+        "relevance": "high",
+        "description": "Veröffentlicht am 11. November 2026, zusammen mit langchain-core 1.8.0 und dem neuen Paket langchain-typesafe 0.1.0. Python 3.10 wird nicht mehr unterstützt, Mindestvoraussetzung ist Python 3.11. Neu: Model-Router-Middleware (Beta) sowie ein 'Auto Mode' für Middleware, der automatisch zwischen Modellen wählt. langchain-typesafe führt einen TypeSafeClassifier als Entscheidungsmodell ein.",
+        "sources": [{"label": "LangChain Python Changelog", "url": "https://docs.langchain.com/oss/python/releases/changelog/index.html"}]
+      },
+      {
+        "name": "Claude Code 2.1.319: Hintergrund-Ausführung für lang laufende MCP-Tool-Calls",
+        "release": "Claude Code v2.1.319",
+        "date": "2026-11-06",
+        "relevance": "high",
+        "description": "Führt MCP Task Support ein: lang laufende MCP-Tool-Aufrufe können jetzt in den Hintergrund verschoben werden, statt die Session zu blockieren. Zusätzlich neu: permissions.denyInsteadOfPrompting, CLAUDE_CODE_DISABLE_FEATURE_FLAGS sowie der Befehl /claude-api latency-optimize. Insgesamt wurden 90 Bugfixes ausgeliefert.",
+        "sources": [{"label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog"}]
+      },
+      {
+        "name": "Claude Fable 5.2: GA in Claude Code und GitHub Copilot",
+        "release": "claude-fable-5-2",
+        "date": "2026-11-09",
+        "relevance": "high",
+        "description": "In Claude Code (v2.1.321) ist Fable 5.2 ab sofort das neue Standard-Fable-Modell, mit 1-Mio.-Token-Kontextfenster und Preisen von 8 $/40 $ pro Mio. Input-/Output-Tokens. Parallel in GitHub Copilot (Pro+, Max, Business, Enterprise) ausgerollt, u.a. in VS Code, Visual Studio, Copilot CLI, JetBrains, Xcode und Eclipse; laut GitHub löst es in frühen Tests mehr Aufgaben bei weniger Tool-Calls als Fable 5.1.",
+        "sources": [
+          {"label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog"},
+          {"label": "GitHub Changelog: Claude Fable 5.2 in GitHub Copilot", "url": "https://github.blog/changelog/2026-11-09-claude-fable-5-2-in-github-copilot/"}
+        ]
+      },
+      {
+        "name": "GitHub Copilot Weekly Release (Woche vom 2. November)",
+        "date": "2026-11-06",
+        "relevance": "high",
+        "description": "Neue Features: native Copilot-Integration in JetBrains Air (parallele Agent-Sessions); Public Preview in Xcode ab 27.3 Beta; 'Agent Merge' mergt Pull Requests automatisch, sobald Checks erfüllt sind; VS Code 1.145 erhält Cron-Tasks für wiederkehrende lokale Automatisierungen mit eigenen Workspace-Agents sowie ein vereinheitlichtes /settings-Dashboard in der Copilot CLI.",
+        "sources": [{"label": "GitHub Changelog: Copilot weekly releases — November 2", "url": "https://github.blog/changelog/2026-11-06-github-copilot-weekly-releases-november-2/"}]
+      },
+      {
+        "name": "Gemini 4 Carbon in GitHub Copilot",
+        "date": "2026-11-10",
+        "relevance": "medium",
+        "description": "Googles Gemini 4 Carbon wurde am 10. November 2026 allgemein verfügbar in GitHub Copilot gemacht, für Pro+, Max, Business und Enterprise, auswählbar u.a. in VS Code, Visual Studio, Copilot CLI, JetBrains-IDEs, Xcode und Eclipse. Laut GitHub auf komplexe Coding-, Agenten- und Reasoning-Aufgaben mit Fokus auf sichere Code-Generierung ausgelegt.",
+        "sources": [{"label": "GitHub Changelog: Gemini 4 Carbon in GitHub Copilot", "url": "https://github.blog/changelog/2026-11-10-gemini-4-carbon-in-github-copilot/"}]
+      },
+      {
+        "name": "Cursor: Voice Chat with Agents",
+        "date": "2026-11-06",
+        "relevance": "medium",
+        "description": "Echtzeit-Sprachgespräche mit Coding-Agents, verfügbar im Agents Window, in der IDE, im Web und in der iOS-App. Nutzer können Änderungen laut beschreiben oder sich Diffs vorlesen lassen; der Agent gibt kurze gesprochene Fortschrittsmeldungen. Die Sprach-Engine ist xAI's Grok Voice. Bei aktiviertem Privacy Mode läuft Voice Chat mit Zero Data Retention.",
+        "sources": [{"label": "Cursor Changelog: Voice Chat with Agents", "url": "https://www.cursor.com/changelog/voice-chat"}]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "Diese Woche dominieren nicht einzelne neue KI-Frameworks, sondern kleinere, spezialisierte Open-Source-Tools: ein Agent-Skills-Paket für moderne Webstandards, eine Skills-Bibliothek für KI-gestützte Kreativ-Workflows, ein ausgereifter MCP-Server für Smart-Home-Automatisierung sowie ein winziges On-Device-Agenten-Modell mit offenen Gewichten.",
+    "items": [
+      {
+        "name": "Modern Web Guidance",
+        "languageType": "Agent-Skills-Paket / Node.js-CLI",
+        "stars": "7,3k",
+        "date": "2026-11-10",
+        "relevance": "high",
+        "description": "Gemeinsames Projekt der Chrome-, Edge-, Firefox- und MDN-Teams (Apache-2.0), das KI-Coding-Agents (Claude Code, Gemini CLI, Goose etc.) aktuelle Browser-Kompatibilitätsdaten zu 250 modernen Web-Features und 203 Praxis-Anwendungsfällen liefert, damit diese keinen veralteten Code vorschlagen. Enthält eine CLI zum Durchsuchen von Guides sowie einen Scanner für Legacy-Patterns. Am 10. November 2026 erschien die erste stabile Version v1.0.0.",
+        "sources": [
+          {"label": "GitHub-Repo GoogleChrome/modern-web-guidance", "url": "https://github.com/GoogleChrome/modern-web-guidance"},
+          {"label": "Chrome-Dokumentation", "url": "https://developer.chrome.com/docs/modern-web-guidance"}
+        ]
+      },
+      {
+        "name": "Scenario Agent Skills",
+        "languageType": "Agent Skills (MIT-Lizenz)",
+        "stars": "3,7k",
+        "date": "2026-11-11",
+        "relevance": "medium",
+        "description": "Bündelt Agent Skills, die Claude Code, Cursor und Codex beibringen, über den Scenario-MCP-Server Bilder, Videos, Audio, Texturen, Skyboxes und 3D-Assets zu erzeugen (inkl. Preisabschätzung per Dry-Run). Enthält zudem separate Skills zur direkten Steuerung von Blender, Maya, ZBrush, Unreal Engine, Unity, Godot und Roblox Studio. Version v0.62.0 erschien am 11. November 2026.",
+        "sources": [{"label": "GitHub-Repo scenario-labs/skills", "url": "https://github.com/scenario-labs/skills"}]
+      },
+      {
+        "name": "ha-mcp",
+        "languageType": "Python (MCP-Server)",
+        "stars": "7,7k",
+        "date": "2026-11-11",
+        "relevance": "medium",
+        "description": "MIT-lizenzierter Model-Context-Protocol-Server, der KI-Assistenten erlaubt, eine Home-Assistant-Installation zu konfigurieren, zu automatisieren und zu debuggen — mit 87 Tools für Automationen, Skripte, Szenen, Dashboards, Backups und HACS. Bietet Read-Only-Modus und pro-Tool aktivierbare Berechtigungen. Version v9.2.0 wurde am 11. November 2026 veröffentlicht.",
+        "sources": [{"label": "GitHub-Repo homeassistant-ai/ha-mcp", "url": "https://github.com/homeassistant-ai/ha-mcp"}]
+      },
+      {
+        "name": "BotPsy-0.8B",
+        "languageType": "Offenes Modell (Apache 2.0)",
+        "date": "2026-11-11",
+        "relevance": "medium",
+        "description": "Tether AI Research veröffentlichte ein 0,8-Milliarden-Parameter-Modell auf Basis von Qwen3.5-0.8B, speziell trainiert für Function Calling und agentische On-Device-Workflows. Gewichte stehen unter Apache 2.0 auf Hugging Face bereit, zusätzlich GGUF-Varianten für llama.cpp. Übertrifft laut Anbieter auf sechs agentischen Benchmarks Modelle bis 1,2 Mrd. Parameter bei Tool-Use-Leistung.",
+        "sources": [{"label": "Hugging-Face-Blogpost qvac/botpsy", "url": "https://huggingface.co/blog/qvac/botpsy"}]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft hat den Foundry-Modellkatalog um Claude Fable/Mythos 5.2 und das offene Kimi K3.1 Pro erweitert, bei Azure Content Understanding neue GPT-6-Modelle freigegeben und zwei Azure-Speech-Funktionen zur allgemeinen Verfügbarkeit gebracht; die großen Copilot- und Foundry-Ankündigungen werden erst zur Ignite-Konferenz (17.–20. November 2026) erwartet.",
+    "items": [
+      {
+        "title": "Claude Fable 5.2 und Mythos 5.2 in Microsoft Foundry verfügbar",
+        "product": "Azure AI Foundry / Model Catalog",
+        "date": "2026-11-09",
+        "relevance": "high",
+        "description": "Fable 5.2 ist auf komplexe, lang laufende Software-Engineering-Aufgaben über ganze Repositories ausgelegt; Mythos 5.2 richtet sich an Security-Engineering und Life Sciences, Zugriff nur für verifizierte Kunden über das Microsoft Account Team. Preise (Global Standard, pro 1 Mio. Token): Fable 5.2 Input 8 $ / Output 40 $. Praxisrelevanz: Erweitert die Multi-Model-Strategie in Foundry um Nicht-OpenAI-Spitzenmodelle, relevant für Kundenprojekte mit hohen Anforderungen an Codequalität oder Security-Reviews.",
+        "sources": [{"label": "Microsoft Foundry Blog (TechCommunity)", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/claude-fable-5-2-and-mythos-5-2-bring-frontier-intelligence-to-microsoft-foundry/4564282"}]
+      },
+      {
+        "title": "Azure Content Understanding unterstützt jetzt GPT-6.1, GPT-6 und GPT-5.6",
+        "product": "Azure AI Services (Content Understanding)",
+        "date": "2026-11-11",
+        "relevance": "high",
+        "description": "Neue Modellfamilien für Dokumentenextraktion, -segmentierung sowie Video-/Audio-Workloads. GPT-6.1 Sol als Standardeinstieg mit bestem Qualitäts-Kosten-Verhältnis; GPT-6 Astra liefert bei GA-Extraktion leichten Genauigkeitsvorsprung (95,95% vs. 95,74%), kostet aber rund das Fünffache; GPT-6 Luna bietet geringere Tokenkosten. Praxisrelevanz: Ermöglicht gezielte Kostensteuerung bei Dokumenten-Automatisierungsprojekten (Rechnungen, Verträge, Formulare) in der Kundenberatung.",
+        "sources": [{"label": "Microsoft Foundry Blog", "url": "https://devblogs.microsoft.com/foundry/content-understanding-adds-gpt-5-6-gpt-6-and-gpt-6-1-choose-the-right-model-for-your-workload/"}]
+      },
+      {
+        "title": "Kimi K3.1 Pro (Moonshot AI) über Fireworks in Microsoft Foundry verfügbar",
+        "product": "Azure AI Foundry / Model Catalog",
+        "date": "2026-11-10",
+        "relevance": "medium",
+        "description": "Offenes, multimodales Modell (2,8 Billionen Parameter, 1-Mio.-Token-Kontextfenster) über den Fireworks-Partnerkatalog verfügbar. Preise (pro 1 Mio. Token): Input 2,05 $ (ungecached) / 0,20 $ (gecached), Output 10,35 $. Praxisrelevanz: Zeigt die fortgesetzte Öffnung von Foundry für kostengünstigere Open-Weight-Modelle Dritter, relevant als Alternative zu GPT-Modellen bei Coding- oder Dokumentenanalyse-Aufgaben.",
+        "sources": [{"label": "Microsoft Foundry Blog (TechCommunity)", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-kimi-k3-1-pro-through-fireworks-on-microsoft-foundry/4571875"}]
+      },
+      {
+        "title": "Mehrsprachige Echtzeit-Transkription in Azure Speech jetzt allgemein verfügbar",
+        "product": "Azure AI Services (Speech / Foundry)",
+        "date": "2026-11-10",
+        "relevance": "medium",
+        "description": "Läuft neu auf einem LLM-basierten Streaming-Modell; finale Ergebnisse liegen typischerweise nach rund 100 ms vor. Mehrsprachiger Modus unterstützt jetzt 61 Locales (vorher 29 in Preview), inkl. Code-Switching ohne vorherige Sprachauswahl. Praxisrelevanz: Direkt einsetzbar für internationale Contact-Center- und Voice-Agent-Projekte, reduziert Integrationsaufwand bei mehrsprachigen Kundenlösungen.",
+        "sources": [{"label": "Microsoft Foundry Blog (TechCommunity)", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/native-real-time-multilingual-transcription-is-now-generally-available-and-faste/4569665"}]
+      },
+      {
+        "title": "Azure Speech: Echtzeit-Mehrkanal-Transkription allgemein verfügbar",
+        "product": "Azure AI Services (Speech)",
+        "date": "2026-11-09",
+        "relevance": "medium",
+        "description": "Bis zu zwei unabhängig transkribierte Kanäle mit automatischer Spracherkennung je Kanal; seit Preview-Start über 3 Millionen Echtzeit-Sitzungen, überwiegend in Contact-Center-Workloads. Preis entspricht der Einzelkanal-Transkription. Praxisrelevanz: Direkt einsetzbar für Contact-Center-Modernisierungsprojekte (Agent-Assist, Compliance-Aufzeichnung) ohne Mehrkosten.",
+        "sources": [{"label": "Microsoft Foundry Blog (TechCommunity)", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/real-time-multichannel-speech-to-text-is-now-generally-available/4569649"}]
+      },
+      {
+        "title": "Empfohlenes Lifecycle-Pattern für Foundry Toolboxes (Deploy & Promote)",
+        "product": "Azure AI Foundry (Agent Service / MCP Toolbox)",
+        "date": "2026-11-09",
+        "relevance": "low",
+        "description": "Best-Practice-Pattern für versionierte Tool-Sammlungen hinter einem gemeinsamen MCP-Endpunkt: Toolbox-Versionen werden unabhängig vom Agent-Deployment verwaltet, jede Version ist ein unveränderliches Snapshot, Rollback erfolgt durch Promotion einer älteren Version. Praxisrelevanz: Konkretes Governance-Muster für Kunden mit mehreren Agents und zentral kontrollierten Tools in Foundry-Architekturen.",
+        "sources": [{"label": "Microsoft Foundry Blog (TechCommunity)", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-toolbox-lifecycle-deploy-and-promote/4570665"}]
+      }
+    ]
+  },
+  "products": {
+    "summary": "In der Woche vom 6. bis 13. November 2026 dominierten eine Mega-Finanzierungsrunde von OpenAI sowie mehrere Enterprise-Produktlaunches (Anthropic, OpenAI, PayPal) die Nachrichtenlage, daneben sorgte eine 720-Mio.-Dollar-Runde für den britischen KI-Chip-Hersteller Fractile für Aufsehen.",
+    "items": [
+      {
+        "name": "OpenAI schließt erste Tranche einer Finanzierungsrunde bei 1,25 Billionen US-Dollar Bewertung ab",
+        "date": "2026-11-06",
+        "relevance": "high",
+        "description": "Laut Bloomberg hat OpenAI rund 11 Milliarden US-Dollar als erste Tranche einer neuen Finanzierungsrunde erhalten, bei einer Bewertung von 1,25 Billionen US-Dollar, angeführt von SoftBank und dem VAE-Staatsfonds MGX. Die Runde soll auf bis zu 20 Milliarden US-Dollar anwachsen können; ursprünglich war sie mit einem Ziel von über 30 Milliarden US-Dollar bei 1,4 Billionen US-Dollar Bewertung vorgestellt worden. Zum Vergleich: Die vorherige Runde im März 2026 brachte 122 Milliarden US-Dollar bei 852 Milliarden US-Dollar Bewertung ein. Zusätzlich meldete OpenAI am 11. November, dass der Quartalsumsatz erstmals 10 Milliarden US-Dollar überschritten habe.",
+        "sources": [
+          {"label": "Nairametrics – OpenAI secures $11 billion at $1.25 trillion valuation", "url": "https://nairametrics.com/2026/11/07/openai-secures-11-billion-in-fresh-funding-at-1-25-trillion-valuation/"},
+          {"label": "Let's Data Science – OpenAI closes $11B first portion at $1.25T", "url": "https://letsdatascience.com/news/openai-reportedly-closes-11-billion-first-portion-of-round-a-43b7bec2"}
+        ]
+      },
+      {
+        "name": "Anthropic startet Claude Meetings, Claude Whiteboards und Claude Sheets",
+        "date": "2026-11-10",
+        "relevance": "high",
+        "description": "Claude Meetings lässt Claude als sichtbaren Teilnehmer in Google-Meet-Calls mitlaufen und beginnt bereits während des Gesprächs mit Folgeaufgaben, ergänzt um Claude Whiteboards und Claude Sheets. Start als Beta exklusiv für Team- und Enterprise-Kunden, zunächst nur für Google Meet. Der Launch erfolgt wenige Wochen vor dem geplanten Anthropic-Börsengang und zielt auf den Markt für Meeting-Assistenten (Otter.ai, Fireflies.ai).",
+        "sources": [
+          {"label": "Axios – Anthropic wants Claude to join your meetings", "url": "https://www.axios.com/2026/11/10/anthropic-claude-meetings-knowledge-work"},
+          {"label": "VentureBeat AI category", "url": "https://venturebeat.com/category/ai/"}
+        ]
+      },
+      {
+        "name": "OpenAI führt verifizierte Unternehmensprofile und Business Agents in ChatGPT ein",
+        "date": "2026-11-11",
+        "relevance": "high",
+        "description": "Über den neuen 'Business Hub' können Unternehmen ihr Profil in ChatGPT beanspruchen, verifizieren und mit Produktfeeds aktualisieren; verifizierte Unternehmen erhalten einen blauen Haken und können einen kundenorientierten 'Business Agent' veröffentlichen. Zum Start auf berechtigte US-E-Commerce- und Online-Service-Unternehmen beschränkt; Shopify-Händler können direkt anbinden. Claim und Agent-Veröffentlichung sind vorerst kostenlos.",
+        "sources": [{"label": "OpenAI – Introducing Businesses in ChatGPT", "url": "https://openai.com/index/introducing-businesses-chatgpt/"}]
+      },
+      {
+        "name": "PayPal steigert Genauigkeit seines internen KI-Assistenten von 43% auf 95% ohne Modellwechsel",
+        "date": "2026-11-10",
+        "relevance": "high",
+        "description": "Entscheidend war eine zusätzliche, modellunabhängige Wissensschicht mit Geschäftsdefinitionen, 'Golden Queries' und analytischen Playbooks. Über zehn Wochen bearbeitete der Assistent mehr als 1.000 Fragen und sparte schätzungsweise 1.600 Arbeitsstunden ein. Separat beschrieben: ein Sieben-Agenten-Workflow zur Überwachung von über 33.000 Services sowie ein Security-Review-Workflow mit bis zu 18 Agenten.",
+        "sources": [{"label": "VentureBeat – PayPal says its AI assistant went from 43% to 95% accuracy", "url": "https://venturebeat.com/orchestration/paypal-says-its-ai-assistant-went-from-43-to-95-accuracy-without-changing-the-model"}]
+      },
+      {
+        "name": "Britischer KI-Chip-Hersteller Fractile sammelt 720 Mio. US-Dollar Series C ein",
+        "date": "2026-11-11",
+        "relevance": "medium",
+        "description": "Angeführt von Thrive Capital, Founders Fund, Lightspeed Venture Partners und Redpoint; auch der britische staatliche 'Sovereign AI Fund' beteiligte sich. Bewertung laut Quellen bei rund 7 Milliarden US-Dollar (britische Regierung: über 5 Mrd. Pfund). Fractile entwickelt Inferenz-Chips für LLMs mit einem Chipdesign, das DRAM direkt auf dem Chip stapelt. Erste Chips und Systeme sollen 2027 ausgeliefert werden.",
+        "sources": [{"label": "TechCrunch – With $720M round, Britain's Fractile gets a leg up in the race for AI chips", "url": "https://techcrunch.com/2026/11/11/with-720m-round-britains-fractile-gets-a-leg-up-in-the-race-for-ai-chips/"}]
+      },
+      {
+        "name": "VC-Firma Norwest legt neuen 4-Milliarden-Dollar-Fonds mit AI-Schwerpunkt auf",
+        "date": "2026-11-12",
+        "relevance": "low",
+        "description": "Neuer Fonds über 4 Milliarden US-Dollar, um stärker in KI-Startups zu investieren. Konkrete Angaben zu einzelnen Zielinvestments wurden nicht genannt; die Meldung unterstreicht den anhaltend hohen Kapitalzufluss von Risikokapitalgebern in den KI-Sektor.",
+        "sources": [{"label": "TechCrunch AI category", "url": "https://techcrunch.com/category/artificial-intelligence/"}]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "Eine internationale KI-Sicherheitserklärung mit Beteiligung aller großen Labore, eine neue EU-Konsultation zur AI-Act-Durchsetzung sowie eine umstrittene mathematische KI-Forschungsleistung prägten diese Woche die Schlagzeilen.",
+    "items": [
+      {
+        "title": "Internationale KI-Sicherheitserklärung in Ottawa unterzeichnet",
+        "description": "Am 9. November 2026 unterzeichneten Staats- und Regierungschefs aus Bahrain, Kanada, Finnland, Frankreich, Norwegen und den Niederlanden gemeinsam mit Anthropic, OpenAI, Microsoft, Mistral AI, Hugging Face, Black Forest Labs, Cohere, Domyn, Sakana AI und Synthesia eine gemeinsame Erklärung zu KI-Sicherheit. Sie umfasst ein gemeinsames Bewertungs- und Risikorahmenwerk für Frontier-Modelle, geteilte Verantwortlichkeit entlang der KI-Wertschöpfungskette und Frühwarnsysteme mit vertraulichen Meldekanälen für Whistleblower.",
+        "sources": [{"label": "Prime Minister of Canada – Joint Declaration (9. Nov. 2026)", "url": "https://www.pm.gc.ca/en/node/54528"}]
+      },
+      {
+        "title": "EU-Kommission: Konsultation zu Durchführungsverordnung für AI-Act-Bußgeldverfahren geschlossen",
+        "description": "Die Konsultation zum Entwurf einer Durchführungsverordnung zu den Artikeln 75c/75d des AI Act (Digital Omnibus) lief bis zum 9. November 2026. Zentrale Regelung: Verjährungsfrist von fünf Jahren zur Verhängung und weiteren fünf Jahren zur Vollstreckung von Bußgeldern, mit sechs fristverlängernden Kommissionshandlungen und einer absoluten Höchstfrist von zehn Jahren. Annahme durch die Kommission für Q4 2026 geplant.",
+        "sources": [{"label": "PPC Land – EU draft lets AI Office restart 5-year fining clock", "url": "https://ppc.land/eu-draft-lets-ai-office-restart-5-year-fining-clock-on-google-and-meta-ai/"}]
+      },
+      {
+        "title": "Start-up Physical Superintelligence meldet KI-gestützten Beweis einer 18 Jahre alten Quantenvermutung",
+        "description": "Das Cambridge-Start-up PSI gab am 6. November 2026 bekannt, dass sein internes Forschungssystem, gesteuert durch ein unveröffentlichtes Anthropic-Modell, die seit 2008 offene Aaronson-Ambainis-Vermutung aus der Quantenkomplexitätstheorie bewiesen habe. Der Beweisassistent Lean akzeptierte die finale Formalisierung ohne Platzhalter oder zusätzliche Axiome. Eine Peer-Review durch eine Stanford-Gruppe steht noch aus; PSI nennt weder das verwendete Modell noch Details zur Systemarchitektur, was die Reproduzierbarkeit derzeit nicht beurteilbar macht.",
+        "sources": [
+          {"label": "Let's Data Science – PSI proved Aaronson-Ambainis conjecture", "url": "https://letsdatascience.com/news/psi-says-research-system-with-anthropic-model-proved-aaronso-19fd7044"},
+          {"label": "Import AI #480 (Jack Clark)", "url": "https://jack-clark.net/"}
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Die wichtigste Personalie der Woche kam aus der KI-Chip-Branche: Nvidia-CEO Jensen Huang trat nach einer Board-Untersuchung fristlos zurück, was angesichts Nvidias zentraler Rolle als Compute-Lieferant für OpenAI, Anthropic, Microsoft und Google branchenweite Unsicherheit auslöst.",
+    "items": [
+      {
+        "company": "Nvidia",
+        "description": "Nvidias Board kündigte am 8. November eine unabhängige Untersuchung gegen Gründer und CEO Jensen Huang an, nachdem berichtet worden war, er sei Ziel einer ausländischen Geheimdienstoperation gewesen; nur vier Tage später, am 12. November, gab Nvidia seinen sofortigen Rücktritt bekannt. CFO Colette Kress übernimmt interimistisch den CEO-Posten, Harvey C. Jones wurde zum ersten Board Chair der Firmengeschichte ernannt.",
+        "sources": [
+          {"label": "NVIDIA Investor Relations – Statement from NVIDIA Board of Directors", "url": "https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors"},
+          {"label": "SEC Form 8-K – NVIDIA Announces CEO Transition", "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"}
+        ]
+      }
+    ]
+  }
+}
