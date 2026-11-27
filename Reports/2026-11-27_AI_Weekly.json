@@ -1,0 +1,323 @@
+{
+  "date": "2026-11-27",
+  "period": "2026-11-20/2026-11-27",
+  "executive_summary": {
+    "intro": "Die Woche vom 20. bis 27. November 2026 war geprägt von einer großen Chip-Infrastruktur-Übernahme durch Amazon, mehreren Agenten- und Coding-Tool-Updates von Anthropic sowie zwei für Microsoft-Partner direkt relevanten Azure-AI-Foundry-Neuerungen.",
+    "highlights": [
+      "Amazon übernimmt das Chip-Software-Startup Decart für rund 7,5 Mrd. US-Dollar, um im KI-Chip-Rennen gegenüber Nvidia aufzuholen.",
+      "Anthropic bringt mit Claude Ship, Claude Code v2.1.330–332 und „Skills over MCP\" (Beta) gleich mehrere neue Agenten-Funktionen für Entwickler.",
+      "Microsoft Foundry führt geteilte Agent-Toolboxes und eine Insights-gestützte Agent-Optimierung ein – mit direktem Praxisnutzen für Microsoft Partner.",
+      "Meta integriert den KI-Assistenten Muse in Instagram-DMs und kooperiert mit Walmart für KI-gestütztes Black-Friday-Shopping.",
+      "OpenAI veröffentlicht ein neues Chemie-Benchmark, ein Forschungsessay zu Pretraining-Perplexity als Sicherheitsmetrik und ein Preprint zu intrinsischen Protein-Design-Fähigkeiten von GPT-6."
+    ]
+  },
+  "models": {
+    "summary": "Große neue Flaggschiff-Modelle blieben diese Woche aus; stattdessen dominierten Forschungsbeiträge von OpenAI zu einem neuen Chemie-Benchmark, einer Pretraining-Perplexity-Metrik und Protein-Design-Fähigkeiten von GPT-6, ergänzt durch Open-Weight- und Multi-Agenten-Forschung über Hugging Face.",
+    "items": [
+      {
+        "name": "MedChemBench",
+        "provider": "OpenAI",
+        "type": "Neues Benchmark (medizinische Chemie)",
+        "context": "99 Aufgaben aus 117 Papers/Patenten, 761 Molekülstrukturen",
+        "highlight": "Neues Benchmark prüft Strukturrekonstruktion, wissenschaftliche Erklärung von Laborbefunden, Wirkstoffauswahl und Eigenschaftsvorhersage. Bestwert: GPT-6.2 Astra mit 84,5 % (GPT-6 Astra 83,3 %, GPT-6.1 Sol 82,0 %, GPT-5.6 Sol nur 58,2 %); bei reiner Strukturrekonstruktion erreichte GPT-6 Astra 95,4 %.",
+        "relevance": "high",
+        "sources": [{"label": "OpenAI: Introducing MedChemBench", "url": "https://openai.com/index/introducing-medchembench/"}]
+      },
+      {
+        "name": "„Perplexity and Intelligence\" – Pretraining-Metrik als Sicherheitsreferenz",
+        "provider": "OpenAI (Jakub Pachocki)",
+        "type": "Forschungs-/Policy-Essay",
+        "highlight": "OpenAI-Chefwissenschaftler schlägt Pretraining-Log-Perplexity als laborübergreifende Vergleichsmetrik vor (GPT-3.5 ≈0,99, GPT-4 ≈0,91); unterhalb 0,8 entstanden historisch transformative Fähigkeitssprünge. Er warnt vor möglicher schneller Beschleunigung durch KI-gestützte Pretraining-Forschung ab 2027 und schlägt gemeinsame Sicherheitsgrenzen zwischen Laboren vor.",
+        "relevance": "high",
+        "sources": [{"label": "OpenAI: Perplexity and Intelligence", "url": "https://openai.com/index/perplexity-and-intelligence/"}]
+      },
+      {
+        "name": "GPT-6 zeigt intrinsische Protein-Design-Fähigkeiten",
+        "provider": "OpenAI (mit Laborpartner Onava)",
+        "type": "Forschungspapier / Preprint",
+        "highlight": "Preprint zeigt, dass GPT-6-Modelle ohne spezialisierte Bio-Modelle Proteinstrukturen/-sequenzen designen können. Nasslabor-Ergebnisse: 35 von 322 Minibinder-Designs (10,9 %) banden an 5 Zielproteine; Sequenzdesign erreichte bis zu 85 % (MDM2). Motif-Scaffolding: 43,7 % Erfolgsquote vs. 27,8 % bei RFdiffusion.",
+        "relevance": "high",
+        "sources": [{"label": "OpenAI: GPT-6 models demonstrate intrinsic protein-design capabilities", "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"}]
+      },
+      {
+        "name": "Inkling 2 Mini",
+        "provider": "Thinking Machines Lab",
+        "type": "Multimodales Open-Weight-Modell (looped Mixture-of-Experts)",
+        "context": "ca. 26 Mrd. Parameter (≈3 Mrd. aktiv pro Token), 1-Mio.-Token-Kontextfenster",
+        "highlight": "Hugging-Face-Analyse zu einem kompakten, lokal betreibbaren multimodalen Open-Weight-Modell mit gelooptem MoE-Aufbau. Agentengesteuertes Hill-Climbing-Tuning auf einer RTX PRO 6000 steigerte den Single-User-Decode-Durchsatz von 136 auf 190,6 Tokens/s (+40 %) bei byte-identischen Ausgaben.",
+        "relevance": "medium",
+        "sources": [{"label": "Hugging Face Blog: Hill-climbing Inkling 2 Mini inference", "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb"}]
+      },
+      {
+        "name": "„Swarms, Flocks, Gangs\" – Multi-Agenten-Trainingsforschung",
+        "provider": "Hugging Face (Ben Burtenshaw, Kashif Rasul)",
+        "type": "Forschungs-Blogserie (Multi-Agent-Reinforcement-Learning)",
+        "highlight": "Training von vier kommunizierenden Qwen3-0.6B-Agenten an einer verteilten Sortieraufgabe steigerte die Erfolgsquote von 6,6 % auf 82,3 % bei 37,4 % weniger Tokens; ein trainiertes Team löste in einem Versuch mehr als ein untrainiertes Best-of-8-Team (82,3 % vs. 37,5 %).",
+        "relevance": "medium",
+        "sources": [{"label": "Hugging Face Blog: Swarms, Flocks, Gangs", "url": "https://huggingface.co/blog/training-swarms"}]
+      },
+      {
+        "name": "Wo Forschende Grenzen für KI-Agenten in der Wissenschaft ziehen",
+        "provider": "Ai2 (Allen Institute for AI)",
+        "type": "Qualitative Studie / Evaluationsvorschlag",
+        "highlight": "Interviewstudie mit 17 US-Wissenschaftler:innen identifiziert fünf Vertrauensdimensionen für KI-Agenten in der Forschung (Validierung, Datenschutz, Objektivität, Verantwortlichkeit, Transparenz) und schlägt neue Evaluationsansätze jenseits reiner Aufgabenerfüllung vor.",
+        "relevance": "medium",
+        "sources": [{"label": "Hugging Face / Ai2: Where scientists draw the line on AI agents", "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents"}]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "Anthropic und das MCP-Projekt dominierten mit mehreren Releases rund um Coding-Agenten und MCP-Skills, während LangChain mit „Agent Lake\" eine neue Speicher- und Analyseschicht für Agent-Traces vorstellte.",
+    "items": [
+      {
+        "name": "Claude Code v2.1.330–332: SSO, Code Mode und „Skills from MCP servers\" (Beta)",
+        "release": "v2.1.330, v2.1.331, v2.1.332",
+        "date": "20., 23. und 25. November 2026",
+        "relevance": "high",
+        "description": "Drei Versionssprünge: v2.1.330 brachte SSO-Anmeldung über die Anthropic Enterprise Admin Console, ein Diagramm-Mod „easel\" und verlängerte wiederkehrende Scheduled Tasks von 7 auf 30 Tage. v2.1.331 führte „Code Mode\" für Terminal-Sessions auf Bedrock, Google Cloud Agent Platform und Microsoft Foundry ein. Kernstück von v2.1.332 ist „Skills from MCP servers\" (Beta): MCP-Server können nun Workflow-Skills mitliefern, die im `/`-Menü als `server:skill` erscheinen und über einen neuen `PreSkillShellCommand`-Hook abgesichert werden. Laut VentureBeat liefern Shopify, HubSpot, Atlassian und bald Carta bereits Beispiel-Skills, Microsoft unterstützt das Feature ab VS Code 1.147; die Spezifikation markiert server-seitige Skills explizit als Prompt-Injection-Risiko und verlangt vor Codeausführung eine explizite Nutzerfreigabe. Beta ist bei Pro-/Max-/Ultra-Plänen standardmäßig aktiv.",
+        "sources": [
+          {"label": "Claude Code Changelog", "url": "https://code.claude.com/docs/en/changelog"},
+          {"label": "VentureBeat: MCP servers can now deliver AI agent skills", "url": "https://venturebeat.com/technology/mcp-servers-can-now-deliver-ai-agent-skills-changing-what-companies-approve-when-they-connect-one"}
+        ]
+      },
+      {
+        "name": "Claude Ship: KI-Agenten für Code Review, Fix und Freigabe",
+        "release": "Claude Ship (Code Review, PR Steward, Claude Approvals)",
+        "date": "2026-11-23",
+        "relevance": "high",
+        "description": "Anthropic stellte Claude Ship vor, eine Suite von KI-Agenten für Review, Fehlerbehebung und Freigabe von Code-Änderungen: Code Review (allgemein verfügbar), PR Steward (Beta, behebt fehlgeschlagene CI-Checks und Merge-Konflikte automatisch, kommentiert Änderungen inkl. Rollback-Hinweisen) und Claude Approvals (Beta, wendet in natürlicher Sprache geschriebene Freigaberichtlinien aus dem Repository an). Teams können Review-Tiefe (Quick/Standard/Deep), Eskalationsregeln und monatliche Ausgabenlimits festlegen. Rollout für Claude Team- und Enterprise-Pläne bei GitHub-Repositories.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/"}]
+      },
+      {
+        "name": "Model Context Protocol: Zwei-Jahres-Bilanz",
+        "release": "Blogpost „Two Years of MCP Builders\"",
+        "date": "2026-11-24",
+        "relevance": "high",
+        "description": "Zum zweiten Jahrestag zieht das MCP-Projekt Bilanz: über 5 Mrd. SDK-Downloads insgesamt, davon über 4,5 Mrd. im letzten Jahr; monatliche Downloads stiegen von nahe Null (2024) über 90 Mio. (November 2025) auf über 700 Mio. in den letzten 30 Tagen. Über 2.500 Contributor, seit Dezember 2025 Teil der Agentic AI Foundation (Linux Foundation). „Skills over MCP\" ging im Oktober 2026 in Beta, „Events\" im November 2026; nächster Spezifikations-Release für März 2027 angekündigt.",
+        "sources": [{"label": "MCP Blog: Two Years of MCP Builders", "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/"}]
+      },
+      {
+        "name": "LangSmith „Agent Lake\"",
+        "release": "Blogpost „The Agent Lake\"",
+        "date": "2026-11-24",
+        "relevance": "high",
+        "description": "LangChain stellte „Agent Lake\" vor: eine auf Agent-Traces spezialisierte Speicherschicht (aufbauend auf „SmithDB\") kombiniert mit Analyse-Komponenten wie Online-Evaluatoren, „Insights\" zur Kategorisierung von Traces und „LangSmith Engine\", die wiederkehrende Fehler gruppiert und automatisch Fix-Pull-Requests vorschlägt (über 60 Mio. analysierte Produktions-Traces). Neues CLI-Tool „SmithTune\" ermöglicht Fine-Tuning auf Basis bester Trajektorien. Auf einem internen Benchmark-Subset erreichte ein fein abgestimmtes Kimi-K3-Modell einen Score von 96 gegenüber 90 (Basis-Kimi-K3) und 87 (GPT-5.6 Sol).",
+        "sources": [{"label": "LangChain Blog: The Agent Lake", "url": "https://www.langchain.com/blog/the-agent-lake"}]
+      },
+      {
+        "name": "LangSmith/LangChain: Sandbox Volumes, Agent-Server-Resume und Paket-Updates",
+        "date": "bis 23. November 2026",
+        "relevance": "medium",
+        "description": "LangSmith „Sandbox Volumes\" (Beta) sind jetzt für alle Workspaces verfügbar. Agent Server (Postgres) kann in Bearbeitung befindliche Runs nach Replica-Shutdown an Checkpoint-Grenzen fortsetzen (ab LangGraph 1.2.15). „Teams\" wurde global in „User Groups\" umbenannt (Breaking Change für alte Header/Tags). Parallel erschienen mehrere LangChain-Python-Pakete (langchain-core 1.8.4, langchain-anthropic 1.7.12, langchain-openai 1.8.3 u. a.) sowie das neue Paket langchain-openrouter 0.3.0.",
+        "sources": [{"label": "LangSmith Changelog", "url": "https://docs.langchain.com/langsmith/changelog"}]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "Die interessantesten neuen Projekte der Woche drehen sich um extreme Quantisierung und Agenten-Infrastruktur: ein 3-Bit-Verfahren nahe BF16-Qualität, ein von ClickHouse veröffentlichter Code-Gedächtnis-Layer sowie ein wachsendes Agenten-Evaluierungs-Framework.",
+    "items": [
+      {
+        "name": "NariQ (Nari Labs) – Sub-3-Bit-Quantisierung für Qwen3.8-27B",
+        "languageType": "Python / C++ (llama.cpp-Fork)",
+        "date": "2026-11-20",
+        "relevance": "high",
+        "description": "Trellis-codiertes Post-Training-Quantisierungsverfahren (basierend auf QTIP), kalibriert auf echten Coding-Agent-Traces. Qwen3.8-27B schrumpft von 53,8 GB (BF16) auf 10,12 GB bei 3,0 Bit/Gewicht und erreicht auf DeepSWE v1.1 leicht bessere Werte als BF16 (41,0 % vs. 39,8 % pass@1). Benötigt derzeit einen eigenen llama.cpp-Fork; Lizenz Apache-2.0.",
+        "sources": [
+          {"label": "Hugging Face Modellkarte NariQ", "url": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF"},
+          {"label": "arXiv Tech Report", "url": "https://arxiv.org/abs/2611.26157"}
+        ]
+      },
+      {
+        "name": "Loom (ClickHouse) – Code-Index & persistentes Agenten-Gedächtnis",
+        "languageType": "Python (Server/SDK), TypeScript-SDK, auf ClickHouse aufbauend",
+        "stars": "241",
+        "date": "2026-11-20",
+        "relevance": "high",
+        "description": "ClickHouse hat Loom quelloffen gemacht (Apache-2.0): Code-Index und persistentes Agenten-Gedächtnis in einer ClickHouse-Instanz, damit Coding-Agenten (Claude Code, Codex, Cursor via MCP) auf vorherigen Sitzungen aufbauen können. Eigene Benchmarks zeigen Antwortqualität von 0,78 auf 0,84 bei geringeren Kosten (0,212 $ auf 0,17 $ pro Frage) und Dateifindungs-Genauigkeit von 91,4 % auf 96,4 %.",
+        "sources": [
+          {"label": "ClickHouse-Blog: Introducing Loom", "url": "https://clickhouse.com/blog/introducing-loom-agent-memory-that-keeps-up-with-your-code"},
+          {"label": "GitHub Repo", "url": "https://github.com/ClickHouse/loom"}
+        ]
+      },
+      {
+        "name": "Harbor Framework v0.27.0",
+        "languageType": "Python",
+        "stars": "~7.500",
+        "date": "2026-11-21",
+        "relevance": "medium",
+        "description": "Framework zum parallelen Ausführen und Bewerten beliebiger Agenten (Claude Code, OpenHands, Codex CLI) in Sandboxes; offizieller Harness für Terminal-Bench-2.0. Release v0.27.0 brachte erweiterte Pi-Endpoint-Einstellungen, ein eigenständiges Harbor-API-SDK und automatische Concurrency für Hosted-Gateway-Starts. Lizenz Apache-2.0.",
+        "sources": [{"label": "GitHub Releases", "url": "https://github.com/harbor-framework/harbor/releases"}]
+      },
+      {
+        "name": "QDA – Closed-Loop LLM-Quantisierungsdesign mit Agenten",
+        "languageType": "Python (Linux, NVIDIA-GPU)",
+        "stars": "57",
+        "date": "Repo/Community-Aufmerksamkeit 2026-11-27",
+        "relevance": "medium",
+        "description": "MIT HAN Lab und NVIDIA zeigen, dass ein Coding-Agent (Claude Opus 5.5 in Claude Code) eigenständig Post-Training-Quantisierungsrezepte entwirft und per KL-Divergenz auf Reasoning-Traces bewertet (350–990x schneller als volle Evaluation). Schlägt die beste öffentliche Rezeptur bei 11 von 12 Modell/Präzisions-Kombinationen; bei GLM-5.3-Flash auf NVFP4 W4A4 werden 98,3 % der FP8-Genauigkeit erreicht (vs. 96,9 % bei NVIDIAs eigenem Release).",
+        "sources": [
+          {"label": "Projekt-Blog", "url": "https://mit-han-lab.github.io/qda-blog/"},
+          {"label": "GitHub Repo", "url": "https://github.com/humanfia/qda"}
+        ]
+      },
+      {
+        "name": "SutraDB – eingebettete Hybrid-Vektor/BM25-Suchmaschine",
+        "languageType": "Rust (Kern) mit Python-Bindings (PyO3)",
+        "stars": "1",
+        "date": "2026-11-24",
+        "relevance": "low",
+        "description": "Solo-Projekt (v5.1.0, MIT-Lizenz), das dichte Vektorsuche mit BM25 via Reciprocal Rank Fusion kombiniert, mit SIMD-Dispatch, Produkt-Quantisierung (bis 64x RAM-Reduktion) und verteiltem Modus via Raft. Eigene Benchmarks nennen P50-Latenzen unter 0,15 ms gegenüber ca. 4,2 ms bei ChromaDB.",
+        "sources": [{"label": "GitHub Repo", "url": "https://github.com/Sam-CodesAI/SutraDB"}]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft Foundry stand im Zentrum mit zwei direkt für Partner nutzbaren Neuerungen (geteilte Toolboxes, Insights-gestützte Agent-Optimierung), während bei GitHub Copilot eine Abrechnungsänderung ansteht, die Kunden rechtzeitig kommuniziert werden sollte.",
+    "items": [
+      {
+        "title": "Microsoft Foundry: Von Inline-Tools zur geteilten „Toolbox\"",
+        "product": "Azure AI Foundry",
+        "date": "2026-11-25",
+        "relevance": "high",
+        "description": "Neue „Toolboxes\": zentral verwaltete, versionierte Tool-Sammlungen, die über einen MCP-kompatiblen Endpunkt von mehreren Agents gemeinsam genutzt werden, statt dass jeder Agent seine Integrationen einzeln konfiguriert. Unterstützt Microsoft Agent Framework, LangGraph und GitHub Copilot in VS Code als Clients; versionierte Endpunkte erlauben Tests ohne Redeployment. Praktischer Nutzen für Partner: direkt pitchbares Pattern für Kunden mit mehreren Agents/Teams – reduziert Integrationsaufwand, Governance-Overhead und Token-Kosten in Multi-Agent-Architekturen.",
+        "sources": [{"label": "Microsoft Tech Community – Azure AI Foundry Blog", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/from-inline-tools-to-a-shared-toolbox-in-microsoft-foundry/4575475"}]
+      },
+      {
+        "title": "Microsoft Foundry: Insights-gestützte Agent-Optimierung (Public Preview)",
+        "product": "Azure AI Foundry",
+        "date": "2026-11-20/2026-11-23",
+        "relevance": "high",
+        "description": "Verbindet „Agent Insights\" (erkennt Fehlermuster in Produktions-Traces) mit dem „Agent Optimizer\", der Änderungen an Agent-Instruktionen/Tool-Beschreibungen vorschlägt und gegen eine Baseline evaluiert. Internes Benchmark über 89 Jobs zeigt deutliche Verbesserungsraten (z. B. Healthcare 3,3 von 4 Insights verbessert). Live-Case Gulf Air (Falcon Eye App) zeigt reale Anwendung. Praktischer Nutzen für Partner: konkretes, benchmarkbares Angebot für AgentOps/kontinuierliche Qualitätssicherung von Kunden-Agents.",
+        "sources": [
+          {"label": "Microsoft Tech Community – Turn Agent Insights into Improvements", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/turn-agent-insights-into-improvements/4575204"},
+          {"label": "Microsoft Tech Community – Gulf Air Case", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gulf-airs-continuous-improvement-journey-with-microsoft-foundry/4574913"}
+        ]
+      },
+      {
+        "title": "GitHub Copilot Code Review: Abrechnung wechselt standardmäßig zur Organisation",
+        "product": "GitHub Copilot",
+        "date": "2026-11-25",
+        "relevance": "high",
+        "description": "Ab dem 30. Dezember 2026 werden Code-Reviews durch GitHub Copilot standardmäßig der Organisation statt dem individuellen Nutzerkontingent in Rechnung gestellt (Copilot Business/Enterprise mit aktiviertem „AI Credits\"-Paid-Usage). Praktischer Nutzen für Partner: unmittelbarer Handlungsbedarf – Kunden sollten bis Ende Dezember proaktiv auf die Umstellung hingewiesen werden, da sie unkontrollierte Kostensteigerungen auf Organisationsebene auslösen kann.",
+        "sources": [{"label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization"}]
+      },
+      {
+        "title": "Referenzarchitektur für autonome Cyberabwehr auf Azure",
+        "product": "Azure AI Services / Security",
+        "date": "2026-11-23",
+        "relevance": "medium",
+        "description": "Reaktion auf einen Google-Threat-Intelligence-Befund zu autonomen LLM-gestützten Cyberangriffen: vorgeschlagenes vierstufiges Framework (Tier 0–3) auf Basis von Defender XDR, Sentinel, Defender for Cloud, Entra und Foundry Agent Service. Praktischer Nutzen für Partner: Verkaufs-/Beratungsargument für Security-Practices mit vorzeigbarem Reifegradmodell, ersetzt aber keine fertige Microsoft-Lösung.",
+        "sources": [{"label": "Microsoft Tech Community – Azure AI Foundry Blog", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/autonomous-ai-cyberattacks-architecting-cyber-defense-with-azure/4574658"}]
+      },
+      {
+        "title": "Rubrik-basierte LLM-Judge-Bewertung für konsistentes Scoring",
+        "product": "Azure AI Foundry",
+        "date": "2026-11-20",
+        "relevance": "low",
+        "description": "Methodik-Artikel zu Foundry-Qualitäts-Rubrics: LLM beantwortet feste Checklistenfragen pro Dimension, Code übernimmt die Berechnung. Praktischer Nutzen für Partner: wiederverwendbare Evaluierungstechnik für Agent-/LLM-Qualitätssicherung in Kundenprojekten.",
+        "sources": [{"label": "Microsoft Tech Community – Azure AI Foundry Blog", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/let-the-llm-judge-let-code-do-the-math-using-a-rubric-to-size-work-consistently/4575343"}]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Meta und Google bauten ihre KI-Assistenten tiefer in bestehende Produkte ein (Instagram-DMs, Search AI Mode), OpenAI vereinheitlichte ChatGPT-Nutzungslimits, und mehrere kleinere Startups sicherten sich Finanzierungsrunden.",
+    "items": [
+      {
+        "name": "OpenAI verschmilzt ChatGPT „Chat\" und „Work\", gemeinsames Nutzungslimit",
+        "date": "2026-11-25",
+        "relevance": "high",
+        "description": "OpenAI rollt eine vereinheitlichte Chat-und-Work-Erfahrung zunächst an eine kleine Gruppe von Pro-Abonnenten aus; Chat und Work teilen sich künftig einen gemeinsamen Nutzungszähler. Gespräche mit dem Instant-Modell bleiben unbegrenzt. Breiterer Rollout ist für Dezember 2026 geplant.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/"}]
+      },
+      {
+        "name": "Metas KI-Agent Muse direkt in Instagram-DMs",
+        "date": "2026-11-24",
+        "relevance": "high",
+        "description": "Nutzer können in Instagram-Direktnachrichten mit Muse chatten, ohne die App zu wechseln, z. B. um Kontext zu einem Post zu erhalten oder Nachrichten zusammenzufassen. Muse organisiert zudem gespeicherte Posts/Reels in „Collections\". Rollout ab 24.11. für iOS/Android in USA, Kanada, Mexiko, Japan und Singapur.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/24/meta-brings-its-muse-ai-assistant-directly-into-instagram-dms/"}]
+      },
+      {
+        "name": "Google Search AI Mode bindet Drive und Wallet ein („Personal Intelligence\")",
+        "date": "2026-11-23",
+        "relevance": "high",
+        "description": "Google erweitert „Personal Intelligence\" in Search AI Mode auf Google Drive, Google Wallet und die Gemini-App (zuvor Gmail, Kalender, Photos). Wallet-Integration erlaubt Tracking von Finanzzielen (nur Lesezugriff); Kontext wird zwischen Gemini-App und AI Mode übertragen. Verknüpfung ist optional und jederzeit abschaltbar.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/23/google-searchs-ai-mode-can-now-tap-into-drive-and-wallet-for-more-personalized-responses/"}]
+      },
+      {
+        "name": "Walmart und Meta: Muse kann Black-Friday-Deals bei Walmart einkaufen",
+        "date": "2026-11-24",
+        "relevance": "medium",
+        "description": "Nutzer können Walmarts Black-Friday-Angebote direkt über den KI-Agenten Muse durchsuchen, vergleichen und in den Warenkorb legen, über Walmarts „Agent Gateway\". Muse erhält keinen Zugriff auf die Kaufhistorie; Nutzer können Ausgabenlimits setzen und Käufe vorab freigeben lassen.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/"}]
+      },
+      {
+        "name": "Amazon und Meta verhandeln angeblich über Aufhebung der Muse-Sperre",
+        "date": "2026-11-25",
+        "relevance": "medium",
+        "description": "Laut Fortune-Bericht verhandeln Amazon und Meta darüber, Muse direkten Zugang zum Amazon-Shop zu gewähren; Muse-Nutzer konnten seit rund zwei Monaten nicht mehr über Amazon einkaufen. Offene Streitpunkte sind Darstellung von Suchergebnissen und Umgang mit Werbung.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/"}]
+      },
+      {
+        "name": "Maple sichert sich 5,3 Mio. US-Dollar Seed-Finanzierung",
+        "date": "2026-11-24",
+        "relevance": "medium",
+        "description": "Überzeichnete Seed-Runde für die datenschutzfreundliche Chat-App Maple, angeführt von Epic Ventures. Nutzer können offene Modelle in einer Trusted Execution Environment ausführen; neue Desktop-App „Maple Work\" bringt Agenten-Funktionen. Maple berichtet 60-faches Wachstum in drei Monaten.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself/"}]
+      },
+      {
+        "name": "Supertake erhält 20 Mio. US-Dollar Seed-Funding",
+        "date": "2026-11-23",
+        "relevance": "medium",
+        "description": "KI-Investment-Startup, bei dem Nutzer Markteinschätzungen in natürlicher Sprache formulieren und die KI daraus ein Portfolio erstellt, sicherte sich eine 20-Mio.-Dollar-Seed-Runde angeführt von Adjacent, mit Coinbase Ventures und Union Square Ventures. Integriert mit Coinbase und Robinhood, aktuell in geschlossener Beta.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/23/supertake-raises-20m-to-let-ai-agents-turn-your-market-predictions-into-stock-portfolios/"}]
+      },
+      {
+        "name": "Pinterest führt elterliche Kontrollen für KI-generierte Inhalte ein",
+        "date": "2026-11-24",
+        "relevance": "medium",
+        "description": "Pinterest ermöglicht Eltern, zu steuern, wie viel KI-generierter Content ihren Teenager-Kindern angezeigt wird – eine der ersten großen Social-Plattformen mit dieser spezifischen Kontrolle. Begleitend eingeführt: Abschalten von Auto-Play-Videos und eine neu gestaltete Parental-Controls-Seite.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/24/pinterest-will-now-let-parents-limit-the-ai-generated-content-their-teens-see/"}]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "Die EU-Kommission zog ihr wissenschaftliches AI-Act-Panel erstmals persönlich zu Kontrollverlust-Vorfällen bei OpenAI und Anthropic hinzu, der UN-Sicherheitsrat debattierte nach gescheiterter Genfer Vertragskonferenz über autonome Waffen, und METR veröffentlichte eine Analyse zu einer überraschenden Beschleunigung des Pretraining-Fortschritts.",
+    "items": [
+      {
+        "title": "EU-KI-Büro befragt OpenAI und Anthropic zu Kontrollverlust-Vorfällen",
+        "description": "Das wissenschaftliche Panel unabhängiger Experten nach Artikel 68 des AI Act hielt am 23. November 2026 in Brüssel sein erstes persönliches Treffen ab. Seit einer Sondersitzung am 9. Oktober hat das Panel Informationsanfragen des KI-Büros an OpenAI und Anthropic zu jüngsten Kontrollverlust-Vorfällen mitgestaltet – gefragt wurde nach Verletzungen der Modell-Eindämmung, EU-Betroffenheit und Änderungen an Sicherheitspraktiken. Formale Beschlüsse wurden nicht gefasst.",
+        "sources": [{"label": "European Commission – Digital Strategy", "url": "https://digital-strategy.ec.europa.eu/en/news/ai-act-scientific-panel-holds-second-regular-meeting"}]
+      },
+      {
+        "title": "UN-Sicherheitsrat diskutiert KI und autonome Waffen",
+        "description": "Nach dem ergebnislosen Ende der CCW-Überprüfungskonferenz zu letalen autonomen Waffensystemen in Genf (16.–20. November) fand am 24. November eine offene Debatte im UN-Sicherheitsrat statt. UN-Generalsekretär Guterres betonte, Menschen müssten die Kontrolle über Gewalteinsatz behalten; ein Microsoft-Vertreter warnte vor verkürzten Reaktionsfenstern für Friedensbemühungen durch KI-gestützte Kriegstaktiken.",
+        "sources": [{"label": "UN Press – Security Council meeting SC/16518", "url": "https://press.un.org/en/2026/sc16518.doc.htm"}]
+      },
+      {
+        "title": "METR: Siebenfache Beschleunigung im Pretraining-Fortschritt seit Februar 2026",
+        "description": "METR-Analyse neu veröffentlichter OpenAI-Pretraining-Daten (log-perplexity, 13 Basismodelle) zeigt: Die Verbesserungsrate stieg nach einem Bruchpunkt im Februar 2026 um etwa das 7,1-fache. Der historische Sprung von GPT-3.5 zu GPT-4.1 (ca. 3 Jahre) würde im neuen Tempo nur rund sechseinhalb Monate dauern. METR selbst hat keinen internen Konsens, wie stark dies Prognosen ändern sollte, und fordert mehr Labore zum Teilen solcher Daten auf.",
+        "sources": [{"label": "METR Blog: Interpreting a recent acceleration in pretraining loss", "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/"}]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Die Woche brachte die größte Cybersicherheits-Übernahme aller Zeiten (CrowdStrike/Zscaler), Amazons bestätigte Decart-Übernahme im KI-Chip-Rennen sowie die endgültige Abschaltung der Cloud-Version des von Meta übernommenen Coding-Startups Conductor.",
+    "items": [
+      {
+        "company": "CrowdStrike / Zscaler",
+        "description": "CrowdStrike kündigte am 23. November 2026 die Übernahme von Zscaler in einem reinen Aktiendeal im Wert von rund 43,9 Mrd. US-Dollar an – laut CEO George Kurtz die größte Cybersicherheits-Transaktion aller Zeiten. Das fusionierte Unternehmen soll bereits über 10 Mrd. US-Dollar jährlich wiederkehrende Umsätze erzielen.",
+        "sources": [{"label": "CrowdStrike SEC Form 8-K", "url": "https://www.sec.gov/Archives/edgar/data/0001535527/000153552726000035/crwd-20261123xex991.htm"}]
+      },
+      {
+        "company": "Amazon / Decart",
+        "description": "Amazon hat laut eigener Ankündigung (zitiert von TechCrunch) das KI-Chip-Software-Startup Decart für einen von Bloomberg berichteten Preis von rund 7,5 Mrd. US-Dollar übernommen, um Modellen effizientes Laufen auf verschiedenster Chip-Hardware statt nur auf Nvidia zu ermöglichen. Anthropic hatte zuvor ähnliche Übernahmegespräche geführt, diese aber im September 2026 abgebrochen.",
+        "sources": [{"label": "TechCrunch", "url": "https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/"}]
+      },
+      {
+        "company": "Meta / Conductor",
+        "description": "Nach Metas Übernahme des KI-Coding-Startups Conductor wurde dessen gehostete Cloud-Version am 20. November 2026 endgültig abgeschaltet; die lokale Mac-App läuft vorerst weiter, erhält aber nur noch bis Anfang 2027 Updates.",
+        "sources": [{"label": "FourWeekMBA", "url": "https://fourweekmba.com/ai-meta-buys-coding-startup-conductor-as-its-cloud-shuts-nov-20/"}]
+      }
+    ]
+  }
+}
