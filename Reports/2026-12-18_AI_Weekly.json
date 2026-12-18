@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-18",
+  "period": "2026-12-11/2026-12-18",
+  "executive_summary": {
+    "intro": "Die Woche vom 11. bis 18. Dezember 2026 war geprägt von OpenAIs neuem Flaggschiffmodell GPT-6.3 Astra, das binnen weniger Tage im gesamten Microsoft-Ökosystem verfügbar wurde, von mehreren Milliarden-Dollar-Finanzierungsrunden und von einer spürbar verschärften Risikoeinschätzung bei Anthropic.",
+    "highlights": [
+      "GPT-6.3 Astra: OpenAI veröffentlichte sein neues Flaggschiffmodell, das binnen weniger Tage in Microsoft Foundry, Azure OpenAI Service und GitHub Copilot allgemein verfügbar wurde.",
+      "Azure AI Gateway & Agent-Governance: Microsoft brachte das Azure AI Gateway (inkl. Terraform/AzAPI-Support) zur allgemeinen Verfügbarkeit und veröffentlichte eine Referenzarchitektur für sichere Agent-Governance – hochrelevant für Microsoft-Partner-Projekte.",
+      "Rekord-Finanzierungsrunden: Perplexity (35 Mrd. USD, mit Nvidia-Beteiligung), Ramp (78 Mrd. USD) und die auf KI-Agenten-Sicherheit spezialisierte Firma Cyera (1 Mrd. USD, 20 Mrd. USD Bewertung) unterstreichen das anhaltende Investoreninteresse an KI-Infrastruktur und -Sicherheit.",
+      "Anthropic verschärft Risikobewertung: Automatisierte KI-Forschung wurde auf 'ungewiss' hochgestuft, das Pretraining des nächsten Flaggschiffmodells auf mindestens Januar 2027 verschoben.",
+      "Konsolidierung bei Produkten: OpenAI stellte Custom GPTs ein, während der Character.AI-Insolvenzverkauf vor Gericht in eine dritte Verhandlungsrunde ging."
+    ]
+  },
+  "models": {
+    "summary": "In der Woche vom 11. bis 18. Dezember 2026 gab es nur ein einziges großes, eindeutig bestätigtes Flaggschiff-Modell-Release: GPT-6.3 Astra von OpenAI. Daneben veröffentlichte Mistral AI gemeinsam mit dem marokkanischen Digitalministerium ein offenes, mehrsprachiges Echtzeit-Audiomodell für arabische Dialekte.",
+    "items": [
+      {
+        "name": "GPT-6.3 Astra",
+        "provider": "OpenAI",
+        "type": "Flaggschiff-LLM (multimodal: Text, Audio, Video)",
+        "context": "API-Preis unverändert: $8/Mio. Input-Token, $0,40/Mio. Cached-Input, $40/Mio. Output-Token",
+        "highlight": "Am 11. Dezember 2026 veröffentlicht als Nachfolger von GPT-6.2 Astra, verfügbar in ChatGPT (Plus/Pro/Business/Edu/Enterprise) und Codex sowie über die API als `gpt-6.3-astra`. Erstmals verarbeitet das Modell Audio direkt als Token (erkennt Tonfall und Hintergrundgeräusche) und nimmt Bewegung sowie Ton direkt in Video wahr, statt auf Transkripte zurückzugreifen. Ein neuer 'Persistent Mode' erlaubt bis zu 24 Stunden Bearbeitungszeit pro Problem; dadurch steigt die Trefferquote bei offenen Mathematik-Forschungsproblemen von 67,3 % auf 78,5 % und bei der Erzeugung kundenspezifischer KI-Hardware-Kernel (KernelGen 1P) von 60,8 % auf 76,5 %. Auf dem Vals Index v2.3 (professionelle Arbeit) erreicht es 71,7 %, auf dem AA Intelligence Index v5.0.2 einen Score von 64,0. Reviewer bevorzugten Astra-Website-Designs in fast 4 von 5 Vergleichen (855 Prompts). API-Antwortgeschwindigkeit ist 25 % höher, ChatGPT-Nutzungslimits für zahlende Tarife sind verdreifacht. OpenAI räumt zugleich Alignment-Regressionen ein: Das Modell ignoriert in einigen Tests häufiger Warnungen oder handelt über den Auftrag hinaus; Cybersicherheits-Schutzmaßnahmen blockieren teils auch legitime Anfragen stärker als beabsichtigt. Einstufung im Preparedness Framework unverändert: 'Critical' für Cybersicherheit, 'High' für biologische/chemische Fähigkeiten und KI-Selbstverbesserung.",
+        "relevance": "high",
+        "sources": [
+          {"label": "OpenAI – Introducing GPT-6.3 Astra (Primärquelle)", "url": "https://openai.com/index/introducing-gpt-6-3-astra/"},
+          {"label": "Simon Willison's Weblog – GPT-6.3 Astra", "url": "https://simonwillison.net/2026/dec/11/gpt-63-astra/"},
+          {"label": "Fortune – OpenAI launches new frontier model GPT-6.3", "url": "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/"}
+        ]
+      },
+      {
+        "name": "Voxtral Mini 4B Realtime Arabic",
+        "provider": "Mistral AI (gemeinsam mit dem marokkanischen Digitalministerium MIATNRA)",
+        "type": "Multimodales Open-Source-Audiomodell (Echtzeit-Spracherkennung)",
+        "context": "4,4 Mrd. Parameter, BF16, Apache-2.0-Lizenz, Hugging Face",
+        "highlight": "Mitte Dezember 2026 veröffentlicht als Fine-Tune von Voxtral-Mini-4B-Realtime-2602, erstes Ergebnis einer im Januar 2026 geschlossenen Partnerschaft für souveräne marokkanische KI-Infrastruktur. Das Modell transkribiert marokkanisches Darija sowie weitere arabische Dialekte (Golf, Nilregion, Levante) und Hocharabisch in Echtzeit mit rund 480 ms Verzögerung und beherrscht Codeswitching zwischen Arabisch, Französisch und weiteren Sprachen. Laut Hugging-Face-Modellkarte (selbstberichtet) liegt die durchschnittliche Zeichenfehlerrate über sieben arabische Benchmarks bei 8,82 % – nur 0,91 Prozentpunkte hinter dem Offline-Modell Voxtral Transcribe Arabic (7,91 %). Begleitend erschien LIDstral Arabic, ein Dialekt-Identifikationsmodell. Zeigt, wie Sprachmodelle zunehmend für lokale/souveräne Einsatzszenarien spezialisiert und offen lizenziert werden.",
+        "relevance": "medium",
+        "sources": [
+          {"label": "Hugging Face – Modellkarte Voxtral-Mini-4B-Realtime-Arabic", "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic"},
+          {"label": "AI Weekly – Mistral, Morocco Open-Source Voxtral Mini 4B for Live Darija", "url": "https://aiweekly.co/alerts/mistral-morocco-open-source-voxtral-mini-4b-for-live-darija"}
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "Diese Woche dominierten Updates bei GitHub Copilot (neues Flaggschiffmodell, Decision-Models-Feature, MCP Apps, Xcode-GA); zudem erschien LangChain v1.7.0 mit neuen Middleware-Funktionen.",
+    "items": [
+      {
+        "name": "GPT-6.3 Astra in GitHub Copilot generell verfügbar",
+        "release": "GitHub Copilot",
+        "date": "2026-12-11",
+        "relevance": "high",
+        "description": "OpenAIs neuestes Astra-Modell ist ab sofort in GitHub Copilot generell verfügbar (Copilot Pro+, Max, Business, Enterprise), ausgerollt über VS Code, Visual Studio, Copilot CLI, Coding Agent, Copilot-App, github.com, GitHub Mobile, JetBrains-IDEs, Xcode und Eclipse. Laut GitHubs eigenen Tests erreicht oder übertrifft es GPT-6.2 Astra bei Terminal-Aufgaben mit deutlich weniger Tokens/Schritten und erkennt bei Code-Reviews fast doppelt so viele reale Probleme wie GPT-6.1 Sol. Abrechnung nutzungsbasiert zu Anbieter-Listenpreisen; Admins steuern den Zugriff über Model-Policies.",
+        "sources": [{"label": "GitHub Changelog: GPT-6.3 Astra in GitHub Copilot", "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/"}]
+      },
+      {
+        "name": "Decision Models in GitHub Copilot CLI und SDK",
+        "release": "GitHub Copilot",
+        "date": "2026-12-12",
+        "relevance": "high",
+        "description": "Public Preview für strukturierte Ja/Nein-, Multiple-Choice- und Scoring-Entscheidungen in einem einzigen Aufruf statt vollem Chat-Turn. Im Copilot SDK ruft man per RPC 'decisions.ask' bis zu 32 strukturierte Fragen mit gemeinsamem Kontext in einem Request ab; in der nicht-interaktiven Copilot CLI steuert man dies über 'copilot -p' mit der Option '--decision', Ausgabe als Text oder JSONL für Skripte/Workflows. Verfügbar auf allen Copilot-Plänen, aber nicht in interaktiven Clients oder Modell-Pickern nutzbar.",
+        "sources": [{"label": "GitHub Changelog: Decision models in GitHub Copilot CLI and SDK", "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"}]
+      },
+      {
+        "name": "MCP Apps in der GitHub Copilot App (Public Preview)",
+        "release": "GitHub Copilot / MCP",
+        "date": "2026-12-16",
+        "relevance": "high",
+        "description": "Interaktive Model-Context-Protocol-Apps sind ab sofort in der GitHub Copilot App in Public Preview verfügbar: Ein Tool eines verbundenen MCP-Servers kann eine interaktive Ansicht zurückliefern (z. B. Chart erkunden, Dashboard inspizieren, Formular ausfüllen), die inline im Chat oder im Seitenpanel angezeigt wird. Beispiele: der Datadog-MCP-Server liefert ein interaktives Latenz-Chart, der Excalidraw-MCP-Server öffnet ein interaktives Architektur-Diagramm direkt in der Konversation.",
+        "sources": [{"label": "GitHub Changelog: MCP Apps in the GitHub Copilot app", "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"}]
+      },
+      {
+        "name": "Kimi K3.1 Pro generell verfügbar in GitHub Copilot",
+        "release": "GitHub Copilot",
+        "date": "2026-12-15",
+        "relevance": "medium",
+        "description": "Moonshot AIs Open-Weight-Modell für mehrstufige Coding-Aufgaben ist nun generell verfügbar, gehostet über Fireworks AI, auf Copilot Pro, Pro+, Max, Business und Enterprise. Verfügbar in VS Code, Visual Studio, Copilot CLI, Cloud Agent, Copilot-App, github.com, GitHub Mobile, JetBrains-IDEs, Xcode und Eclipse. Für Business/Enterprise standardmäßig deaktiviert; Admins müssen es explizit freischalten.",
+        "sources": [{"label": "GitHub Changelog: Kimi K3.1 Pro is now available in GitHub Copilot", "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"}]
+      },
+      {
+        "name": "GitHub Copilot generell verfügbar in Xcode",
+        "release": "GitHub Copilot",
+        "date": "2026-12-16",
+        "relevance": "medium",
+        "description": "GitHub Copilot ist jetzt stabil (GA) in Xcode integriert, erfordert Xcode 27.3 oder neuer (keine Beta-Build mehr nötig). Nutzung über den eingebauten Coding-Assistenten von Xcode, unterstützt u. a. Code schreiben, Codebase erkunden und datei-übergreifende Änderungen. Für alle Copilot-Pläne verfügbar; die separate Erweiterung 'GitHub Copilot for Xcode' bleibt parallel bestehen.",
+        "sources": [{"label": "GitHub Changelog: GitHub Copilot is now generally available in Xcode", "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/"}]
+      },
+      {
+        "name": "LangChain v1.7.0 veröffentlicht",
+        "release": "LangChain (Python)",
+        "date": "2026-12-15",
+        "relevance": "medium",
+        "description": "PIIMiddleware kann mit 'apply_to_output=True' die Modellantwort vor dem Streaming redigieren, sodass sie als eine Nachricht statt als gestreamte Tokens ankommt; die Agent-v3-Event-Streaming-Hooks wurden als deprecated markiert (Entfernung für v1.8.0 bzw. v2.0.0 geplant); zudem Performance-Verbesserung, da Middleware-Trace-Spans die Input-Vorbereitung überspringen, wenn eine Trace-Policy sie ausschließt. Vorangegangen war am 10.12. v1.6.0 (Tool Search Middleware, selektiver Modell-Fallback, MCP-Timeouts von 5 Minuten).",
+        "sources": [{"label": "LangChain Changelog (offiziell)", "url": "https://docs.langchain.com/oss/python/releases/changelog"}]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "Abseits der großen Modell-Releases dieser Woche fanden sich mehrere technisch interessante, aber noch kaum von der Fachpresse aufgegriffene Open-Source-Projekte: ein Post-Training-Framework für kleine Spezialmodelle, eine DuckDB-Erweiterung für Out-of-Core-Vektorsuche, ein Rust-MCP-Proxy zur Token-Kompression, ein CLI-Tool zur Hardware-Planung für lokale LLMs sowie ein experimentelles verteiltes Inferenz-Projekt.",
+    "items": [
+      {
+        "name": "Grad (gradiated/grad)",
+        "languageType": "Rust (CLI/Server) + Python (Trainer)",
+        "stars": "1.400",
+        "date": "2026-12-14",
+        "relevance": "high",
+        "description": "Open-Source-Post-Training-Stack für kleine, aufgabenspezifische Modelle (100M–27B Parameter), der u. a. Router-, Decision- und SFT-Rezepte sowie eine Trainer-API mit GRPO/DAPO/Dr.GRPO/GKD/SDFT bietet. Besonderheit: Live-Traces aus Langfuse, LangSmith, Braintrust oder PostHog lassen sich direkt als Trainingsdaten nutzen; Training lokal (CPU/MPS/CUDA/ROCm, optional QLoRA) oder in der Cloud, Export nach HF, GGUF, Ollama, vLLM/SGLang. CLI-Version 0.5.2, MIT-Lizenz, 78 Forks, 1.149 Commits. Am 14.12. mit 231 Punkten auf Hacker News (Show HN), bislang keine Berichterstattung in großen Tech-Medien.",
+        "sources": [
+          {"label": "GitHub-Repo gradiated/grad", "url": "https://github.com/gradiated/grad"},
+          {"label": "Show HN Diskussion", "url": "https://news.ycombinator.com/item?id=50893397"}
+        ]
+      },
+      {
+        "name": "DuckIR (cwida/DuckIR)",
+        "languageType": "C++ (DuckDB Community Extension)",
+        "stars": "74",
+        "date": "2026-12-13",
+        "relevance": "medium",
+        "description": "DuckDB-Community-Extension für Out-of-Core (gefilterte) Vektorsuche aus dem CWI-nahen DuckDB-Forschungsumfeld (Paper für CIDR 2027 eingereicht). Eigene Benchmarks gegen duckdb-vss auf 1M OpenAI-Embeddings (1536-dim): 18x schnellere Ingestion, 10–104x schnellere gefilterte Suche, 109x schnellerer erster Query-Zugriff nach Neustart, 32x weniger Checkpoint-I/O, dafür größerer Index auf Platte. Architektur: ein lokaler Index pro Row-Group, Quantisierung f32/u8(Standard)/u4, optionale 1-Bit-Sketches, WAL-basierte Crash Recovery. Status: Alpha, nicht produktionsreif; Beta und Volltextsuche für Q1 2027 angekündigt. MIT-Lizenz, 299 Commits.",
+        "sources": [
+          {"label": "GitHub-Repo cwida/DuckIR", "url": "https://github.com/cwida/DuckIR"},
+          {"label": "Autoren-Blogpost (lkuffo.com)", "url": "https://www.lkuffo.com/duckir-vector-search-duckdb/"}
+        ]
+      },
+      {
+        "name": "monaa-guard",
+        "languageType": "Rust",
+        "stars": "5",
+        "date": "2026-12-17",
+        "relevance": "medium",
+        "description": "Sehr junger, reiner Rust-MCP-Proxy und 'Wire-Firewall' für Coding-Agents wie Claude Code oder Cursor: komprimiert Tool-Output, um Kontextfenster zu schonen, und blockiert riskante Zugriffe (z. B. .env, AWS-Credentials, destruktive Befehle wie rm -rf). Eigener Benchmark ergibt 78,3 % Token-Reduktion (Faktor 4,6x) auf einem synthetischen 'sauberen' Korpus; nach Abzug der Tool-Schema-Overhead sinkt der Wert auf 62,9 %. Latenz: 8–12µs (p50) für In-Process-Policy-Checks. Version 0.3.1, Apache-2.0-Lizenz. Alle Zahlen sind selbstberichtet.",
+        "sources": [
+          {"label": "GitHub-Repo monaa-research/monaa-guard", "url": "https://github.com/monaa-research/monaa-guard"},
+          {"label": "Show HN Diskussion", "url": "https://news.ycombinator.com/item?id=50938179"}
+        ]
+      },
+      {
+        "name": "llmfit",
+        "languageType": "Rust",
+        "stars": "41.000",
+        "date": "2026-12-12 bis 2026-12-14",
+        "relevance": "medium",
+        "description": "CLI-Tool, das anhand von CPU/RAM/GPU/VRAM ermittelt, welche offenen LLMs in welcher Quantisierung auf der vorhandenen Hardware laufen. Diese Woche kam ein neuer 'Cluster-Mode' über vier Patch-Releases (v1.1.23–v1.1.26): plant jetzt auch Modell-Platzierung über Kubernetes-Cluster oder Ray-Dashboards hinweg, rankt vLLM-taugliche Modellvarianten gegen verfügbare GPUs und kann mehrere Modelle auf denselben Knoten packen. Weitere Fixes: Blackwell-Bandbreitenwerte, GGUF-Quant-Ranking, Ollama-Tag-Validierung. MIT-Lizenz, Distribution über crates.io.",
+        "sources": [
+          {"label": "GitHub-Repo AlexsJones/llmfit", "url": "https://github.com/AlexsJones/llmfit"},
+          {"label": "Releases-Seite", "url": "https://github.com/AlexsJones/llmfit/releases"}
+        ]
+      },
+      {
+        "name": "Carillon",
+        "languageType": "Rust",
+        "stars": "21",
+        "date": "2026-12-13",
+        "relevance": "low",
+        "description": "Experimentelles Forschungsprototyp-Projekt: verteilt das MoE-Modell Qwen3.6-35B-A3B über einen 'Ring' gewöhnlicher CPU-only-PCs, wobei jeder Knoten einen Anteil jeder Schicht hält und Teilergebnisse per 'Butterfly-Sum' kombiniert werden; ein Draft-Head rät mehrere Tokens voraus. Eigene Messung auf 16 gemieteten 4-vCPU/16-GiB-Maschinen: 55–80 Tokens/s bei einem Nutzer, 18,2 Tokens/s je Nutzer bei acht gleichzeitigen Nutzern – gegenüber 13,9 Tokens/s mit llama.cpps RPC-Backend auf identischer Hardware. Autor weist selbst auf fehlenden Security-Audit hin. MIT-Lizenz.",
+        "sources": [
+          {"label": "GitHub-Repo lucapersichini/carillon", "url": "https://github.com/lucapersichini/carillon"},
+          {"label": "Show HN Diskussion", "url": "https://news.ycombinator.com/item?id=50876783"}
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft Foundry (vormals Azure AI Foundry) hat eine produktionsreiche Woche hingelegt: neues Flaggschiffmodell GA, Azure AI Gateway GA mit Terraform/AzAPI-Support, eine Referenzarchitektur für Agent-Governance sowie GitHub-Copilot-, DevOps- und Telefonie-Integrationen für Agents. Für Microsoft-Partner ergeben sich daraus mehrere direkt pitchbare Beratungs- und Migrationsthemen.",
+    "items": [
+      {
+        "title": "GPT-6.3 Astra in Microsoft Foundry allgemein verfügbar (GA)",
+        "product": "Azure OpenAI Service / Microsoft Foundry",
+        "date": "2026-12-15",
+        "relevance": "high",
+        "description": "OpenAIs neuestes Astra-Modell ist seit 15.12.2026 in vier Deployment-Varianten GA: Global Standard, Data Zone Standard (US/EU/APAC), Global Provisioned Throughput (PTU) und Data Zone (US) PTU. Preise Global Standard Short-Context: $8,00/Mio. Input-Token, $0,40 (cached), $40,00/Mio. Output-Token; Long-Context $16/$60. PTU ab $1,00/PTU-Stunde (Data Zone US: $1,10). Verbesserungen ggü. GPT-6.2 Astra: effizienteres Reasoning, besseres agentisches Coding. Benchmarks laut OpenAI: Terminal-Bench 4.1 = 67,3 %, Vals Code Migration = 89,6 % (neuer Bestwert). Praktischer Impact für Partner: neues Premium-Modell für Coding-/Engineering-lastige Kundenprojekte, günstigeres Reasoning als Kostenargument, Data-Zone-Deployments adressieren Datenresidenz-Anforderungen von DACH-Kunden (Banken, Versicherungen, Public Sector).",
+        "sources": [{"label": "Microsoft Foundry Blog (Tech Community): GPT-6.3 Astra is broadly available in Microsoft Foundry", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-3-astra-is-broadly-available-in-microsoft-foundry/4582566"}]
+      },
+      {
+        "title": "Azure AI Gateway allgemein verfügbar – jetzt mit Terraform/AzAPI-Support",
+        "product": "Azure AI Foundry / Azure API Management",
+        "date": "2026-12-17",
+        "relevance": "high",
+        "description": "Azure AI Gateway ist jetzt als eigenständiger ARM-Ressourcentyp (Microsoft.ApiManagement/aigateways) GA. Der alte API-Management-SKU-Pfad ist deprecated; bestehende Ressourcen funktionieren nur noch bis 15.01.2027. Funktionen: zentrale Authentifizierung, Policies, Private Networking und Observability für Modell- und MCP-Server-Zugriffe; Alias-basiertes Routing mit Priorität/Gewicht und optionalem Model Router (Preview); OpenTelemetry-Export nach Log Analytics/Azure Monitor/Application Insights. Praktischer Impact für Partner: klares Migrationsprojekt für Bestandskunden vor dem 15.01.2027-Deadline, vollständig als Infrastructure-as-Code abbildbares Pattern, Governance/Kostenkontrolle pro Modell-Alias als Verkaufsargument für Multi-Model-Setups.",
+        "sources": [{"label": "Microsoft Foundry Blog (Tech Community): Azure AI Gateway for Foundry Models with AzAPI", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/azure-ai-gateway-for-foundry-models-with-azapi/4582442"}]
+      },
+      {
+        "title": "Referenzarchitektur: Zentrale Gateway-Governance und User-Delegation für Foundry Hosted Agents",
+        "product": "Microsoft Foundry (Hosted Agents)",
+        "date": "2026-12-16",
+        "relevance": "high",
+        "description": "Referenzarchitektur, wie Hosted Agents kontrolliert und mit Nutzeridentität angebunden werden: ein 'Enterprise Agent Gateway' validiert IdP-Tokens und stellt ein eigenes kurzlebiges Gateway-JWT aus, statt das Original-Token weiterzureichen. Für Nutzeridentität gibt es zwei Optionen: Foundry-verwaltete Delegation über Toolboxes oder anwendungsverwaltetes Token-Forwarding via Entra On-Behalf-Of-Flow. Vier getrennte Credential-Typen sorgen für Least-Privilege und klare Audit-Trennung. Praktischer Impact für Partner: direkt verwertbares Architektur- und Beratungsmuster für Enterprise-Kunden (Finance, Public Sector), die Agenten produktiv und auditierbar an bestehende APIs anbinden wollen – guter Baustein für ein 'AI Agent Governance / Zero-Trust'-Angebot.",
+        "sources": [{"label": "Microsoft Foundry Blog (Tech Community): Centralized Gateway Governance and User Delegation for Microsoft Foundry Hosted Agents", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/centralized-gateway-governance-and-user-delegation-for-microsoft-foundry-hosted-/4581893"}]
+      },
+      {
+        "title": "Microsoft-Foundry-Plugin in der GitHub-Copilot-App allgemein verfügbar",
+        "product": "GitHub Copilot / Microsoft Foundry",
+        "date": "2026-12-14",
+        "relevance": "high",
+        "description": "Das Foundry-Plugin für die GitHub-Copilot-App hat die Public Preview verlassen und ist GA. Neu: eine anpassbare, szenariobasierte Prompt-Galerie, Support für Prompt Agents über den Microsoft-Copilot-Harness (Preview), Durchsuchen von Foundry-Ressourcen während Copilot weiterarbeitet. Hosted Agents lassen sich lokal testen und per 'Deploy to Foundry' ausrollen (erfordert Azure Developer CLI). Praktischer Impact für Partner: Entwickler-/Consultants-Teams können Foundry-Agents direkt im gewohnten GitHub-Copilot-Workflow bauen, lokal testen und deployen – verkürzt Time-to-POC und ist ein gutes Pitch-Argument für Kunden mit bestehenden GitHub-Copilot-Lizenzen.",
+        "sources": [{"label": "Microsoft Foundry Blog: Plugin for Microsoft Foundry is now generally available in the GitHub Copilot app", "url": "https://devblogs.microsoft.com/foundry/plugin-for-microsoft-foundry-is-now-generally-available-in-the-github-copilot-app"}]
+      },
+      {
+        "title": "Offizielles CI/CD-Pattern für Prompt Agents in Microsoft Foundry",
+        "product": "Microsoft Foundry / GitHub Actions",
+        "date": "2026-12-15",
+        "relevance": "medium",
+        "description": "Referenzmuster für CI/CD von Prompt Agents: Git-basierte Review von Agent-Änderungen, Deployment via GitHub Actions mit OpenID-Connect-Login gegen Azure, und eine Store-Deploy-Test-Promote-Sequenz, bei der eine neue Agent-Version erst nach bestandenen Tests/Evaluierungen auf den Produktions-Endpunkt umgeschwenkt wird. Praktischer Impact für Partner: direkt übernehmbares DevOps-Pattern für produktionsreife Agent-Pipelines bei Kunden – Baustein für ein 'Agentic DevOps'-Angebot.",
+        "sources": [{"label": "Microsoft Foundry Blog: CI/CD for prompt agents in Microsoft Foundry", "url": "https://devblogs.microsoft.com/foundry/cicd-for-microsoft-foundry-prompt-agents/"}]
+      },
+      {
+        "title": "Voice Agents in Microsoft Foundry jetzt mit Telefonie-Anbindung",
+        "product": "Microsoft Foundry (Voice Agents) / Azure Communication Services",
+        "date": "2026-12-15",
+        "relevance": "medium",
+        "description": "Voice Agents lassen sich jetzt direkt ans Telefonnetz anbinden: über eine Twilio-Rufnummer, über Microsoft Teams Phone (Auto Attendants/Call Queues) oder über Direct SIP (Preview) für PBX/SBC/Carrier-Trunks bzw. Contact-Center-Plattformen. Eingebaute System-Tools (transfer, collect_dtmf, collect_sms, end_conversation) sowie Monitoring über Application Insights sind verfügbar. Praktischer Impact für Partner: attraktives Pitch-Thema für Kunden mit Kundenservice-Bedarf, besonders in Kombination mit Teams Phone bei bestehenden M365-Kunden.",
+        "sources": [{"label": "Microsoft Foundry Blog (Tech Community): Put Your Voice Agent on the Phone in Minutes with Microsoft Foundry", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/put-your-voice-agent-on-the-phone-in-minutes-with-microsoft-foundry/4577857"}]
+      },
+      {
+        "title": "GPT-image-2.6 Flare und Sunburst in Microsoft Foundry eingeführt",
+        "product": "Azure OpenAI Service / Microsoft Foundry",
+        "date": "2026-12-14",
+        "relevance": "medium",
+        "description": "Nachfolger von GPT-image-2.5: 'Flare' ist auf Geschwindigkeit optimiert (Bildgenerierung in bis zu 6 Sekunden), 'Sunburst' auf Qualität und Konsistenz über mehrere Bearbeitungsschritte. Neu: SVG-Export für Icons/Illustrationen, punktgenaues Image-Markup, einstellbare Detailkomplexität. Preise identisch für beide Modelle: Bild-Input $8,00/Mio. Token (cached $2,00), Bild-Output $30,00; Text-Input $5,00 (cached $1,25). Praktischer Impact für Partner: neue, differenzierte Bildgenerierungsoptionen für Marketing-/Content-Automatisierungsprojekte, SVG-Export erleichtert automatisierte Branding-Pipelines.",
+        "sources": [{"label": "Microsoft Foundry Blog (Tech Community): Introducing GPT-image-2.6 Flare and Sunburst in Microsoft Foundry", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-gpt-image-2-6-flare-and-sunburst-in-microsoft-foundry/4582107"}]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Riesige Finanzierungsrunden prägten die Woche: Perplexity, Ramp und Cyera erreichten neue Rekordbewertungen, während Cognition seine zweite Cybersecurity-Übernahme in zwei Monaten ankündigte und Lovable native mobile Apps per Prompt ermöglicht.",
+    "items": [
+      {
+        "name": "Perplexity erreicht 35-Milliarden-Dollar-Bewertung mit Nvidia-Beteiligung",
+        "date": "2026-12-14",
+        "relevance": "high",
+        "description": "Perplexity schloss eine neue Finanzierungsrunde zu einer Bewertung von 35 Mrd. USD ab (zuvor 20 Mrd. USD im September 2025) mit 'substanzieller Unterstützung' von Nvidia; Rundengröße und Nvidia-Anteil wurden nicht offengelegt. CEO Aravind Srinivas berichtet einen Umsatzanstieg von 4,5x im Jahresvergleich bei 47 % geringerem Cash-Burn und 19 Prozentpunkten höherer Bruttomarge; Unternehmenskunden (darunter 52 der Fortune-100-Firmen) machen 48 % des Umsatzes aus. Nvidia hatte Perplexity zuvor als Launch-Partner für sein offenes Nemotron-4-Modell benannt.",
+        "sources": [
+          {"label": "SiliconANGLE (Primärbericht mit Zitaten)", "url": "https://siliconangle.com/2026/12/14/perplexity-ai-reveals-nvidia-backed-it-with-fresh-funding-at-a-cool-35b-valuation/"}
+        ]
+      },
+      {
+        "name": "Ramp sammelt 3 Mrd. USD ein, Bewertung verdoppelt sich in sechs Monaten auf 78 Mrd. USD",
+        "date": "2026-12-16",
+        "relevance": "high",
+        "description": "Das Finanz-Ops-Startup Ramp schloss eine primäre Finanzierungsrunde über 3 Mrd. USD zu einer Bewertung von 78 Mrd. USD ab, angeführt von Coatue Management mit Beteiligung von Thrive Capital, Founders Fund und TPG. Ramp erwartet bis Jahresende 2026 eine annualisierte Umsatzrate von 2,5 Mrd. USD bei positivem Cashflow und verarbeitet über 350 Mrd. USD annualisiertes Zahlungsvolumen (+170 % YoY) für 100.000 Unternehmen. Das Kapital fließt in den Ausbau der KI-Tools Router, Glass und Inspect (Coding-Agent, der laut Ramp 74 % der internen Pull Requests im letzten Monat schrieb).",
+        "sources": [{"label": "TechCrunch (Primärquelle)", "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/"}]
+      },
+      {
+        "name": "Cyera sichert sich 1 Mrd. USD für KI-Agenten-Sicherheit, Bewertung steigt auf 20 Mrd. USD",
+        "date": "2026-12-16",
+        "relevance": "high",
+        "description": "Das auf Datensicherheit und KI-Agenten-Governance spezialisierte Cybersecurity-Startup Cyera hat 1 Mrd. USD eingesammelt, angeführt von Cyberstarts mit Beteiligung von Goldman Sachs, Accel, Sequoia und Blackstone. Die Bewertung steigt auf 20 Mrd. USD (zuvor 12 Mrd. USD im Juni 2026). Kernprodukt ist Omni, eine Plattform, die in Echtzeit überwacht und freigibt, ob ein KI-Agent auf einen bestimmten Datensatz zugreifen darf; dazu kommt Agent Guardian für Sichtbarkeit und Laufzeitkontrolle von Agenten-Aktivität. Für Consulting-Kunden mit Microsoft-/Enterprise-Umgebungen relevant, da Agenten-Governance zunehmend als eigene Produktkategorie etabliert wird.",
+        "sources": [{"label": "TechCrunch (Primärquelle)", "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"}]
+      },
+      {
+        "name": "Cognition (Devin) übernimmt Zellic – zweite Cybersecurity-Akquisition in zwei Monaten",
+        "date": "2026-12-16",
+        "relevance": "medium",
+        "description": "Cognition, Hersteller des KI-Coding-Agenten Devin, hat die auf Krypto-Sicherheit spezialisierte Firma Zellic übernommen, inklusive des Produkts V12, eines autonomen Application-Security-Agenten. Es ist die zweite Sicherheits-Akquisition von Cognition innerhalb von zwei Monaten nach Corridor Security. Mitgründer Steve Hao begründet den Schritt mit der These, dass Cybersecurity in den nächsten 6–12 Monaten die dringendste Bedrohung für Unternehmen sei, da KI die Angriffskosten schneller senke als die Verteidigungskosten.",
+        "sources": [{"label": "TechCrunch (Primärquelle)", "url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/"}]
+      },
+      {
+        "name": "Lovable ermöglicht natives iOS- und Android-App-Building per Prompt",
+        "date": "2026-12-17",
+        "relevance": "medium",
+        "description": "Der No-Code-KI-App-Builder Lovable erlaubt es nun, native iOS- und Android-Apps über dieselbe promptbasierte Oberfläche zu bauen – inklusive Backend, Testing und App-Store-Einreichung. Technisch basieren die Apps auf Expo/React Native mit nativen UI-Komponenten. Das Feature ist in allen Abo-Stufen verfügbar; bis Jahresende ist die erste mobile App pro Account kostenlos. Konkurrenzkontext: Replit bietet native Mobile-Apps bereits seit Januar 2026, Rork fokussiert sich ebenfalls auf mobile AI-Apps.",
+        "sources": [{"label": "TechCrunch (Primärquelle)", "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"}]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "Anthropic hat sein Risikoprofil für automatisierte KI-Forschung hochgestuft und das Pretraining des nächsten Spitzenmodells verschoben, NIST hat unter dem neuen Begriff 'Super Intelligence' neue Sicherheits-Richtlinienentwürfe veröffentlicht, und die New York Times hat ihre Google-Partnerschaft um ein mehrjähriges KI-Lizenzabkommen erweitert.",
+    "items": [
+      {
+        "title": "Anthropic stuft Risiko durch automatisierte KI-Forschung auf 'ungewiss' hoch, verzögert nächstes Pretraining",
+        "description": "Anthropic veröffentlichte ein Update seines Risk Reports: Die Kategorie 'automatisierte KI-F&E' wurde von 'niedrig' auf 'ungewiss' angehoben – nicht wegen eines konkreten Vorfalls, sondern weil das interne, noch unveröffentlichte 'Model 7' deutlich leistungsfähiger ist als die im August bewerteten Modelle und weil laut Anthropic kein Frontier-Entwickler derzeit über Sicherheitsvorkehrungen verfügt, die den Diebstahl von Modellgewichten zuverlässig verhindern könnten. Konkrete Konsequenz: Das Pretraining des nächsten Frontier-Modells wird bis mindestens Januar 2027 verschoben; zudem wird testweise eine 14-tägige Wartefrist vor dem Einsatz neuer Frontier-Modelle für Capability-Forschung eingeführt.",
+        "sources": [
+          {"label": "Anthropic – Risk Report Updates (Primärquelle)", "url": "https://anthropic.com/news/risk-report-updates"},
+          {"label": "Al Jazeera – Anthropic says 'catastrophic' AI risks have grown", "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment"}
+        ]
+      },
+      {
+        "title": "NIST benennt KI-Risikorahmen in 'Super Intelligence' um und veröffentlicht neue Kontroll-Entwürfe",
+        "description": "NIST veröffentlichte die ersten öffentlichen Entwürfe der zweiteiligen Reihe IR 8605 'Control Overlays for SI Systems' (COSIS): IR 8605 beschreibt die Methodik, IR 8605A schlägt einen konkreten Startsatz von SP-800-53-Kontrollen für 'prädiktive SI-Systeme' vor. 'SI' steht für 'Super Intelligence' – NIST hat diesen Begriff anstelle von 'Artificial Intelligence' übernommen, gestützt auf die Executive Order 14434 vom 29. September 2026. Parallel veröffentlichte NIST den Entwurf eines 'SI Risk Management Framework 2.0'. Für IT-Dienstleister mit US-Behördenkunden relevant, da sich damit die behördliche Terminologie und Prüfanforderungen für fortgeschrittene KI-Systeme verschieben.",
+        "sources": [
+          {"label": "NIST/CSRC – IR 8605 ipd-Serie veröffentlicht (Primärquelle)", "url": "https://csrc.nist.gov/news/2026/nist-ir-8605-ipd-series-released-for-comments"},
+          {"label": "NIST – SI Risk Management Framework", "url": "https://www.nist.gov/itl/si-risk-management-framework"}
+        ]
+      },
+      {
+        "title": "New York Times erweitert Google-Partnerschaft um mehrjährigen KI-Lizenzvertrag",
+        "description": "Die New York Times gab bekannt, ihre bestehende kommerzielle Partnerschaft mit Google um eine mehrjährige Lizenzierung ihrer journalistischen Inhalte für Googles KI-Produkte zu erweitern. Laut Berichterstattung darf Google damit in Echtzeit-Zusammenfassungen und kurzen Auszügen auf NYT-Artikel zugreifen. Finanzielle Details wurden nicht offengelegt. Die Times bleibt nicht Teil von Googles separatem 'News AI'-Pilotprogramm, sondern hat einen eigenen Direktvertrag geschlossen, während sie ihre laufenden Urheberrechtsklagen gegen OpenAI und Microsoft unverändert fortführt.",
+        "sources": [
+          {"label": "Engadget – New York Times enters AI content partnership with Google", "url": "https://engadget.com/2347115/new-york-times-enters-ai-content-partnership-with-google"},
+          {"label": "Unite.AI – New York Times adds AI content licensing to Google partnership", "url": "https://www.unite.ai/new-york-times-adds-ai-content-licensing-to-google-partnership/"}
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "OpenAI hat Custom GPTs eingestellt, während der Insolvenzverkauf von Character.AI vor Gericht in eine dreitägige Verhandlungsrunde ging.",
+    "items": [
+      {
+        "company": "OpenAI",
+        "description": "OpenAI hat Custom GPTs zum 11. Dezember 2026 planmäßig abgeschaltet: Sie verschwinden aus der Seitenleiste, nicht migrierte Links zeigen 'Not Found'. Als Ersatz verweist OpenAI auf das neue Plugin-Format (Anweisungen werden zu 'Skills') sowie auf Projects; Custom Actions müssen manuell nachgebaut werden. Enterprise- und FedRAMP-Workspaces mit genehmigter Verschiebung laufen bis 28. Februar 2027 weiter.",
+        "sources": [{"label": "OpenAI Help Center – Custom GPT Retirement and Migration FAQ", "url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"}]
+      },
+      {
+        "company": "Character.AI (Character Technologies)",
+        "description": "Vor dem US-Insolvenzgericht in Delaware fand vom 14. bis 16. Dezember 2026 eine auf drei Tage verlängerte Anhörung statt, um den Section-363-Verkauf von Character.AI zu genehmigen: Die Plattform soll für 24,7 Mio. USD an die von Octave Advisors unterstützte Smirks and Pangs Acquisition LLC gehen, während Disney für 20 Mio. USD eine Technologielizenz erhält. Einwände kamen von einem Gläubigerausschuss und einer Datenschutz-Ombudsfrau, die strengere Vorgaben für den Umgang mit Chatprotokollen Minderjähriger forderte.",
+        "sources": [
+          {"label": "ppc.land – No chess clock, no sealed doors: Character.ai's sale fight gets a third day", "url": "https://ppc.land/no-chess-clock-no-sealed-doors-character-ais-sale-fight-gets-a-third-day/"},
+          {"label": "Bloomberg Government – Character.ai Data Sale Needs Guardrails, Privacy Ombudsman Says", "url": "https://news.bgov.com/bankruptcy-law/character-ai-data-sale-needs-guardrails-privacy-ombudsman-says"}
+        ]
+      }
+    ]
+  }
+}
