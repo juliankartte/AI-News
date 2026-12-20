@@ -1,7 +1,9 @@
 # Themen
 
 ## Warteschlange
-- Speculative Decoding: wie ein kleines Draft-Modell die Inferenz eines großen Modells beschleunigt, und wann sich das lohnt
+- Recursive Self-Improvement: wie KI-Systeme sich selbst oder ihre Nachfolger verbessern, welche Mechanismen es heute wirklich gibt und wo die Grenzen liegen
+- MCP Apps: wie MCP-Server interaktive Oberflächen liefern, wie das technisch funktioniert und wann man es einsetzt
+- Decision-Modelle: kleine, spezialisierte Modelle für Routing, Klassifikation und Scoring statt eines großen Modells, und wann sich das lohnt
 
 ## Vorschläge
 
