@@ -5,7 +5,7 @@ export const PODCAST = {
     'This podcast is AI-generated, including both voices.',
   author: 'Julian Kartte',
   /** Public address for directory verification. Empty = not included in the feed. */
-  ownerEmail: '',
+  ownerEmail: 'underthehood.pod@outlook.com',
   cover: 'podcast-cover.png',
   /** Filled in once the feed is listed there. */
   spotifyUrl: '',
