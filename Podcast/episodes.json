@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "id": "2026-12-20-mcp-apps",
+    "date": "2026-12-20",
+    "title": "MCP Apps: Interactive User Interfaces for MCP Tools",
+    "topic": "MCP Apps",
+    "summary": "MCP Apps is an MCP extension that lets a tool point at a predeclared HTML resource, which the host renders in a sandboxed iframe and which talks to the host over JSON-RPC via postMessage. The episode walks through the lifecycle, the split between what the model sees and what the UI sees, the Content Security Policy model, and per-host support differences including Microsoft 365 Copilot. It closes with when a UI is worth adding and when plain text or a normal web app is the better choice.",
+    "tags": [
+      "mcp",
+      "mcp-apps",
+      "agents",
+      "tool-use",
+      "security"
+    ],
+    "sources": [
+      {
+        "label": "MCP Apps specification (stable, 2026-01-26)",
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-apps/main/specification/2026-01-26/apps.mdx"
+      },
+      {
+        "label": "MCP Apps specification (draft)",
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-apps/main/specification/draft/apps.mdx"
+      },
+      {
+        "label": "MCP blog: MCP Apps announcement",
+        "url": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/"
+      },
+      {
+        "label": "MCP Apps overview (modelcontextprotocol.io)",
+        "url": "https://modelcontextprotocol.io/extensions/apps/overview"
+      },
+      {
+        "label": "ext-apps SDK docs: overview",
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-apps/main/docs/overview.md"
+      },
+      {
+        "label": "ext-apps SDK docs: patterns",
+        "url": "https://raw.githubusercontent.com/modelcontextprotocol/ext-apps/main/docs/patterns.md"
+      },
+      {
+        "label": "MCP Apps quickstart",
+        "url": "https://apps.extensions.modelcontextprotocol.io/api/documents/quickstart.html"
+      },
+      {
+        "label": "MCP client support matrix",
+        "url": "https://modelcontextprotocol.io/extensions/client-matrix"
+      },
+      {
+        "label": "Claude: MCP Apps design guidelines",
+        "url": "https://claude.com/docs/connectors/building/mcp-apps/design-guidelines.md"
+      },
+      {
+        "label": "OpenAI: MCP Apps in ChatGPT",
+        "url": "https://developers.openai.com/apps-sdk/mcp-apps-in-chatgpt/"
+      },
+      {
+        "label": "Microsoft Learn: MCP Apps in Microsoft 365 Copilot",
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-mcp-apps"
+      },
+      {
+        "label": "VS Code: MCP Apps support",
+        "url": "https://code.visualstudio.com/blogs/2026/01/26/mcp-apps-support"
+      }
+    ],
+    "script": "Podcast/scripts/2026-12-20-mcp-apps.md"
+  }
+]
