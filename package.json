@@ -7,7 +7,10 @@
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test \"scripts/podcast/*.test.ts\"",
+    "podcast:check": "node scripts/podcast/check.ts",
+    "podcast:audio": "node scripts/podcast/synthesize.ts"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.11",
