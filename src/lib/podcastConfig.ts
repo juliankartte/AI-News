@@ -8,6 +8,6 @@ export const PODCAST = {
   ownerEmail: 'underthehood.pod@outlook.com',
   cover: 'podcast-cover.png',
   /** Filled in once the feed is listed there. */
-  spotifyUrl: '',
+  spotifyUrl: 'https://open.spotify.com/show/0oIkKi5NieRbLTUuHae2VM',
   appleUrl: '',
 };
