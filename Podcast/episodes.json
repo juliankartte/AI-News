@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "2026-12-20-pipeline-test",
+    "date": "2026-12-20",
+    "title": "Test episode: speculative decoding",
+    "topic": "Pipeline test",
+    "summary": "A short test of the audio pipeline. This episode will be removed again.",
+    "tags": ["test"],
+    "sources": [
+      { "label": "Leviathan et al.: Fast Inference from Transformers via Speculative Decoding", "url": "https://arxiv.org/abs/2211.17192" },
+      { "label": "Chen et al.: Accelerating Large Language Model Decoding with Speculative Sampling", "url": "https://arxiv.org/abs/2302.01318" }
+    ],
+    "script": "Podcast/scripts/2026-12-20-pipeline-test.md"
+  }
+]
