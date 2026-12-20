@@ -1,0 +1,9 @@
+.claude
+.local
+
+# Astro / Node build artifacts
+node_modules/
+dist/
+.astro/
+.DS_Store
+npm-debug.log*
