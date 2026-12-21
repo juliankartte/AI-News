@@ -8,7 +8,8 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test \"scripts/podcast/*.test.ts\"",
+    "test": "node --test \"scripts/**/*.test.ts\"",
+    "reports:check": "node scripts/reports/check.ts",
     "podcast:check": "node scripts/podcast/check.ts",
     "podcast:audio": "node scripts/podcast/synthesize.ts"
   },

@@ -1,0 +1,343 @@
+{
+  "date": "2026-07-03",
+  "period": "2026-06-26/2026-07-03",
+  "executive_summary": {
+    "intro": "The week of June 26 to July 3, 2026 marks a strategic shift in the relationship between frontier labs and regulators: following the Fable 5 crisis, Anthropic agreed on a structured 'Frontier AI Governance Compact' with the US government and drastically cut the cost of top-tier agentic performance with Claude Sonnet 5, while OpenAI's GPT-5.6 family remains tied to a government gate and Google struggles with a delayed Gemini 3.5 Pro release and a massive share price drop.",
+    "highlights": [
+      "Claude Sonnet 5 becomes the default model: Anthropic's most agentic Sonnet version reaches near Opus 4.8 quality at a fraction of the price as of June 30 and has been the default for all Free and Pro users since July 1.",
+      "Fable 5 returns, new governance framework established: After an 18-day export control block, Fable 5 has been available globally again since July 1; in parallel, Anthropic agreed with the US government on a pre-release cooperation framework, including joint risk scoring with Amazon, Microsoft, and Google.",
+      "GPT-5.6 remains reserved for government-approved partners: OpenAI's new Sol/Terra/Luna family launched on June 26 exclusively for around 20 organizations cleared by the US government; broad availability is not expected until mid-July.",
+      "EU AI Act simplification finalized: On June 29, the Council gave the final green light to the simplification package — high-risk obligations move to December 2027, while transparency obligations remain set for August 2, 2026.",
+      "Microsoft Agent 365 becomes mandatory: Since July 1, security features for Copilot Studio and Foundry agents require an Agent 365 license — immediate action needed for all Microsoft partner projects."
+    ]
+  },
+  "models": {
+    "summary": "Anthropic dominates the week with two milestones — a drastically cheaper agentic flagship (Sonnet 5) and the return of Fable 5 after the export control block — while OpenAI's GPT-5.6 family and xAI's Grok 4.5 remain behind access barriers for now, and Meituan open-sources LongCat-2.0, the largest coding model to date trained entirely on Chinese chips.",
+    "items": [
+      {
+        "name": "Claude Sonnet 5",
+        "provider": "Anthropic",
+        "type": "LLM (Agentic)",
+        "highlight": "Most agentic Sonnet version to date, near Opus 4.8 performance at an introductory price of $2/$10 per million tokens; default for all Free/Pro users since July 1. The first week in practice does show friction, however: the new tokenizer produces 1.0–1.35× more tokens, and removed temperature/sampling parameters broke integrations at Cursor, Zapier, and Lovable.",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Anthropic",
+            "url": "https://www.anthropic.com/news/claude-sonnet-5"
+          },
+          {
+            "label": "unrot.co Weekly AI News",
+            "url": "https://unrot.co/blogs/weekly-ai-news-june-23-july-1-2026"
+          }
+        ]
+      },
+      {
+        "name": "Claude Fable 5",
+        "provider": "Anthropic",
+        "type": "LLM (Frontier)",
+        "highlight": "Returned globally on July 1 after an 18-day export control block ordered by the US government (Claude.ai, Platform API, Claude Code, Claude Cowork). A new safety classifier blocks the triggering jailbreak in more than 99% of cases, but sometimes produces false positives on legitimate security requests (vulnerability scanning, cryptography analysis).",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "BuildFastWithAI News",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026"
+          }
+        ]
+      },
+      {
+        "name": "GPT-5.6 Sol / Terra / Luna",
+        "provider": "OpenAI",
+        "type": "LLM (3 Tiers)",
+        "highlight": "New model family with a durable tiering logic (Sol=flagship $5/$30, Terra=mid-cost $2.50/$15, Luna=fast/cheap $1/$6 per million tokens). At the request of the US government, initially available exclusively to around 20 vetted partners in Codex/API; according to OpenAI, broad release only 'in the coming weeks'.",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "OpenAI",
+            "url": "https://openai.com/index/previewing-gpt-5-6-sol/"
+          },
+          {
+            "label": "VentureBeat",
+            "url": "https://venturebeat.com/technology/openai-unveils-gpt-5-6-sol-terra-and-luna-models-but-only-accessible-to-limited-preview-partners-for-now-per-us-gov"
+          }
+        ]
+      },
+      {
+        "name": "LongCat-2.0",
+        "provider": "Meituan",
+        "type": "LLM (Open-Weight, Coding)",
+        "context": "1M tokens",
+        "highlight": "1.6 trillion parameters (MoE, ~33–56 billion active per token) — the first trillion-parameter model trained entirely on Chinese chips without Nvidia/AMD hardware (50,000-card cluster). Achieves 59.5 on SWE-bench Pro (ahead of GPT-5.5's 58.6), released on June 30 under the MIT license.",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "VentureBeat",
+            "url": "https://venturebeat.com/technology/meituan-open-sources-longcat-2-0-the-1-6t-near-frontier-agentic-coding-model-thats-been-leading-openrouter-trained-entirely-on-chinese-chips"
+          }
+        ]
+      },
+      {
+        "name": "Gemini 3.1 Flash Image / Gemini 3 Pro Image",
+        "provider": "Google DeepMind",
+        "type": "Multimodal (Image Generation)",
+        "highlight": "Two new image generation models (June 30) — $0.50/$3.00 and $2.00/$12.00 per million tokens respectively, available immediately via AI Studio and the Gemini API. This contrasts with the actual Gemini 3.5 Pro flagship, which was pushed to July for quality rework (token efficiency, coding, multi-step reasoning).",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "BuildFastWithAI News",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-1-2026"
+          }
+        ]
+      },
+      {
+        "name": "Grok 4.5",
+        "provider": "xAI",
+        "type": "LLM (Private Beta)",
+        "highlight": "1.5 trillion parameters (V9 base, further trained on Cursor IDE coding data), in real-world use in private beta since June 28 exclusively at SpaceX and Tesla. No public API, no release date, no independent benchmarks — performance claims so far come only from xAI itself.",
+        "relevance": "low",
+        "sources": [
+          {
+            "label": "TechTimes",
+            "url": "https://www.techtimes.com/articles/319314/20260629/grok-45-enters-private-beta-spacex-tesla-no-public-access-no-independent-benchmark.htm"
+          }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "The week in developer tools was quieter than on the model front: X opened an official MCP server, joining the growing ranks of platform-operated MCP endpoints, while Cursor opens up mobile access to running coding agent sessions with an iOS app.",
+    "items": [
+      {
+        "name": "X MCP Server",
+        "release": "GA",
+        "date": "2026-06-30",
+        "relevance": "medium",
+        "description": "X (formerly Twitter) has released an officially hosted MCP server that lets AI tools such as Claude, Cursor, and Grok Build access the X API with the user permissions of the respective account. Write endpoints are deliberately excluded — autonomous posting is therefore not possible. X joins the growing list of platforms with official MCP servers (including GitHub, Slack, Notion, Stripe, Salesforce).",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/06/30/x-now-offers-an-mcp-server-to-make-its-platform-easier-for-ai-tools-to-use/"
+          }
+        ]
+      },
+      {
+        "name": "Cursor iOS App",
+        "date": "2026-07-01",
+        "relevance": "low",
+        "description": "Cursor launched an iOS app on Product Hunt that lets you monitor and control running coding agent sessions on the go — an additional mobile access point alongside the desktop IDE, without changing the core workflow.",
+        "sources": [
+          {
+            "label": "BuildFastWithAI News",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-1-2026"
+          }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "Away from the frontier models, OpenClaw, a self-hosted personal AI assistant gateway, continues to grow fastest among open-source projects, connecting LLMs directly with popular messaging apps.",
+    "items": [
+      {
+        "name": "OpenClaw",
+        "languageType": "Personal AI Gateway",
+        "stars": "~380K",
+        "relevance": "medium",
+        "description": "OpenClaw, a self-hosted personal AI assistant gateway that connects LLMs directly with Signal, Telegram, WhatsApp, Discord, and iMessage, remains the fastest-growing open-source project and has now reached around 380,000 GitHub stars. For teams that want to run their own assistants without cloud lock-in, it is currently the most closely watched reference architecture.",
+        "sources": [
+          {
+            "label": "GitHub openclaw/openclaw",
+            "url": "https://github.com/openclaw/openclaw"
+          },
+          {
+            "label": "AI Tool Radar",
+            "url": "https://aitoolradar.io/blog/open-source-ai-radar-june-2026"
+          }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft is tightening the agent governance regime this week: from July 1, an Agent 365 license is mandatory for security features of Foundry and Copilot Studio agents, Claude Sonnet 5 reaches GA in Microsoft Foundry on the same day, and the certification landscape for Azure AI partners is being reorganized with the switch from AI-102 to AI-103.",
+    "items": [
+      {
+        "title": "Microsoft Agent 365 — License Requirement for Agent Security",
+        "product": "Microsoft Agent 365 / Foundry / Copilot Studio",
+        "date": "2026-07-01",
+        "relevance": "high",
+        "description": "Since July 1, AI agent security features for Copilot Studio and Microsoft Foundry agents are no longer covered by existing Defender for Cloud or Defender for Cloud Apps licenses, but require an Agent 365 license (part of M365 E7 from $99/user/month, or standalone from $15/user/month). Tenants without a suitable license lose access to security and governance features from this date — immediate action needed for every partner project with Foundry or Copilot Studio agents.",
+        "sources": [
+          {
+            "label": "SAMexpert",
+            "url": "https://samexpert.com/agent-365/"
+          },
+          {
+            "label": "Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/transition-agent-security-to-agent-365"
+          }
+        ]
+      },
+      {
+        "title": "Claude Sonnet 5 — General Availability in Microsoft Foundry",
+        "product": "Microsoft Foundry",
+        "date": "2026-07-01",
+        "relevance": "high",
+        "description": "Anthropic's Claude Sonnet 5 is now generally available in Microsoft Foundry and can be integrated into agentic applications via Foundry Agent Service and Microsoft IQ — with Azure-native authentication, billing, networking, and a choice of data residency (Global or US data zone). Introductory pricing is $2/$10 per million input/output tokens until August 31, then $3/$15. For Microsoft partners, this removes the need for a separate Anthropic contract for production Sonnet 5 workloads.",
+        "sources": [
+          {
+            "label": "Microsoft Tech Community",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/claude-sonnet-5-is-now-generally-available-in-microsoft-foundry/4530737"
+          },
+          {
+            "label": "Anthropic",
+            "url": "https://www.anthropic.com/news/claude-in-microsoft-foundry"
+          }
+        ]
+      },
+      {
+        "title": "AI-102 → AI-103: Certification Transition Completed",
+        "product": "Microsoft Learn / Azure Certifications",
+        "date": "2026-06-30",
+        "relevance": "medium",
+        "description": "The 'Azure AI Engineer Associate' certification (AI-102) was officially retired on June 30 and replaced by 'Azure AI Apps and Agents Developer Associate' (AI-103), which has been available since June 19. AI-103 shifts the focus clearly toward agentic solutions (30–35% of the exam) and the Foundry Python SDK — partner teams with AI-102-certified staff should plan for recertification.",
+        "sources": [
+          {
+            "label": "Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-apps-and-agents-developer-associate/"
+          },
+          {
+            "label": "Microsoft Tech Community",
+            "url": "https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-azure-ai-apps-and-agents-developer-associate/4494126"
+          }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Anthropic expands its portfolio with its own workbench for scientists, openly taking on OpenAI's GPT-Rosalind and Google's Isomorphic Labs; in parallel, the funding landscape for applied AI infrastructure remains active.",
+    "items": [
+      {
+        "name": "Claude Science",
+        "date": "2026-06-30",
+        "relevance": "high",
+        "description": "At the event 'The Briefing: AI for Science' in San Francisco, Anthropic launched 'Claude Science' — not a new model version, but a research environment that connects more than 60 scientific databases (genomics, proteomics, chemistry) with the existing Claude models (incl. Opus 4.8), without special gating. An accompanying grant program awards API credits worth $30,000 to 50 research projects (applications until July 15). It positions Anthropic in the emerging three-way race against OpenAI's enterprise-gated GPT-Rosalind and Google's proprietary Isomorphic Labs.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/06/30/anthropics-claude-science-bets-on-workflow-not-a-new-model-to-win-over-scientists/"
+          },
+          {
+            "label": "BuildFastWithAI News",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026"
+          }
+        ]
+      },
+      {
+        "name": "Higharc — $95 Million Series C",
+        "date": "2026-06-30",
+        "relevance": "low",
+        "description": "Higharc secured a $95 million Series C round led by Insight Partners (more than $170 million in total funding) for AI-powered software across the design-to-construction cycle in homebuilding.",
+        "sources": [
+          {
+            "label": "Tech Startups",
+            "url": "https://techstartups.com/2026/06/30/venture-capital-startup-funding-roundup-june-30-2026/"
+          }
+        ]
+      },
+      {
+        "name": "EquiLibre Technologies — Series A (>$500 Million Valuation)",
+        "date": "2026-06-30",
+        "relevance": "low",
+        "description": "EquiLibre Technologies, a Prague-based AI lab founded by three former DeepMind researchers, closed a Series A led by Creandum at a valuation of more than $500 million; its focus is on reinforcement learning techniques from poker AI for use in quant hedge funds.",
+        "sources": [
+          {
+            "label": "Tech Startups",
+            "url": "https://techstartups.com/2026/06/30/venture-capital-startup-funding-roundup-june-30-2026/"
+          }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "The week marks a strategic shift in the relationship between frontier labs and regulators: the EU finally closes its simplification package, while the US moves from reactive export controls to a negotiated pre-release cooperation framework — with the first visible labor market effects from AI automation.",
+    "items": [
+      {
+        "title": "EU AI Act: Council gives final green light to simplification package",
+        "description": "On June 29, the Council of the EU gave final approval to the AI Act simplification package, after Parliament had already approved it on June 16. High-risk obligations for standalone AI systems move from August 2026 to December 2027, and AI embedded in products (e.g. medical devices, machinery) has until August 2028. Newly banned from December 2, 2026: AI-generated non-consensual intimate imagery and CSAM.",
+        "sources": [
+          {
+            "label": "Council of the EU",
+            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/29/artificial-intelligence-council-gives-final-green-light-to-simplify-and-streamline-rules/"
+          },
+          {
+            "label": "Morgan Lewis",
+            "url": "https://www.morganlewis.com/pubs/2026/06/eu-approves-delays-and-other-amendments-to-certain-eu-ai-act-obligations-what-businesses-should-know"
+          }
+        ]
+      },
+      {
+        "title": "Frontier AI Governance Compact between Anthropic and the US government",
+        "description": "After the two-week Fable 5 crisis, Anthropic and the US government agreed on a structured cooperation framework on June 30: expanded pre-release access for agencies, accelerated exchange on jailbreak findings, participation in a clearinghouse for critical infrastructure vulnerabilities, and a risk scoring framework developed jointly with Amazon, Microsoft, and Google that is intended to enable more proportionate responses instead of emergency export controls in future.",
+        "sources": [
+          {
+            "label": "BuildFastWithAI News",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026"
+          }
+        ]
+      },
+      {
+        "title": "White House negotiates voluntary standards framework for frontier models",
+        "description": "According to the Financial Times and Reuters (July 2), the White House is negotiating with leading AI labs on classified benchmarks for designation as a 'covered frontier model', a 30-day review process, and rules for international access — an announcement is expected in the week from July 7. In addition, under the June 2 Executive Order, an NSA-led classified benchmarking process and the final voluntary pre-release framework must be in place by August 1.",
+        "sources": [
+          {
+            "label": "BuildFastWithAI News",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026"
+          }
+        ]
+      },
+      {
+        "title": "US June jobs report: first measurable effects of AI automation",
+        "description": "The BLS report for June (published July 3) shows only 57,000 new jobs, well short of the consensus estimate of 185,000; according to RAISE US, 88,000 US job losses in 2026 are already directly attributable to AI, especially in entry-level knowledge work — a politically sensitive issue ahead of the midterms.",
+        "sources": [
+          {
+            "label": "BuildFastWithAI News",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026"
+          }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Google comes under further pressure from the Gemini 3.5 Pro delay and a massive share price drop, while Anthropic prepares its IPO course for October and OpenAI publicly calls for a new global AI order despite the GPT-5.6 gating.",
+    "items": [
+      {
+        "company": "Google DeepMind",
+        "description": "Google pushed Gemini 3.5 Pro from June to July for rework on token efficiency, coding performance, and multi-step reasoning, and subsequently lost around $225 billion in market capitalization in a single trading session — amid the ongoing departure of core researchers to OpenAI and Anthropic.",
+        "sources": [
+          {
+            "label": "Startup Fortune",
+            "url": "https://startupfortune.com/google-delays-gemini-35-pro-to-july-as-talent-exodus-deepens-the-pressure-on-its-ai-ambitions/"
+          }
+        ]
+      },
+      {
+        "company": "Anthropic",
+        "description": "Anthropic is preparing an IPO for October 2026 at a valuation of $965 billion; the number of customers with more than $1 million in annualized revenue passed 1,000 and has doubled in under two months.",
+        "sources": [
+          {
+            "label": "BuildFastWithAI News",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-july-3-2026"
+          }
+        ]
+      },
+      {
+        "company": "OpenAI",
+        "description": "Sam Altman publicly called for a new global 'world order' for AI governance, while OpenAI is losing ground in the competition with Google and Anthropic and its own GPT-5.6 family is still accessible only to selected government partners.",
+        "sources": [
+          {
+            "label": "Fortune",
+            "url": "https://fortune.com/2026/07/02/sam-altman-new-world-order-ai-openai-google-anthropic/"
+          }
+        ]
+      }
+    ]
+  }
+}

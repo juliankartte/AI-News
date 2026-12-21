@@ -1,0 +1,328 @@
+{
+  "date": "2026-05-08",
+  "period": "2026-04-24/2026-05-08",
+  "executive_summary": {
+    "intro": "Two eventful weeks with GPT-5.5 Instant in Microsoft Foundry, the open-source frontier release DeepSeek V4, Anthropic's groundbreaking Mythos model and a historic Google investment in Anthropic.",
+    "highlights": [
+      "GPT-5.5 Instant in Microsoft Foundry (May 5): OpenAI's newest chat model is available as gpt-chat-latest in Azure/Microsoft Foundry — 52.5% fewer hallucinations, a direct replacement for GPT-5.3-Instant.",
+      "DeepSeek V4 — open-source frontier (April 24): 1.6T-parameter MoE model under the MIT license, 1M token context, frontier-level performance at a fraction of the cost.",
+      "Anthropic Claude Mythos + Project Glasswing: A model not publicly available, with groundbreaking cybersecurity capabilities — it finds zero-days in all major operating systems.",
+      "Google invests $40 billion in Anthropic: In return, Anthropic committed $200 billion to Google Cloud — the strongest strategic signal yet for the Google-Anthropic alliance.",
+      "EU AI Act Omnibus — agreement on May 7: Council and Parliament have agreed on simplifications to the AI Act rules. Full application from August 2, 2026."
+    ]
+  },
+  "models": {
+    "summary": "DeepSeek V4 introduces the open-source frontier model with an MIT license and 1M token context, while Anthropic's Claude Mythos Preview causes a stir with its cybersecurity capabilities; GPT-5.5 Instant becomes the new ChatGPT default.",
+    "items": [
+      {
+        "name": "GPT-5.5 Instant",
+        "provider": "OpenAI",
+        "type": "LLM",
+        "highlight": "52.5% fewer hallucinations vs. GPT-5.3; new ChatGPT default model; in Foundry as gpt-chat-latest",
+        "relevance": "high",
+        "sources": [
+          { "label": "OpenAI", "url": "https://openai.com/index/gpt-5-5-instant/" },
+          { "label": "TechCrunch", "url": "https://techcrunch.com/2026/05/05/openai-releases-gpt-5-5-instant-a-new-default-model-for-chatgpt/" }
+        ]
+      },
+      {
+        "name": "DeepSeek V4 Pro",
+        "provider": "DeepSeek",
+        "type": "LLM (MoE, Open)",
+        "context": "1M tokens",
+        "highlight": "1.6T total / 49B active parameters; MIT license; rivals closed-source frontier models",
+        "relevance": "high",
+        "sources": [
+          { "label": "DeepSeek API Docs", "url": "https://api-docs.deepseek.com/news/news260424" },
+          { "label": "MIT Review", "url": "https://www.technologyreview.com/2026/04/24/1136422/why-deepseeks-v4-matters/" }
+        ]
+      },
+      {
+        "name": "DeepSeek V4 Flash",
+        "provider": "DeepSeek",
+        "type": "LLM (MoE, Open)",
+        "context": "1M tokens",
+        "highlight": "284B total / 13B active; smallest activation footprint of all Tier 1 models; ideal for self-hosting",
+        "relevance": "high",
+        "sources": [
+          { "label": "HuggingFace", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" }
+        ]
+      },
+      {
+        "name": "Gemini 3.1 Pro",
+        "provider": "Google",
+        "type": "LLM / Multimodal",
+        "context": "2M tokens",
+        "highlight": "ARC-AGI-2: 77.1%; built-in tools + function calling can be combined; native image embedding",
+        "relevance": "medium",
+        "sources": [
+          { "label": "Google Blog", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/" }
+        ]
+      },
+      {
+        "name": "Claude Mythos Preview",
+        "provider": "Anthropic",
+        "type": "LLM (restricted)",
+        "highlight": "93.9% SWE-bench; GPQA Diamond: 94.6%; not public; security focus; part of Project Glasswing",
+        "relevance": "high",
+        "sources": [
+          { "label": "Anthropic red", "url": "https://red.anthropic.com/2026/mythos-preview/" },
+          { "label": "The Hacker News", "url": "https://thehackernews.com/2026/04/anthropics-claude-mythos-finds.html" }
+        ]
+      },
+      {
+        "name": "NVIDIA Nemotron 3 Nano Omni",
+        "provider": "NVIDIA",
+        "type": "Multimodal (Open)",
+        "context": "256K tokens",
+        "highlight": "30B-A3B hybrid MoE; unified vision + audio + text; available via HuggingFace & OpenRouter",
+        "relevance": "medium",
+        "sources": [
+          { "label": "NVIDIA Blog", "url": "https://blogs.nvidia.com/blog/nemotron-3-nano-omni-multimodal-ai-agents/" }
+        ]
+      },
+      {
+        "name": "GLM-5.1",
+        "provider": "Zhipu AI",
+        "type": "LLM (Open)",
+        "highlight": "Trained on Huawei Ascend; 1.2% hallucination rate; part of the Chinese frontier wave",
+        "relevance": "low",
+        "sources": [
+          { "label": "LLM Stats", "url": "https://llm-stats.com/ai-news" }
+        ]
+      },
+      {
+        "name": "Kimi K2.6",
+        "provider": "Moonshot",
+        "type": "LLM (Open)",
+        "highlight": "Agentic engineering at frontier level at significantly lower cost",
+        "relevance": "low",
+        "sources": [
+          { "label": "LLM Stats", "url": "https://llm-stats.com/ai-news" }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "GitHub Copilot gets its most extensive update in months with BYOK and Agent Mode; the MCP ecosystem explodes to 200+ community servers; Microsoft Agent Framework as the consolidated standard.",
+    "items": [
+      {
+        "name": "GitHub Copilot — April Releases (VS Code)",
+        "release": "April 2026",
+        "date": "2026-05-06",
+        "relevance": "high",
+        "description": "The most extensive update in months: semantic search now in all workspaces, a new /chronicle feature, a 56% SWE-bench score. BYOK: your own API keys (OpenRouter, Foundry, Anthropic, Google) directly in VS Code; Agent Mode with inline diffs, browser tab sharing, terminal read/write; Token Efficiency with smart prompt caching.",
+        "sources": [
+          { "label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-05-06-github-copilot-in-visual-studio-code-april-releases/" }
+        ]
+      },
+      {
+        "name": "MCP (Model Context Protocol) — 2026 Roadmap",
+        "relevance": "high",
+        "description": "The ecosystem has exploded: >200 community MCP servers (GitHub, Slack, PostgreSQL, Stripe, Figma, Docker, Kubernetes). Three feature groups: Stateless HTTP Transport for horizontal scaling, MCP Server Cards (.well-known metadata) for standard discovery, Tasks Primitive for async long-running operations.",
+        "sources": [
+          { "label": "MCP Blog", "url": "https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/" },
+          { "label": "The New Stack", "url": "https://thenewstack.io/model-context-protocol-roadmap-2026/" }
+        ]
+      },
+      {
+        "name": "Microsoft Agent Framework (AutoGen + Semantic Kernel)",
+        "relevance": "high",
+        "description": "Microsoft has merged Semantic Kernel and AutoGen into the Microsoft Agent Framework — multi-agent orchestration, session-based state management, type safety and telemetry. In April it was supplemented by the Agent Governance Toolkit (open source) for LangChain callbacks, CrewAI task decorators and MAF middleware.",
+        "sources": [
+          { "label": "Help Net Security", "url": "https://www.helpnetsecurity.com/2026/04/03/microsoft-ai-agent-governance-toolkit/" }
+        ]
+      },
+      {
+        "name": "AI Coding Assistants — Market situation in May 2026",
+        "relevance": "medium",
+        "description": "Cursor: Benchmark for the AI-native IDE experience; Pro ($20/mo) with GPT-5.4, Claude Opus 4.6, Gemini 3 Pro. GitHub Copilot: $10/mo, Agent Mode since March 2026. Cline: 5 million installs, open source. Claude Code: Direct CLI competitor to Cursor.",
+        "sources": [
+          { "label": "Dev.to comparison", "url": "https://dev.to/linou518/the-2026-ai-coding-assistant-showdown-cursor-vs-copilot-vs-windsurf-vs-cline-vs-claude-code-64e" }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "DeepSeek V4 under the MIT license is the standout open-source release of the period — frontier quality at a fraction of the proprietary cost.",
+    "items": [
+      {
+        "name": "DeepSeek V4 (Pro + Flash)",
+        "date": "2026-04-24",
+        "relevance": "high",
+        "description": "DeepSeek V4 Pro (1.6T total / 49B active) and V4 Flash (284B / 13B active) under the MIT license with 1M token context. Rivals closed-source frontier models at a fraction of the cost — self-hosting is now seriously worth considering.",
+        "sources": [
+          { "label": "DeepSeek API Docs", "url": "https://api-docs.deepseek.com/news/news260424" },
+          { "label": "MIT Review", "url": "https://www.technologyreview.com/2026/04/24/1136422/why-deepseeks-v4-matters/" }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "GPT-5.5 Instant is available in Microsoft Foundry; GPT-image-2 GA; GitHub Copilot gets BYOK for Enterprise; the US government signs pre-deployment evaluation agreements with Microsoft.",
+    "items": [
+      {
+        "title": "GPT-5.5 Instant in Microsoft Foundry",
+        "product": "Azure / Microsoft Foundry",
+        "date": "2026-05-05",
+        "relevance": "high",
+        "description": "OpenAI's GPT-5.5 Instant is now available in Microsoft Foundry as gpt-chat-latest. 52.5% fewer hallucinations on high-stakes prompts, 37.3% fewer incorrect claims, 30.2% shorter responses. Existing Azure OpenAI deployments can be migrated to gpt-chat-latest with Model Router.",
+        "sources": [
+          { "label": "Azure Blog", "url": "https://azure.microsoft.com/en-us/blog/openais-gpt-5-5-in-microsoft-foundry-frontier-intelligence-on-an-enterprise-ready-platform/" },
+          { "label": "Microsoft Community Hub", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-openais-newest-chat-model-in-microsoft-foundry/4516848" }
+        ]
+      },
+      {
+        "title": "GPT-image-2 Generally Available in Microsoft Foundry",
+        "product": "Azure / Microsoft Foundry",
+        "relevance": "medium",
+        "description": "GPT-image-2 is GA in Microsoft Foundry. Improvements: multilingual understanding, improved instruction following, increased resolution support, an Intelligent Routing Layer for web search and multi-image generation from one prompt.",
+        "sources": [
+          { "label": "Microsoft Community Hub", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-openais-gpt-image-2-in-microsoft-foundry/4500571" }
+        ]
+      },
+      {
+        "title": "Sora & audio models — GA in Azure Foundry",
+        "product": "Azure AI Foundry",
+        "relevance": "medium",
+        "description": "Sora (2025-05-02 version) now available. GPT RealTime + Audio GA with new voices Marin and Cedar. Model Router: Deployable AI chat model that automatically selects the best underlying model for each prompt.",
+        "sources": [
+          { "label": "MS Learn What's New", "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/whats-new" }
+        ]
+      },
+      {
+        "title": "GitHub Copilot — BYOK & Agent Mode in Enterprise",
+        "product": "GitHub Copilot Business/Enterprise",
+        "relevance": "high",
+        "description": "Copilot Business/Enterprise customers can now link their own API keys (incl. Azure AI Foundry) directly in VS Code. Local models via Ollama and Foundry Local are also supported. Customers can integrate their own deployments into Copilot.",
+        "sources": [
+          { "label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-05-06-github-copilot-in-visual-studio-code-april-releases/" }
+        ]
+      },
+      {
+        "title": "US government: Pre-deployment evaluation — Google, Microsoft, xAI",
+        "product": "Microsoft (AI Oversight)",
+        "date": "2026-05-05",
+        "relevance": "medium",
+        "description": "The Center for AI Standards and Innovation (CASI) has signed agreements with Google DeepMind, Microsoft and xAI that enable the US government to conduct pre-deployment evaluations of new AI models. Relevant for public sector clients.",
+        "sources": [
+          { "label": "CNBC", "url": "https://www.cnbc.com/2026/05/05/ai-oversight-trump-google-microsoft-xai.html" }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Sierra closes a $950M round, confirming sustained enterprise demand for action-taking agents; RadixArk and BMW i Ventures show broad investor interest in AI infrastructure.",
+    "items": [
+      {
+        "name": "Sierra",
+        "date": "2026-05-01",
+        "relevance": "medium",
+        "description": "Sierra (AI enterprise chat agents, founded by Bret Taylor) is closing a $950M round (Tiger Global and GV). The valuation has almost doubled to $15.8 billion. This underlines sustained enterprise demand for action-taking agents.",
+        "sources": [
+          { "label": "Crunchbase", "url": "https://news.crunchbase.com/venture/new-ai-unicorn-startups-april-2026-frontier-labs-ineffable-intelligence-recursive-superintelligence/" }
+        ]
+      },
+      {
+        "name": "RadixArk",
+        "date": "2026-05-01",
+        "relevance": "low",
+        "description": "Ex-xAI and NVIDIA engineers found RadixArk and secure a $100M seed round (Accel, Spark Capital) for hardware+software intended to make frontier AI infrastructure broadly accessible.",
+        "sources": [
+          { "label": "AI Startup Funding News", "url": "https://blog.mean.ceo/ai-startup-funding-news-may-2026/" }
+        ]
+      },
+      {
+        "name": "BMW i Ventures — $300M Fund III",
+        "date": "2026-05-01",
+        "relevance": "low",
+        "description": "BMW i Ventures launches Fund III with $300M, focused on AI startups in automotive, industrial tech and circular supply chains (NA + Europe).",
+        "sources": [
+          { "label": "The AI World", "url": "https://theaiworld.org/news/bmw-i-ventures-launches-300m-ai-startup-fund" }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "EU AI Act Omnibus simplification agreed; Anthropic's Project Glasswing and Claude Mythos trigger an industry-wide cybersecurity debate; Stanford AI Index 2026 and International AI Safety Report published.",
+    "items": [
+      {
+        "title": "Sony Ace — table tennis robot in Nature",
+        "description": "Sony AI's Project Ace, an autonomous robot system playing at elite table tennis level, was featured on the cover of Nature — the first time a robot has played a widespread competitive sport at professional level.",
+        "sources": [
+          { "label": "Sony AI", "url": "https://ai.sony/news/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics" }
+        ]
+      },
+      {
+        "title": "Neuro-symbolic AI — 100x energy efficiency",
+        "description": "Researchers present an approach that reduces AI energy consumption by up to 100× while increasing accuracy.",
+        "sources": [
+          { "label": "ScienceDaily", "url": "https://www.sciencedaily.com/releases/2026/04/260405003952.htm" }
+        ]
+      },
+      {
+        "title": "Stanford AI Index 2026 Report",
+        "description": "HAI publishes the 2026 AI Index — 12 key takeaways, including on benchmark saturation, energy consumption and global AI governance.",
+        "sources": [
+          { "label": "Stanford HAI", "url": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report" }
+        ]
+      },
+      {
+        "title": "International AI Safety Report 2026",
+        "description": "Global report on governance in an era of rapidly growing AI capabilities; Frontier Safety Frameworks more than doubled in 2025; the first real UN-wide governance consultations are under way.",
+        "sources": [
+          { "label": "internationalaisafetyreport.org", "url": "https://internationalaisafetyreport.org/publication/2026-report-extended-summary-policymakers" }
+        ]
+      },
+      {
+        "title": "EU AI Act Omnibus — simplification agreed",
+        "description": "On May 7, 2026, Council and Parliament agreed on simplifying the AI Act rules. Sandbox deadline postponed to August 2027; transparency deadline for synthetic content shortened to December 2, 2026. Full AI Act application from August 2, 2026.",
+        "sources": [
+          { "label": "EU Consilium", "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/" }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Google invests up to $40 billion in Anthropic; DeepSeek V4 released under the MIT license despite US export control pressure; Anthropic's Project Glasswing establishes a controlled cybersecurity consortium.",
+    "items": [
+      {
+        "company": "Google / Anthropic",
+        "description": "Google invests up to $40 billion in Anthropic: $10 billion committed immediately, a further $30 billion tied to performance milestones. In return, Anthropic commits $200 billion in Google Cloud spending over 5 years.",
+        "sources": [
+          { "label": "CNBC", "url": "https://www.cnbc.com/2026/04/24/google-to-invest-up-to-40-billion-in-anthropic-as-search-giant-spreads-its-ai-bets" },
+          { "label": "TechCrunch", "url": "https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/" }
+        ]
+      },
+      {
+        "company": "US Department of Defense / Anthropic",
+        "description": "The DoD signs contracts with OpenAI, Google, Microsoft, NVIDIA, AWS, Oracle, SpaceX and Reflection. Anthropic was initially excluded (a conflict over safety guardrails for warfare applications); talks resumed following the Mythos announcement.",
+        "sources": [
+          { "label": "CNN", "url": "https://www.cnn.com/2026/05/01/tech/pentagon-ai-anthropic" }
+        ]
+      },
+      {
+        "company": "Anthropic — Project Glasswing",
+        "description": "A consortium of AWS, Apple, Microsoft, Google, CrowdStrike, Palo Alto Networks and ~40 other organizations that receive controlled access to Mythos Preview for defensive security research.",
+        "sources": [
+          { "label": "Anthropic", "url": "https://www.anthropic.com/glasswing" },
+          { "label": "Dark Reading", "url": "https://www.darkreading.com/cybersecurity-operations/anthropic-mythos-cyber-what-comes-next" }
+        ]
+      },
+      {
+        "company": "DeepSeek",
+        "description": "DeepSeek released V4 under the MIT license despite the ongoing US export control debate. Four Chinese labs (Zhipu, MiniMax, Moonshot, DeepSeek) released frontier-capable open-weight coding models within 12 days.",
+        "sources": [
+          { "label": "CNN", "url": "https://www.cnn.com/2026/04/24/tech/chinas-ai-deepseek-v4-intl-hnk" }
+        ]
+      },
+      {
+        "company": "Google / Amazon — AI profits from their Anthropic stakes",
+        "description": "Analyses show that a considerable share of Google's and Amazon's Q1 AI profits comes from appreciation of their Anthropic stakes — not from operating business. Bubble warning in trade media.",
+        "sources": [
+          { "label": "Fortune", "url": "https://fortune.com/2026/04/30/google-amazon-ai-profits-anthropic-stake-bubble-earnings-2026/" }
+        ]
+      }
+    ]
+  }
+}

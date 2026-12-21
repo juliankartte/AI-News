@@ -1,5 +1,6 @@
 ---
 import type { ReportMeta } from '../lib/reports';
+import { rootPath, UI, type Lang } from '../lib/i18n';
 
 interface ExecSummary {
   intro: string;
@@ -9,34 +10,35 @@ interface ExecSummary {
 interface Props {
   reports: ReportMeta[];
   summaries: Record<string, ExecSummary | null>;
+  lang: Lang;
 }
 
-const { reports, summaries } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const { reports, summaries, lang } = Astro.props;
+const t = UI[lang];
 const total = reports.length;
 ---
 
 <div class="summary-page">
   <header class="summary-hd">
-    <h1 class="summary-hd-title">AI Weekly — Übersicht</h1>
-    <p class="summary-hd-sub">{total} Reports · KI-Neuigkeiten für AI Engineers im Microsoft Partner Umfeld</p>
+    <h1 class="summary-hd-title">{t.overviewTitle}</h1>
+    <p class="summary-hd-sub">{t.overviewSub(total)}</p>
   </header>
 
   <div class="summary-feed">
     {reports.map((r, i) => {
       const summary = summaries[r.iso] ?? null;
-      const href = `${base}reports/${r.slug}/`;
+      const href = `${rootPath(lang)}reports/${r.slug}/`;
       const num = total - i;
       return (
         <article class:list={['summary-card', i === 0 && 'summary-card--latest']}>
           <div class="sc-meta">
             <span class="sc-num">#{num}</span>
             <time class="sc-date" datetime={r.iso}>{r.label}</time>
-            {i === 0 && <span class="sc-badge-new">Neu</span>}
+            {i === 0 && <span class="sc-badge-new">{t.isNew}</span>}
           </div>
 
           {summary ? (
-            <div class="sc-body">
+            <div class="sc-body" lang={r.contentLang}>
               <p class="sc-intro">{summary.intro}</p>
               <ul class="sc-highlights">
                 {summary.highlights.map((h) => {
@@ -49,11 +51,11 @@ const total = reports.length;
               </ul>
             </div>
           ) : (
-            <p class="sc-fallback">Kein Executive Summary verfügbar.</p>
+            <p class="sc-fallback">{t.noSummary}</p>
           )}
 
           <a class="sc-link" href={href}>
-            Report lesen <span class="sc-arrow" aria-hidden="true">→</span>
+            {t.readReport} <span class="sc-arrow" aria-hidden="true">→</span>
           </a>
         </article>
       );
@@ -64,7 +66,6 @@ const total = reports.length;
 <style>
   .summary-page {
     padding: 2rem 2.5rem 4rem;
-    max-width: 820px;
   }
 
   .summary-hd {
@@ -89,8 +90,8 @@ const total = reports.length;
   }
 
   .summary-feed {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
     gap: 1rem;
   }
 
@@ -189,10 +190,11 @@ const total = reports.length;
     color: var(--green);
     text-decoration: none;
     align-self: flex-end;
+    margin-top: auto;
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    margin-top: 0.25rem;
+    padding-top: 0.25rem;
   }
 
   .sc-link:hover {

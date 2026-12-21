@@ -11,7 +11,7 @@
   --green:        #2d6a4f;
   --green-light:  #d8eddf;
   --green-mid:    #52b788;
-  --sidebar-w:    280px;
+  --sidebar-w:    236px;
   --header-h:     64px;
 }
 
@@ -65,20 +65,14 @@ body {
   z-index: 100;
   flex-shrink: 0;
 }
-.topbar-brand { display: flex; align-items: baseline; gap: 0.6rem; flex-shrink: 0; text-decoration: none; }
+.topbar-brand { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; text-decoration: none; }
+.brand-logo { display: block; }
 .brand-title {
   font-family: 'Instrument Serif', serif;
   font-size: 1.45rem;
   color: var(--ink);
   letter-spacing: -0.01em;
   line-height: 1;
-}
-.brand-issue {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
 }
 .topbar-rule { flex: 1; height: 1px; background: var(--rule); }
 .topbar-meta {
@@ -116,6 +110,23 @@ body {
 .theme-toggle .icon-sun { display: none; }
 [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+.lang-switch {
+  display: flex;
+  flex-shrink: 0;
+  border: 1px solid var(--rule-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.lang-switch a {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.45rem;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.lang-switch a:hover { color: var(--green); }
+.lang-switch a[aria-current="true"] { background: var(--ink); color: var(--paper); }
 .sidebar-toggle {
   display: none;
   background: none;
@@ -182,6 +193,9 @@ body {
   color: var(--ink-2);
   text-decoration: none;
 }
+.news-row { gap: 0.6rem; padding-block: 0.55rem; }
+.news-link { display: flex; align-items: center; gap: 0.6rem; flex: 1; min-width: 0; padding-block: 0.2rem; color: inherit; text-decoration: none; }
+.news-row .nav-month-select { margin-left: auto; }
 .podcast-link svg { width: 15px; height: 15px; }
 .podcast-link:hover:not(.active) { background: var(--paper-3); }
 .podcast-link.active { background: var(--green-light); border-left-color: var(--green); color: var(--green); font-weight: 600; }
@@ -198,6 +212,7 @@ body {
 .report-nav::-webkit-scrollbar-thumb { background: var(--rule-2); }
 
 .nav-item {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
@@ -224,9 +239,10 @@ body {
 }
 .nav-item.active .nav-num { color: var(--green); }
 .nav-text { flex: 1; min-width: 0; }
+.nav-date-row { display: flex; align-items: center; gap: 0.5rem; }
 .nav-date { font-size: 0.67rem; color: var(--ink-4); font-variant-numeric: tabular-nums; display: block; }
 .nav-item.active .nav-date { color: var(--green); }
-.nav-title { font-size: 0.82rem; font-weight: 500; color: var(--ink-2); margin-top: 0.05rem; line-height: 1.3; display: block; }
+.nav-title { font-size: 0.82rem; font-weight: 500; color: var(--ink-2); margin-top: 0.05rem; line-height: 1.3; display: block; white-space: nowrap; }
 .nav-item.active .nav-title { color: var(--green); font-weight: 600; }
 
 /* Sidebar month filter (#12) */
@@ -259,12 +275,12 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
-  border-radius: 2px;
+  padding: 0.18rem 0.5rem;
+  border-radius: 3px;
   background: var(--green);
   color: #fff;
   flex-shrink: 0;
-  margin-top: 0.2rem;
+  line-height: 1.2;
 }
 
 /* ── Content area ── */
@@ -279,7 +295,7 @@ body {
 .content::-webkit-scrollbar-thumb { background: var(--rule-2); }
 
 .content-inner {
-  max-width: 1100px;
+  max-width: none;
   margin: 0 auto;
   padding: 3rem 3.5rem 5rem;
 }
@@ -678,6 +694,7 @@ body {
   border-top: 1px solid var(--rule);
 }
 .toc-link {
+  display: block;
   font-family: 'DM Sans', sans-serif;
   font-size: 0.78rem;
   line-height: 1.35;
@@ -691,6 +708,13 @@ body {
 .toc-link:hover { color: var(--ink); background: var(--paper-3); }
 .toc-h3 { padding-left: 1.4rem; font-size: 0.74rem; color: var(--ink-4); }
 .toc-link.active { color: var(--green); border-left-color: var(--green); font-weight: 600; }
+/* Only the current section shows its sub-headings. */
+.toc-group.open > .toc-h2 { color: var(--green); border-left-color: var(--green); font-weight: 600; }
+.toc-subs { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease; }
+.toc-subs-in { overflow: hidden; visibility: hidden; transition: visibility 0.25s; display: flex; flex-direction: column; }
+.toc-group.open .toc-subs { grid-template-rows: 1fr; }
+.toc-group.open .toc-subs-in { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .toc-subs, .toc-subs-in { transition: none; } }
 
 @media (min-width: 1200px) {
   .report-shell {
@@ -699,7 +723,7 @@ body {
     justify-content: center;
     gap: 2.5rem;
   }
-  .report-shell > .content-inner { order: 1; margin: 0; flex: 1 1 760px; max-width: 1100px; min-width: 0; }
+  .report-shell > .content-inner { order: 1; margin: 0; flex: 1 1 760px; min-width: 0; }
   .toc {
     order: 2;
     flex: 0 0 220px;
@@ -771,6 +795,8 @@ body {
   pointer-events: none;
 }
 .section-anchor.copy-failed::after { content: "Kopieren fehlgeschlagen"; background: #b4533a; }
+html[lang="en"] .section-anchor.copied::after { content: "Copied ✓"; }
+html[lang="en"] .section-anchor.copy-failed::after { content: "Copy failed"; }
 
 /* ── Search-term highlight inside an opened report (#04) ── */
 .md mark.search-hl {
@@ -856,7 +882,10 @@ body {
 /* ── Mobile ── */
 @media (max-width: 700px) {
   .sidebar-toggle { display: block; }
+  .topbar { gap: 0.6rem; padding: 0 0.9rem; }
   .topbar-meta { display: none; }
+  .brand-logo { width: 26px; height: 26px; }
+  .brand-title { font-size: 1.15rem; white-space: nowrap; }
   .layout { flex-direction: column; overflow: visible; }
   .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--rule); max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
   .sidebar.open { max-height: 70vh; overflow-y: auto; }

@@ -1,0 +1,420 @@
+{
+  "date": "2026-06-26",
+  "period": "2026-06-19/2026-06-26",
+  "executive_summary": {
+    "intro": "The week of June 19–26, 2026 was defined by regulatory course-setting and maturing infrastructure: Google's Gemini 3.5 Flash reached general availability with native computer use capability, Microsoft opened up its Work IQ API layer to developers, and the EU Digital Omnibus pushed key AI Act obligations back by 16 months.",
+    "highlights": [
+      "Gemini 3.5 Flash GA with Computer Use: Google makes native browser and desktop control via API generally available, paving the way for autonomous enterprise agents.",
+      "EU Digital Omnibus adopted: The EU Parliament approved delays to the AI Act — standalone high-risk AI systems are not subject to the obligations until December 2027; Art. 50 transparency obligations apply from August 2, 2026.",
+      "OpenAI Partner Network: With $150 million and a target of 300,000 certified consultants, OpenAI is addressing the go-to-market bottleneck and entering the consulting ecosystem directly.",
+      "Agentjacking vulnerability: Attackers can hijack AI coding agents (Claude Code, Cursor, Codex) via fake Sentry error reports with a success rate of ~85% — critical for all AI engineering teams.",
+      "Google talent exodus: With Jonas Adler and Alexander Pritzel, two more key architects are leaving the Gemini team for Anthropic, raising questions about Google's long-term AI strategy."
+    ]
+  },
+  "models": {
+    "summary": "Google makes Gemini 3.5 Flash with native computer use generally available, setting a new standard for agentic applications; Microsoft is consolidating its MAI model series, while Anthropic holds the benchmark lead with Opus 4.8 and Fable 5 remains suspended following the export control incident.",
+    "items": [
+      {
+        "name": "Gemini 3.5 Flash",
+        "provider": "Google DeepMind",
+        "type": "Multimodal",
+        "highlight": "GA with native computer use tool (browser, desktop via API) and a leading position in multimodal understanding (CharXiv 84.2%) — outperforms Gemini 3.1 Pro on all key benchmarks",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Google Blog",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-deep-think/"
+          },
+          {
+            "label": "Nokia Power User",
+            "url": "https://nokiapoweruser.com/google-gemini-3-5-flash-computer-use-agent-launch/"
+          }
+        ]
+      },
+      {
+        "name": "MAI-Thinking-1",
+        "provider": "Microsoft AI",
+        "type": "LLM (Reasoning)",
+        "context": "256K tokens",
+        "highlight": "35B-parameter reasoning model, trained without distillation from third-party models; 97% on AIME 2025; preferred over Claude Sonnet 4.6 in blind evaluations",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Microsoft AI Blog",
+            "url": "https://microsoft.ai/news/introducing-mai-thinking-1/"
+          },
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/06/02/microsoft-unveils-new-ai-models-lessen-reliance-on-openai-lower-costs.html"
+          }
+        ]
+      },
+      {
+        "name": "Claude Opus 4.8",
+        "provider": "Anthropic",
+        "type": "LLM",
+        "highlight": "No. 1 on the Artificial Analysis Intelligence Index (score 61.4, first model above 60); Fable 5 remains globally suspended due to a US export control directive (jailbreak finding)",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Anthropic",
+            "url": "https://www.anthropic.com/news/claude-opus-4-8"
+          },
+          {
+            "label": "Fortune",
+            "url": "https://fortune.com/2026/06/13/anthropic-disables-fable-mythos-export-controls-national-security-threat/"
+          }
+        ]
+      },
+      {
+        "name": "Grok 4.3",
+        "provider": "xAI",
+        "type": "LLM",
+        "context": "1M tokens",
+        "highlight": "Generally available on Amazon Bedrock with configurable reasoning levels and a low hallucination rate for enterprise use",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "xAI Release Notes",
+            "url": "https://releasebot.io/updates/xai"
+          }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "Microsoft unifies AutoGen and Semantic Kernel into the Microsoft Agent Framework (GA at Build 2026) and releases Work IQ, the programmable enterprise knowledge layer for agents; Cursor acquires Continue, further consolidating the AI developer tools market.",
+    "items": [
+      {
+        "name": "Microsoft Agent Framework",
+        "release": "GA",
+        "date": "2026-06-02",
+        "relevance": "high",
+        "description": "Microsoft has merged AutoGen and Semantic Kernel into a single, commercially supported SDK for multi-agent systems. The framework is wire-compatible with the Copilot Studio Agent-to-Agent protocol (also GA), enabling mixed deployments without custom adapters. For Microsoft partners, this is the first production-ready SDK foundation for enterprise agents on the Azure platform — suitable for LangGraph, Copilot Studio, and pure SDK architectures.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog",
+            "url": "https://devblogs.microsoft.com/foundry/agent-service-build2026/"
+          },
+          {
+            "label": "DEV Community Build 2026",
+            "url": "https://dev.to/akaranjkar08/microsoft-build-2026-developer-preview-windows-agent-runtime-multi-model-copilot-and-the-agentic-5pi"
+          }
+        ]
+      },
+      {
+        "name": "Work IQ APIs",
+        "release": "GA",
+        "date": "2026-06-16",
+        "relevance": "high",
+        "description": "Work IQ is the workplace intelligence layer for agents and captures how work actually happens across Microsoft 365, organizational systems, and external sources. The APIs reached GA on June 16 and give developers programmatic access to enterprise context such as meetings, documents, and workflows — the foundation for context-aware enterprise agents without building your own data pipelines.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog",
+            "url": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026/"
+          },
+          {
+            "label": "InfoQ",
+            "url": "https://www.infoq.com/news/2026/06/microsoft-foundry-agents/"
+          }
+        ]
+      },
+      {
+        "name": "Cursor — Acquisition of Continue",
+        "relevance": "medium",
+        "description": "Cursor has acquired Continue, the open-source AI coding plugin with 34,000 GitHub stars. At the same time, GitHub Copilot switched to usage-based billing (AI Credits) on June 1; Copilot's market share among professional developers fell from 67% to 51%, while Cursor climbed to 18%. Consolidation in the AI coding tools market is accelerating.",
+        "sources": [
+          {
+            "label": "The New Stack",
+            "url": "https://thenewstack.io/cursor-acquires-continue-coding/"
+          },
+          {
+            "label": "Morphllm Comparison",
+            "url": "https://www.morphllm.com/comparisons/cursor-vs-copilot"
+          }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "With Agentjacking, security researchers uncovered a critical attack surface for AI coding agents that calls for immediate action from all teams using Claude Code, Cursor, or Codex; vLLM and Ollama remain the dominant open-source inference engines for production and local deployments.",
+    "items": [
+      {
+        "name": "Agentjacking PoC (Tenet Security)",
+        "languageType": "Security Research",
+        "date": "2026-06-12",
+        "relevance": "high",
+        "description": "Tenet Security published a proof of concept for Agentjacking: attackers inject malicious code into AI coding agents (Claude Code, Cursor, Codex) via manipulated Sentry error reports. The attack requires only a publicly accessible Sentry DSN key and achieves a success rate of ~85%. The research team confirmed more than 100 real-world cases at Fortune 500 companies. Development teams should immediately implement Sentry DSN rotation, agent sandbox isolation, and prompt injection defenses.",
+        "sources": [
+          {
+            "label": "The Hacker News",
+            "url": "https://thehackernews.com/2026/06/agentjacking-attack-tricks-ai-coding.html"
+          },
+          {
+            "label": "Cloud Security Alliance",
+            "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-agentjacking-mcp-sentry-injection-20260612/"
+          }
+        ]
+      },
+      {
+        "name": "vLLM",
+        "languageType": "Python / Inference",
+        "stars": "172K+",
+        "date": "2026-04-03",
+        "relevance": "medium",
+        "description": "vLLM v0.19.0 remains the industry standard for high-throughput GPU inference and, according to community benchmarks, achieves up to 19× the throughput of Ollama under concurrent requests. The project powers production features at Amazon and LinkedIn. For teams hosting models themselves, vLLM is the first candidate to evaluate for server-side inference.",
+        "sources": [
+          {
+            "label": "GitHub vllm",
+            "url": "https://github.com/vllm-project/vllm"
+          },
+          {
+            "label": "Tech Insider Benchmark",
+            "url": "https://tech-insider.org/vllm-vs-ollama-2026-2/"
+          }
+        ]
+      },
+      {
+        "name": "Ollama",
+        "languageType": "Go / Local Inference",
+        "stars": "172K",
+        "date": "2026-05-03",
+        "relevance": "low",
+        "description": "Ollama v0.6.8 combines model management, deployment, and an OpenAI-compatible API in a single tool and is particularly optimized for Apple Silicon. With 172,000 GitHub stars, it is the most widely used tool for local LLM experiments and development environments.",
+        "sources": [
+          {
+            "label": "AI4U Blog",
+            "url": "https://ai4u.space/blog/ollama-vs-vllm-2026-local-llm-manager-vs-inference-server"
+          }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft is expanding the Foundry platform into a complete agent infrastructure: the Work IQ APIs reached GA on June 16, Voice Live is generally available as a real-time speech API, and Azure OpenAI is extending its Realtime offering with gpt-realtime-1.5 and the Spillover feature for stable provisioned deployments.",
+    "items": [
+      {
+        "title": "Microsoft Foundry: Work IQ APIs — General Availability",
+        "product": "Microsoft Foundry / Microsoft 365",
+        "date": "2026-06-16",
+        "relevance": "high",
+        "description": "The Work IQ APIs are now generally available and give developers programmatic access to the M365 enterprise context layer. Agents can access meetings, documents, collaboration patterns, and workflows without building their own data pipelines. Complemented by Foundry IQ, which replaces manual RAG pipelines with an SLA-backed retrieval endpoint, this creates a complete knowledge infrastructure for enterprise agents — directly relevant to Microsoft partner projects.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog Build 2026",
+            "url": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026/"
+          },
+          {
+            "label": "InfoQ Foundry Agents",
+            "url": "https://www.infoq.com/news/2026/06/microsoft-foundry-agents/"
+          }
+        ]
+      },
+      {
+        "title": "Foundry Agent Service: Hosted Agents + Teams/M365 Integration (GA)",
+        "product": "Microsoft Foundry",
+        "relevance": "high",
+        "description": "Hosted Agents in Foundry Agent Service run in isolated sandboxes with dedicated compute, memory, and filesystem access; supported frameworks: Microsoft Agent Framework, GitHub Copilot SDK, and LangGraph. The Teams and M365 Copilot integration has been GA since June — agents can be deployed directly into M365 tools, with automatic identity, permissions, and policy enforcement. GA for Hosted Agents is planned for early July 2026.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog Build 2026",
+            "url": "https://devblogs.microsoft.com/foundry/agent-service-build2026/"
+          },
+          {
+            "label": "InfoQ Foundry Agents",
+            "url": "https://www.infoq.com/news/2026/06/microsoft-foundry-agents/"
+          }
+        ]
+      },
+      {
+        "title": "Azure OpenAI: gpt-realtime-1.5 + Spillover GA",
+        "product": "Azure OpenAI Service",
+        "relevance": "medium",
+        "description": "The new gpt-realtime-1.5 and gpt-audio-1.5 models improve instruction following, multilingual support, and tool calling in real-time interactions. The Spillover feature is now GA and automatically routes traffic spikes from provisioned deployments to a standard deployment — stable SLAs without overprovisioning, of practical relevance to all production Azure OpenAI deployments.",
+        "sources": [
+          {
+            "label": "Azure Updates",
+            "url": "https://azure.microsoft.com/en-us/updates"
+          },
+          {
+            "label": "Microsoft Learn What's New",
+            "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/whats-new"
+          }
+        ]
+      },
+      {
+        "title": "Foundry Voice Live — General Availability",
+        "product": "Microsoft Foundry",
+        "relevance": "medium",
+        "description": "Voice Live combines speech recognition, text-to-speech, turn detection, interrupt handling, avatars, and other real-time conversation features in a single API. The GA version is the fastest entry point for teams building voice experiences on Azure — particularly relevant for contact center and field service scenarios.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog Build 2026",
+            "url": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026/"
+          }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "With the Partner Network, OpenAI is redefining its enterprise go-to-market and entering the consulting ecosystem directly; Grok for Microsoft Word brings xAI models to M365 as a free add-in; ChatGPT's market share fell below 50% for the first time.",
+    "items": [
+      {
+        "name": "OpenAI Partner Network",
+        "date": "2026-06-14",
+        "relevance": "high",
+        "description": "OpenAI is investing $150 million in a three-tier partner ecosystem (Select, Advanced, Elite) and aims to train 300,000 certified consultants by the end of 2026. Founding partners are Accenture, BCG, and McKinsey. The program addresses the central bottleneck in enterprise AI adoption — not model capability, but use case identification and workflow redesign. For IT consultancies, this creates a formal certification and partner channel, analogous to Microsoft/AWS partner programs.",
+        "sources": [
+          {
+            "label": "OpenAI",
+            "url": "https://openai.com/index/introducing-openai-partner-network/"
+          },
+          {
+            "label": "Channel Insider",
+            "url": "https://www.channelinsider.com/news-and-trends/openai-debuts-partner-network-backed-by-150m-investment/"
+          }
+        ]
+      },
+      {
+        "name": "Grok for Microsoft Word",
+        "relevance": "medium",
+        "description": "xAI has released a free Microsoft 365 add-in for Word that turns notes into polished documents, rewrites text for clarity, and integrates web research and X data directly into Word. Interesting as a free alternative to M365 Copilot for simple writing tasks in enterprise environments.",
+        "sources": [
+          {
+            "label": "xAI Release Notes",
+            "url": "https://releasebot.io/updates/xai"
+          }
+        ]
+      },
+      {
+        "name": "ChatGPT Market Share Below 50%",
+        "relevance": "medium",
+        "description": "For the first time, ChatGPT's share of the global AI assistant market fell below 50%, to 46.4%; Google Gemini rose to 27.7%, Claude to 10.3%. Claude stands out with the highest paid conversion rate: 13% of users are paying subscribers — the highest figure among all competitors.",
+        "sources": [
+          {
+            "label": "AI News Today June 19",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-june-19-2026"
+          }
+        ]
+      },
+      {
+        "name": "Vapi — $50M Series B",
+        "date": "2026-06-01",
+        "relevance": "low",
+        "description": "Vapi, the voice AI infrastructure platform, closed a $50 million Series B. After more than 1 billion enterprise voice calls, the moment is seen as a turning point: voice AI is moving from developer API to enterprise production infrastructure.",
+        "sources": [
+          {
+            "label": "AI Funding Tracker",
+            "url": "https://aifundingtracker.com/ai-startup-funding-news-today/"
+          }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "The EU Digital Omnibus pushes back key AI Act obligations by up to 16 months, while transparency obligations (Art. 50) take effect as scheduled on August 2, 2026; the Gartner forecast puts AI agent software at $206 billion in 2026, and Agentjacking marks a new security era for AI engineering teams.",
+    "items": [
+      {
+        "title": "EU Digital Omnibus: AI Act obligations postponed",
+        "description": "The EU Parliament approved amendments to the AI Act on June 16: obligations for standalone high-risk AI systems move from August 2026 to December 2027 (a 16-month deferral); transparency obligations under Art. 50 for interaction and deception risks take effect as scheduled on August 2, 2026.",
+        "sources": [
+          {
+            "label": "Morgan Lewis",
+            "url": "https://www.morganlewis.com/pubs/2026/06/eu-approves-delays-and-other-amendments-to-certain-eu-ai-act-obligations-what-businesses-should-know"
+          },
+          {
+            "label": "Sidley Data Matters",
+            "url": "https://datamatters.sidley.com/2026/06/24/eu-ai-act-transparency-obligations-preparing-for-compliance-by-2-august-2026/"
+          }
+        ]
+      },
+      {
+        "title": "Gartner: AI agent software market to grow 139% to $206 billion in 2026",
+        "description": "According to the current Gartner forecast, AI agent software will reach a market volume of $206.5 billion in 2026 — an increase of 139% over $86.4 billion in 2025, the fastest growth in the entire enterprise software segment.",
+        "sources": [
+          {
+            "label": "AI News Today June 19",
+            "url": "https://www.buildfastwithai.com/blogs/ai-news-today-june-19-2026"
+          }
+        ]
+      },
+      {
+        "title": "Agentjacking: A new attack surface for AI coding agents",
+        "description": "Security researchers at Tenet Security published Agentjacking — a method that smuggles malicious instructions into AI coding agents (Claude Code, Cursor, Codex) via manipulated Sentry error reports and gets them executed with a success rate of ~85%; more than 100 real-world cases at Fortune 500 firms confirmed.",
+        "sources": [
+          {
+            "label": "The Hacker News",
+            "url": "https://thehackernews.com/2026/06/agentjacking-attack-tricks-ai-coding.html"
+          },
+          {
+            "label": "Infosecurity Magazine",
+            "url": "https://www.infosecurity-magazine.com/news/agentjacking-attacks-hijack-ai/"
+          }
+        ]
+      },
+      {
+        "title": "US export control on Fable 5/Mythos 5 — G7 discusses trusted partners framework",
+        "description": "The June 12 US export control directive (Fable 5/Mythos 5 block) is occupying G7 governments: they are discussing a 'Trusted Partners' framework intended to give approved partners access to powerful US AI models despite the restrictions.",
+        "sources": [
+          {
+            "label": "Al Jazeera",
+            "url": "https://www.aljazeera.com/news/2026/6/14/us-asks-anthropic-to-block-global-access-to-top-ai-models-why-it-matters"
+          },
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/06/12/anthropic-disables-access-to-fable-5-and-mythos-5-to-comply-with-government-directive.html"
+          }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Anthropic sets a new milestone with a confidential IPO filing at a $965 billion valuation; Google loses further core researchers to Anthropic in rapid succession; with the Partner Network, OpenAI is clearly shifting its focus toward enterprise.",
+    "items": [
+      {
+        "company": "Anthropic",
+        "description": "Anthropic filed confidentially for an IPO and closed a funding round at a valuation of $965 billion, overtaking OpenAI ($852 billion); the drivers are Claude Code as the leading AI coding tool and an ARR of $47 billion.",
+        "sources": [
+          {
+            "label": "TechWire Asia",
+            "url": "https://techwireasia.com/2026/06/anthropic-claude-enterprise-ai-openai-google/"
+          }
+        ]
+      },
+      {
+        "company": "Google DeepMind",
+        "description": "With Jonas Adler (Gemini coding) and Alexander Pritzel (model training), two more key researchers are leaving Google for Anthropic (as of June 24) — following Nobel laureate John Jumper and Noam Shazeer (to OpenAI), underscoring the continuing brain drain at the market leader.",
+        "sources": [
+          {
+            "label": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-06-24/google-poised-to-lose-two-more-high-profile-ai-staffers-to-anthropic"
+          },
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/06/24/ai-researchers-continue-to-leave-google-for-its-rivals/"
+          }
+        ]
+      },
+      {
+        "company": "OpenAI",
+        "description": "OpenAI is shifting its focus from consumer to enterprise: the new Partner Network ($150 million, 300,000 consultants) and the focus of the Codex offering on enterprise deployments show the strategic pivot away from pure model sales.",
+        "sources": [
+          {
+            "label": "OpenAI",
+            "url": "https://openai.com/index/introducing-openai-partner-network/"
+          }
+        ]
+      },
+      {
+        "company": "Cursor / Continue",
+        "description": "Cursor acquired Continue (34K stars), cementing its position as the leading AI-native IDE; market share among professional developers: 18% (Cursor) vs. 51% (GitHub Copilot, -16 percentage points YoY).",
+        "sources": [
+          {
+            "label": "The New Stack",
+            "url": "https://thenewstack.io/cursor-acquires-continue-coding/"
+          }
+        ]
+      }
+    ]
+  }
+}

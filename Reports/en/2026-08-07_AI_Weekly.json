@@ -1,0 +1,460 @@
+{
+  "date": "2026-08-07",
+  "period": "2026-07-31/2026-08-07",
+  "executive_summary": {
+    "intro": "The first week of August 2026 was shaped by a new wave of open and agentic coding models (DeepSeek, Qwen, Meta), Microsoft's repositioning of Foundry as a multi-model portfolio, a leadership change at Google DeepMind and the start of new EU AI Act transparency obligations.",
+    "highlights": [
+      "Models: DeepSeek releases the agentic Flash model V4-Flash-0731, Alibaba launches the 2.4-trillion-parameter model Qwen3.8-Max, and OpenAI teases its next flagship \"Astra\" with ten solved mathematics/computer science problems.",
+      "Azure/Microsoft: Microsoft Foundry explicitly positions itself as a multi-model portfolio (GPT-5.6, Kimi K2.7-Code, DeepSeek-V4-Pro, MAI stack) and publishes new Zero Trust guidance specifically for AI agents.",
+      "Frameworks: Google is actively driving the stateless MCP specification, and DSPy reaches version 3.3.0 with a new Flex Optimization module.",
+      "Business: Google DeepMind reorganizes its leadership (Demis Hassabis becomes Chairman/Chief Scientist, Jeff Dean leaves the company), and Anthropic appoints Tino Cuéllar as its first Chief Global Affairs Officer.",
+      "Regulation: New EU AI Act transparency obligations (AI labeling, deepfake labeling) take effect on August 2, while the US presents a voluntary cybersecurity testing framework for frontier models that leaves out open weights."
+    ]
+  },
+  "models": {
+    "summary": "The first week of August 2026 brought several new agentic coding models from DeepSeek, Alibaba and Meta, as well as Mistral's new multimodal safety classifier Shieldstral and OpenAI's announcement of its next flagship model \"Astra\"; a new study also questions how much real capability gain actually lies behind benchmark improvements.",
+    "items": [
+      {
+        "name": "DeepSeek-V4-Flash-0731",
+        "provider": "DeepSeek",
+        "type": "Open-weight LLM (MoE, agentic coding/tool use)",
+        "context": "up to 384K output tokens recommended; MIT license",
+        "highlight": "Production release (replaces the April preview) on July 31, 2026. According to the Hugging Face model card, 304B total parameters with a significantly smaller active parameter count; benchmark scores: Terminal-Bench 2.1: 82.7, NL2Repo: 54.2, Cybergym: 76.7, DeepSWE: 54.4 – thereby outperforming DeepSeek-V4-Pro (Preview) despite far fewer active parameters. The improvement comes solely from a new post-training pipeline (no larger base); supports low/high/max reasoning effort levels and an integrated speculative decoding module (DSpark); optimized for vLLM/SGLang.",
+        "relevance": "high",
+        "sources": [
+          {"label": "Hugging Face – Model card DeepSeek-V4-Flash-0731", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"},
+          {"label": "MarkTechPost – DeepSeek upgrades DeepSeek-V4-Flash-0731", "url": "https://www.marktechpost.com/2026/07/31/deepseek-upgrades-deepseek-v4-flash-0731-with-major-agentic-and-coding-gains/"}
+        ]
+      },
+      {
+        "name": "Astra (announced, not yet released)",
+        "provider": "OpenAI",
+        "type": "Announced flagship model (research preview)",
+        "highlight": "On August 1, 2026, OpenAI publicly named its next model family \"Astra\" for the first time – in a blog post with ten claimed solutions to previously unsolved problems in mathematics and theoretical computer science, backed by manuscripts, formal Lean proof certificates and discovery walkthroughs. OpenAI says Astra is designed so that multiple agents can work together on hard problems for hours or days. The model is going through an internal safety/testing process and a planned pre-release review by the US government; there is no public release date (external reports expect September 2026 at the earliest).",
+        "relevance": "high",
+        "sources": [
+          {"label": "OpenAI – Ten advances in mathematics and theoretical computer science", "url": "https://openai.com/index/ten-advances-in-mathematics/"},
+          {"label": "the-decoder.com – OpenAI announces its next major model Astra", "url": "https://the-decoder.com/openai-announces-its-next-major-model-astra-by-dropping-ten-previously-unsolved-math-solutions/"}
+        ]
+      },
+      {
+        "name": "Qwen3.8-Max",
+        "provider": "Alibaba (Qwen team)",
+        "type": "Frontier LLM (MoE, multimodal, open weights to follow)",
+        "context": "1,000,000 tokens",
+        "highlight": "Available since August 3, 2026 via Alibaba Cloud Model Studio and QwenWork; open weights on Hugging Face/ModelScope announced for the following week. 2.4 trillion total parameters (MoE) with about 95B active parameters per request, building on the Qwen3.5 foundation. Benchmark scores: Terminal-Bench 2.1: 86.6 (ahead of Claude Opus 4.8 and Claude Fable 5 at 84.6 each, behind GPT-5.6 Sol-max at 88.8), PaperBench: 93.0, WideSearch: 81.9, IFBench: 82.8, HealthBench: 60.2, PRBench-Finance: 58.3. Alibaba shows a 10-day autonomous coding demo in which the model maintained a GitHub project without human review of individual steps (issue triage, tests, PR merges). Price: $2.0/M input, $6.0/M output tokens.",
+        "relevance": "high",
+        "sources": [
+          {"label": "MarkTechPost – Alibaba Qwen Releases Qwen3.8-Max", "url": "https://www.marktechpost.com/2026/08/03/alibaba-qwen-releases-qwen3-8-max/"},
+          {"label": "Bloomberg – Alibaba drops another China AI model", "url": "https://www.bloomberg.com/news/articles/2026-08-03/alibaba-drops-another-china-ai-model-with-breakthrough-performance"}
+        ]
+      },
+      {
+        "name": "Shieldstral",
+        "provider": "Mistral AI",
+        "type": "Open-weight multimodal safety/moderation classifier",
+        "context": "runs on a single 16 GB GPU",
+        "highlight": "Released on August 4, 2026 under Apache 2.0 on Hugging Face. A 3B-parameter model that treats content moderation as a yes/no question instead of fixed taxonomy classification: operators pass in a natural-language policy question plus content (text, image or both), and the model returns a calibrated safety probability – without retraining when policies change at inference time. According to Mistral, it matches or exceeds guard/classification models up to 7 times its size in text safety, refusal detection, policy adaptability and multimodal safety evaluation. The release coincides with Mistral joining the Open Secure AI Alliance (with Nvidia and others).",
+        "relevance": "medium",
+        "sources": [
+          {"label": "Mistral AI – Shieldstral", "url": "https://mistral.ai/news/shieldstral"},
+          {"label": "Techmeme aggregation", "url": "https://www.techmeme.com/260804/p36"}
+        ]
+      },
+      {
+        "name": "Muse Spark 1.2",
+        "provider": "Meta AI",
+        "type": "Coding-focused multimodal LLM",
+        "context": "1,048,576 tokens; accepts text, image, video and PDF",
+        "highlight": "A coding update to version 1.1, announced on Meta's research blog on August 5, 2026: according to Meta's own evaluation, Terminal-Bench 2.1 rises to 82.9% (from 76.2%) and DeepSWE v1.1 to 59.3% (from 53.0%). The model is accompanied by the new terminal coding agent \"Muse Code\" (see the Products section). API prices: $1.25/M input, $4.25/M output tokens; a new optional \"Contributor Tier\" offers $0.10/$0.20 per million tokens in exchange for letting Meta train on prompts/responses.",
+        "relevance": "medium",
+        "sources": [
+          {"label": "Meta AI Research – Introducing Muse Code and Muse Spark 1.2", "url": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2"},
+          {"label": "Simon Willison – Notes on Muse Code and Muse Spark 1.2", "url": "https://simonwillison.net/2026/Aug/5/muse-code-and-muse-spark-12/"}
+        ]
+      },
+      {
+        "name": "Reachability Is Not Realization: Tracing the Sources of LLM Benchmark Gains",
+        "provider": "Independent researchers (Li, Liu, Xie, Gao, Wang, Fu, Li)",
+        "type": "Research paper / critique of benchmark methodology",
+        "highlight": "Submitted to arXiv on August 4, 2026 (arXiv:2608.03219). Distinguishes \"realization\" (standard deployment produces the correct answer) from \"reachability\" (the correct answer is attainable within a fixed compute/search budget) and argues that aggregate benchmark scores conflate the two. Key findings: random layer/routing search matched or beat structured search in 43 model-task combinations at the same budget; when correct answers were made unreachable, almost all apparent gains disappeared; in 5 of 6 cases examined, deployed (realized) performance rose while the reachable upper bound stagnated or fell (one case: +14.7 points deployed vs. −13.3 points reachable upper bound). Directly relevant for engineering teams that use benchmark deltas as the basis for model upgrade decisions.",
+        "relevance": "medium",
+        "sources": [
+          {"label": "arXiv:2608.03219", "url": "https://arxiv.org/abs/2608.03219"}
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "This week was all about Google's push for the stateless MCP architecture, DSPy's major 3.3.0 release with a new Flex Optimization module and a wave of smaller point releases for AutoGen, CrewAI, Semantic Kernel and Microsoft Agent Framework; among coding assistants, GitHub Copilot followed up with CLI improvements and announced September model deprecations, while Cursor added native Google Workspace integration for agents.",
+    "items": [
+      {
+        "name": "MCP Specification 2026-07-28 – Google Drives Stateless Architecture Forward",
+        "release": "Protocol revision 2026-07-28",
+        "date": "August 5, 2026",
+        "relevance": "high",
+        "description": "On August 5, Google published a blog post supporting the MCP specification 2026-07-28 – according to Google, \"the biggest change since the MCP launch\": the initialize/initialized handshake and the Mcp-Session-Id header are removed, so requests become self-describing and stateless. Google says it played a leading role in the MCP Transports Working Group (with Hugging Face and others) to enable standard round-robin load balancing, serverless deployment (e.g. Cloud Run), transparent failover on pod restarts and the elimination of Redis-based session storage for MCP servers at scale. The underlying specification (published on July 28) also introduced Multi Round-Trip Requests, header-based routing (Mcp-Method/Mcp-Name) and cacheable list results with ttlMs/cacheScope, and deprecated Roots/Sampling/Logging (12-month sunset) in favor of an extensions framework. Python, TypeScript and C# SDKs were released alongside in version 2.0.0.",
+        "sources": [
+          {"label": "Google Developers Blog – Scaling AI Agent Infrastructure with the MCP Stateless updates", "url": "https://developers.googleblog.com/scaling-ai-agent-infrastructure-with-the-mcp-stateless-updates/"},
+          {"label": "MCP Blog – The 2026-07-28 Specification", "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"}
+        ]
+      },
+      {
+        "name": "DSPy 3.3.0",
+        "release": "3.3.0",
+        "date": "August 3, 2026",
+        "relevance": "high",
+        "description": "The centerpiece is \"Flex Optimization\", an experimental module that allows GEPA to optimize not only the prompt text but the program decomposition itself. ReActV2 brings native tool calling with structured message history, parallel tool execution and, reportedly, up to 50% lower costs for some tasks through prompt caching. A new typed LM boundary (LMRequest/LMResponse) decouples DSPy from the previously hard LiteLLM dependency; BaseLM gets dump_state()/load_state() for runtime state management with sanitized (API-key-free) serialization; NumPy becomes optional via a new dspy[numpy] extra. Breaking change: image/audio/file resources now require explicit factories (e.g. Image.from_path()) instead of implicit I/O.",
+        "sources": [
+          {"label": "GitHub – stanfordnlp/dspy Releases", "url": "https://github.com/stanfordnlp/dspy/releases"},
+          {"label": "PyPI – dspy", "url": "https://pypi.org/project/dspy/"}
+        ]
+      },
+      {
+        "name": "GitHub Copilot CLI v1.0.78 and September Model Deprecations",
+        "release": "Copilot CLI v1.0.78",
+        "date": "July 31 – August 6, 2026",
+        "relevance": "medium",
+        "description": "v1.0.78 (August 3) adds timeline headers with a live display of tool call duration, an experimental /new-worktree command, self-updating first-party plugins and significantly faster session resumption (a 230 MB transcript with 74,000 events loads in \"well under a second\"); pre-releases 1.0.79-1 through -6 (August 4–6) rename the sandbox setting allowDevToolCaches to allowDevToolAccess and improve multi-session handling. Separately, GitHub had already announced on July 31 that as of September 1, 2026, Gemini 3.1 Pro, Claude Opus 4.5/4.6, Claude Sonnet 4.5/4.6 and Raptor Mini will be removed from all Copilot environments – users are pointed to Gemini 3.6 Flash, Claude Opus 4.7/4.8/5, Claude Sonnet 5 or MAI-Code-1-Flash (Claude Sonnet 4.6 remains available to individual subscribers with annual contracts).",
+        "sources": [
+          {"label": "GitHub Changelog – Upcoming August 2026 model deprecations in GitHub Copilot", "url": "https://github.blog/changelog/2026-07-31-upcoming-august-2026-model-deprecations-in-github-copilot/"},
+          {"label": "GitHub – copilot-cli Releases", "url": "https://github.com/github/copilot-cli/releases"}
+        ]
+      },
+      {
+        "name": "Microsoft Agent Framework 1.17.0 (.NET)",
+        "release": "dotnet-1.17.0",
+        "date": "August 4, 2026",
+        "relevance": "medium",
+        "description": "The .NET line of Microsoft Agent Framework reaches 1.17.0: the Durable Task and Azure Functions integrations are moved out of the core package, a responsiveness fix for the handoff orchestration sample is delivered, and declarative workflows now abort immediately when an agent returns an error instead of silently continuing. This follows releases 1.13.0 (Python) and 1.16.0 (.NET) of July 30, which had brought reusable Foundry Responses session stores, process-wide feature usage telemetry and the stable release of the GitHub Copilot agent integration.",
+        "sources": [
+          {"label": "GitHub – microsoft/agent-framework Releases", "url": "https://github.com/microsoft/agent-framework/releases"}
+        ]
+      },
+      {
+        "name": "AutoGen python-v0.7.2",
+        "release": "v0.7.2",
+        "date": "August 7, 2026",
+        "relevance": "medium",
+        "description": "Removes assistant-related methods from OpenAIAgent, adds a new approval_func option on CodeExecutorAgent to control approval of code execution, supports parallel tool calls via a new OpenAI model configuration, extends Redis-backed agent memory with JSON and Markdown formats and fixes serialization errors in structured logging.",
+        "sources": [
+          {"label": "GitHub – microsoft/autogen Releases", "url": "https://github.com/microsoft/autogen/releases"}
+        ]
+      },
+      {
+        "name": "CrewAI 1.15.11 / 1.15.12",
+        "release": "1.15.11, 1.15.12",
+        "date": "August 5, 2026",
+        "relevance": "medium",
+        "description": "1.15.11 adds telemetry for interception hook dispatches, links open-source project usage to enterprise accounts via project IDs, introduces an IBM Db2 search tool and bumps aiohttp/cryptography to fix security vulnerabilities. 1.15.12 follows hours later with a new URLReadTool for reading arbitrary URLs, a unified scaffolding command `crewai create <resource>`, app metadata for platform action tools and various error message improvements.",
+        "sources": [
+          {"label": "GitHub – crewAIInc/crewAI Releases", "url": "https://github.com/crewAIInc/crewAI/releases"}
+        ]
+      },
+      {
+        "name": "Semantic Kernel python-1.44.1 / dotnet-1.79.0",
+        "release": "python-1.44.1, dotnet-1.79.0",
+        "date": "August 6, 2026",
+        "relevance": "low",
+        "description": "The Python release fixes OpenAPI server variable encoding, consolidates dependencies, improves handling of MCP tool name collisions and documents certificate thumbprint setup for Copilot Studio agents. The .NET release rolls in dependency/security updates (including form-data) and fixes CodeQL warnings in HTTP utilities – mostly maintenance work rather than new functionality.",
+        "sources": [
+          {"label": "GitHub – microsoft/semantic-kernel Releases", "url": "https://github.com/microsoft/semantic-kernel/releases"}
+        ]
+      },
+      {
+        "name": "Cursor: Google Workspace Plugins for Agents",
+        "date": "August 3, 2026",
+        "relevance": "medium",
+        "description": "New Google Workspace plugins, installable via the Cursor Marketplace or the Customize page, let Cursor's coding agents search and open/download Google Drive files, search Gmail and draft/label/manage mail threads, and read/create Google Calendar events and check availability – all without leaving the editor.",
+        "sources": [
+          {"label": "Cursor Changelog", "url": "https://cursor.com/changelog"}
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "The most technically interesting development this week was two viral Claude Code \"agent skill\" repos that dominated GitHub's weekly trending chart, while a fast Rust PDF toolkit and a small code knowledge graph RAG tool continued to be developed quietly but actively.",
+    "items": [
+      {
+        "name": "i-have-adhd (ayghri)",
+        "languageType": "Markdown / Claude Code skill",
+        "stars": "~17,800 (+3,628 this week)",
+        "date": "created ~July 26, 2026; last commit August 6, 2026; trending chart placement on August 7, 2026",
+        "relevance": "high",
+        "description": "A 10-rule Claude Code skill that forces coding agents to start directly with the actionable answer, number multi-step work, repeat progress across turns and cut preambles/digressions – loosely based on \"The Adult ADHD Tool Kit\" by Ramsay &amp; Rief. Jumped within a few days from unknown to #1–2 on the GitHub weekly trending Python chart; MIT-licensed. A single skill file rather than a code library, but an example of the fast-growing genre of packaged agent behavior skills that engineering teams now install like plugins.",
+        "sources": [
+          {"label": "GitHub repo", "url": "https://github.com/ayghri/i-have-adhd"},
+          {"label": "GitHub Trending: Python (weekly)", "url": "https://github.com/trending/python?since=weekly"}
+        ]
+      },
+      {
+        "name": "book-to-skill (virgiliojr94)",
+        "languageType": "Python",
+        "stars": "~17,600 (+3,903 this week)",
+        "date": "repo active since ~June 26, 2026; last commit August 5, 2026; viral growth during the reporting week",
+        "relevance": "medium",
+        "description": "Turns a technical book or a document folder (PDF, EPUB, DOCX, HTML, Markdown, RTF, MOBI/AZW via Calibre) into a structured Claude Code/GitHub Copilot CLI/Amp \"skill\": a core skill file plus files per chapter, a glossary, design pattern notes and cheat sheets. Claims 24 to 51 times fewer tokens than loading the entire book into context, measured on real books. MIT-licensed, 113 commits, 1,900 forks. The code is about six weeks old but only gained notable visibility this week through viral trending.",
+        "sources": [
+          {"label": "GitHub repo", "url": "https://github.com/virgiliojr94/book-to-skill"},
+          {"label": "GitHub Trending: Python (weekly)", "url": "https://github.com/trending/python?since=weekly"}
+        ]
+      },
+      {
+        "name": "pdf-inspector (firecrawl)",
+        "languageType": "Rust (with Python, Node.js and WASM bindings)",
+        "stars": "~12,400",
+        "date": "version 0.2.6 on July 31, 2026; ongoing fixes through August 6, 2026",
+        "relevance": "medium",
+        "description": "A fast Rust library that classifies PDF pages (text-based/scanned/image-based/mixed) in about 10–50 ms by sampling content streams and returns a confidence score (0.0–1.0) for OCR routing decisions; it then extracts position-aware text with font/coordinate information and converts it to clean Markdown without OCR. Achieves 0.875 on the opendataloader-bench corpus and processes 200 PDFs in 0.470 s. This week's commits brought version bumps across PyPI/npm/crates.io, support for password-protected PDFs, corruption recovery and fixes to OCR classification alignment. MIT-licensed; it forms the basis of Firecrawl's proprietary Fire-PDF engine but is itself fully open source.",
+        "sources": [
+          {"label": "GitHub repo", "url": "https://github.com/firecrawl/pdf-inspector"},
+          {"label": "Commit history", "url": "https://github.com/firecrawl/pdf-inspector/commits/main"},
+          {"label": "Firecrawl Blog – Fire-PDF Launch", "url": "https://www.firecrawl.dev/blog/fire-pdf-launch"}
+        ]
+      },
+      {
+        "name": "code-graph-rag (vitali87)",
+        "languageType": "Python",
+        "stars": "~2,500",
+        "date": "active commits August 4–5, 2026 (v0.0.554 → v0.0.558)",
+        "relevance": "medium",
+        "description": "Parses multi-language codebases with Tree-sitter, builds a structural knowledge graph in Memgraph and allows querying, editing and refactoring code in natural language via an MCP tool interface. Supports 13+ languages (Python, TypeScript, Rust, Go, Java, C/C++, C#, PHP, Lua, Dart). This week's rapid version bumps (0.0.554 to 0.0.558 in two days) focused on improved Rust support: fixes for #[path] redirects, resolution of inherent impl methods, re-export chains and performance when walking up the module tree. MIT-licensed and, with under 3,000 stars, still barely known outside the niche code RAG community.",
+        "sources": [
+          {"label": "GitHub repo", "url": "https://github.com/vitali87/code-graph-rag"},
+          {"label": "Commit history", "url": "https://github.com/vitali87/code-graph-rag/commits/main"}
+        ]
+      },
+      {
+        "name": "effGen (ctrl-gaurav)",
+        "languageType": "Python",
+        "stars": "~187",
+        "date": "active refactor/infra commits August 5–7, 2026; last version release v0.3.2 on July 5/6, 2026",
+        "relevance": "low",
+        "description": "A research-based framework (arXiv:2602.00887, ICML 2026) that turns small language models into capable autonomous agents, with 66 built-in tools, 9 usage presets, 35 prompt templates, multimodal input and 9 cloud and 4 local backend integrations. A very low star count (under 200) and no new version release this week, but daily commit activity on August 5–7 (website/docs build, CLI/engine modularization) shows that the project remains active; included as a genuinely unknown, research-based small-LM agent framework.",
+        "sources": [
+          {"label": "GitHub repo", "url": "https://github.com/ctrl-gaurav/effGen"},
+          {"label": "Commit history", "url": "https://github.com/ctrl-gaurav/effGen/commits/main"},
+          {"label": "Releases", "url": "https://github.com/ctrl-gaurav/effGen/releases"}
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "The past week brought Microsoft Foundry's explicit repositioning as a multi-model portfolio, concrete new multi-agent orchestration patterns in Microsoft Agent Framework, new Zero Trust security guidance specifically for AI agents and a new CSP-led Copilot trial program that is directly relevant for partner-led SMB sales motions.",
+    "items": [
+      {
+        "title": "Microsoft Foundry's New Model Wave: From the One Best Model to an Enterprise Model Portfolio",
+        "product": "Microsoft Foundry / Azure AI Foundry",
+        "date": "August 6, 2026",
+        "relevance": "high",
+        "description": "The Microsoft Foundry blog positions Foundry as an enterprise model portfolio rather than a single best model and presents a recommended routing matrix: GPT-5.6 (incl. gpt-5.6-sol/terra/luna) as the premium reasoning/agentic lane; Kimi-K2.7-Code (Moonshot AI, building on Kimi-K2.6) as a coding-focused, cost-optimized agentic model with about 30% lower thinking token consumption than K2.6; Claude as an enterprise agentic/coding comparison model; DeepSeek-V4-Pro for large-scale/multilingual reasoning; and Microsoft's own MAI stack (MAI-Thinking-1, MAI-Image-2.5/Flash, MAI-Voice-2, MAI-Transcribe-1.5) for Microsoft-first multimodal workloads, complemented by Mistral (OCR/document AI), Llama and Grok for specialized/portable requirements. Practical relevance for Microsoft partners: this shifts consulting work from \"choosing a model\" to \"designing model routing architectures\" – a concrete new engagement type (architecture review, cost/latency benchmarking, routing layer implementation) that can be packaged as a standalone offering and used in renewal/expansion conversations with Foundry customers.",
+        "sources": [
+          {"label": "Microsoft Foundry Blog – Microsoft Foundry's New Model Wave", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/microsoft-foundrys-new-model-wave/4543620"}
+        ]
+      },
+      {
+        "title": "Multi-Agent Workflows with Microsoft Agent Framework",
+        "product": "Microsoft Agent Framework / Azure AI Foundry",
+        "date": "August 5, 2026",
+        "relevance": "high",
+        "description": "A Foundry blog tutorial presents five multi-agent orchestration patterns now available via the Python SDK of Microsoft Agent Framework (agent_framework.orchestrations): Concurrent (parallel independent agents, e.g. voting/multi-perspective ticket triage), Sequential (pipeline handovers, e.g. summarize first, then classify), Group Chat (moderator-driven debate with optional human-in-the-loop, e.g. cross-functional feature reviews), Handoff (non-deterministic routing between specialist agents, e.g. dynamic support triage/refunds/order status) and Magentic (dynamic manager-driven planning with a task/progress ledger for open-ended goals, e.g. autonomous draft-and-review). Includes complete code examples with FoundryChatClient and DefaultAzureCredential. Practical relevance for Microsoft partners: concrete, reusable architecture blueprints for customer engagements in agentic AI (support automation, review/approval workflows, content pipelines) – reduces bespoke design effort and provides a vetted pattern vocabulary for proposals/PoCs on Foundry.",
+        "sources": [
+          {"label": "Microsoft Foundry Blog – Exploring Multi-Agent Workflows with Microsoft Agent Framework", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/exploring-multi-agent-workflows-with-microsoft-agent-framework/4542512"}
+        ]
+      },
+      {
+        "title": "Advance Zero Trust for AI: New AI and DevSecOps Pillars in Microsoft's Zero Trust Tools",
+        "product": "Microsoft Security / Zero Trust",
+        "date": "August 4, 2026",
+        "relevance": "high",
+        "description": "Microsoft adds an AI pillar and a new DevSecOps pillar to the Zero Trust Assessment and the Zero Trust Workshop. The workshop's new DevSecOps pillar comprises 15 control groups and 91 tasks across the whole of AI-assisted development (source code to cloud deployment), focusing on controlling AI-generated code, allowlisting approved AI tools, protecting sensitive data and securing the AI/ML software supply chain; the extended AI pillar draws on Microsoft's AI memory framework. The e-book \"Zero Trust for AI: Rebuilding security controls for autonomous and agentic systems\" was published alongside. Practical relevance for Microsoft partners: a ready-made, Microsoft-branded assessment framework that partners can run directly with customers (security baseline, executive summaries, staged remediation roadmaps) – directly monetizable as a security review or Zero Trust workshop offering and relevant for every customer using Copilot or Foundry agents.",
+        "sources": [
+          {"label": "Microsoft Security Blog – Advance Zero Trust for AI", "url": "https://www.microsoft.com/en-us/security/blog/2026/08/04/advance-zero-trust-for-ai-new-tools-and-guidance-to-secure-ai-agents-and-devsecops/"}
+        ]
+      },
+      {
+        "title": "\"Copilot in 30\": CSP-Led Microsoft 365 Copilot Business Trial Program Launches",
+        "product": "Microsoft 365 Copilot / CSP Partner Program",
+        "date": "August 5, 2026 (blog post); program start August 1, 2026",
+        "relevance": "high",
+        "description": "Microsoft's partner community blog confirms: CSP-led \"Copilot in 30\" trials have been running since August 1, 2026 – a time-limited, partner-led Microsoft 365 Copilot Business trial for SMB customers with fewer than 300 employees that combines a 25-user/30-day trial (transacted in CSP New Commerce under product ID CFQ7TTC0MM8R, SKU 006Z) with partner-ready campaign materials, setup resources, adoption content and conversion guidance; available until December 31, 2026. Embedded in what Microsoft estimates is a $625 billion SMB AI opportunity for FY27, backed by record CSP/program investments in the Microsoft AI Cloud Partner Program. An accompanying Copilot Success microskilling series has been available since August 3, 2026. Practical relevance for Microsoft partners (especially CSP-authorized ones): an immediately actionable, time-limited go-to-market vehicle – partners with Global Admin/Billing Admin CSP roles should review onboarding SMB customers into this specific trial SKU now, since incentive structures and enablement content are tied to this FY27 program window.",
+        "sources": [
+          {"label": "Microsoft Partner Community – From AI curiosity to Copilot adoption in 30 days", "url": "https://techcommunity.microsoft.com/blog/partnernews/partner-blog--from-ai-curiosity-to-copilot-adoption-in-30-days/4544025"}
+        ]
+      },
+      {
+        "title": "Real-Time Multichannel Speech-to-Text (Public Preview)",
+        "product": "Azure AI Services (Azure Speech, Microsoft Foundry)",
+        "date": "August 5, 2026",
+        "relevance": "medium",
+        "description": "Azure Speech launches Real-Time Multichannel Speech-to-Text in public preview: stereo audio (e.g. separate customer/agent channels from contact center recordings) can be transcribed in real time while preserving channel attribution – without the previous trade-off between parallel per-channel pipelines or merged channels with loss of speaker separation. It only requires Speech SDK version 1.51.0 or later and a single config flag (Speech_EnableMultiChannelProcessing); no separate service deployment is needed. Practical relevance for Microsoft partners: directly usable for contact center modernization and agent assist engagements – reduces the engineering effort for channel-aware transcription pipelines, a common request in CX/Dynamics/Contact-Center-as-a-Service projects.",
+        "sources": [
+          {"label": "Microsoft Foundry Blog – Introducing Real-Time Multichannel Speech-to-Text", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-real-time-multichannel-speech-to-text/4541701"}
+        ]
+      },
+      {
+        "title": "GitHub Copilot Adds Kimi K3 as a Selectable Model",
+        "product": "GitHub Copilot",
+        "date": "August 6, 2026",
+        "relevance": "medium",
+        "description": "GitHub Copilot adds Kimi K3, an open model that GitHub hosts via Fireworks AI, positioned for frontier-level agentic coding at cost-effective prices: $3/M input, $15/M output, $0.30/M cached input tokens (usage-based billing). Available via Copilot Pro, Pro+, Max, Business and Enterprise across VS Code, Visual Studio, Copilot CLI, Cloud Agent, github.com, GitHub Mobile, JetBrains, Xcode and Eclipse; disabled by default for Business/Enterprise and must be enabled via admin policy. The rollout is gradual and was briefly paused during the rollout window because of a GitHub Actions incident. Practical relevance for Microsoft partners: a cheaper model option for high-volume agentic coding tasks at customers on GitHub Copilot Business/Enterprise – worth mentioning to dev teams for cost optimization, but it requires an explicit admin opt-in and a brief evaluation before broad rollout given the incident-related pause.",
+        "sources": [
+          {"label": "GitHub Changelog – Kimi K3 is now available in GitHub Copilot", "url": "https://github.blog/changelog/2026-08-06-kimi-k3-is-now-available-in-github-copilot/"}
+        ]
+      },
+      {
+        "title": "GitHub Copilot Cloud Agent: Adjustable Reasoning Level",
+        "product": "GitHub Copilot",
+        "date": "August 3, 2026",
+        "relevance": "medium",
+        "description": "The GitHub Copilot cloud agent now lets users set the reasoning level (for models that support it) when delegating a task, trading off answer quality on complex problems against token/credit consumption; the level is chosen together with the model at task start and applies to the entire run. Available on all paid plans incl. Pro, Pro+, Business, Enterprise and Max. Practical relevance for Microsoft partners: a direct cost control lever for engagements using the Copilot cloud agent for autonomous coding tasks – partners should include reasoning level guidance in usage/cost governance playbooks for Copilot Business/Enterprise rollouts.",
+        "sources": [
+          {"label": "GitHub Changelog – Customize the reasoning level for Copilot cloud agent", "url": "https://github.blog/changelog/2026-08-03-customize-the-reasoning-level-for-copilot-cloud-agent/"}
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "The week was shaped by competing agentic feature launches from the big tech companies (Meta's coding agent Muse Code, Google Maps' transaction-capable Ask Maps, OpenAI's unlimited free ChatGPT tier) and strong funding activity in enterprise AI, including Omilia's $67 million round for its agentic customer experience platform and AI infrastructure deals worth several hundred million dollars (Anthropic-Volta, Mirendil-Google Cloud).",
+    "items": [
+      {
+        "name": "Meta Launches Muse Code, a Terminal-Based Coding Agent for Large Codebases",
+        "date": "August 5, 2026",
+        "relevance": "high",
+        "description": "Meta released Muse Code, a beta terminal coding agent based on the Muse Spark model, designed for \"complete software engineering tasks across large repos\" – planning changes, writing code, running tests and validating, according to CEO Mark Zuckerberg. The agent can spawn multiple sub-agents that work in parallel on isolated worktrees (demonstrated by building six game features simultaneously) without touching the user's working copy; installation is via a single command. Meta's AI chief Alexandr Wang positioned the agent as a lower-cost alternative to OpenAI's Codex and Anthropic's Claude Code for many workflows – a direct new competitor in the coding agent market that IT consultancies are currently evaluating.",
+        "sources": [
+          {"label": "TechCrunch – Meta launches Muse Code, an AI agent for large code bases", "url": "https://techcrunch.com/2026/08/05/meta-launches-muse-code-an-ai-agent-for-large-code-bases/"}
+        ]
+      },
+      {
+        "name": "Google Maps' Ask Maps Adds Agentic Food Ordering, Hotel Booking and Event Search",
+        "date": "August 6, 2026",
+        "relevance": "high",
+        "description": "Google's official blog announces that Ask Maps can now carry out transactions instead of only answering questions: users can order food (rolling out via Square and Toast, with Uber Eats to follow), find hotels and compare them based on real-time prices/availability, and have local events displayed with direct ticket links. A new, optional \"Personal Intelligence\" layer draws on Gmail (soon also Calendar) to personalize suggestions. The transactional features (food, hotels, events) launch only in the US; the live transit widget and Personal Intelligence are rolling out more broadly to Australia, Brazil, Canada, Indonesia, Japan and Mexico, in addition to the 150+ countries where Ask Maps is already available in English.",
+        "sources": [
+          {"label": "Google Blog – Order food in Ask Maps", "url": "https://blog.google/products-and-platforms/products/maps/order-food-in-ask-maps/"},
+          {"label": "TechCrunch coverage", "url": "https://techcrunch.com/2026/08/06/google-maps-adds-agentic-features-including-food-ordering-and-hotel-bookings/"}
+        ]
+      },
+      {
+        "name": "OpenAI Unlocks Unlimited Text Chats on GPT-5.6 Luna for Free ChatGPT Users",
+        "date": "August 6, 2026",
+        "relevance": "high",
+        "description": "GPT-5.6 Luna becomes the default model for the Free and Go tiers (replacing GPT-5.5); OpenAI's internal evaluation reports 62% fewer factual errors compared with the previous default model. Free/Go users also get a new \"Think\" button for more elaborate answers to complex requests. Luna became the default this week, with unlimited text chats and the Think button following from the week of August 10, 2026; limits on file uploads, images and other tools remain. Plus/Pro subscribers simultaneously received an updated GPT-5.6 Sol with a \"Thinking Slider\"; according to OpenAI, ChatGPT now serves around 1 billion weekly users.",
+        "sources": [
+          {"label": "TechCrunch – ChatGPT brings unlimited text chats to free users", "url": "https://techcrunch.com/2026/08/06/openai-brings-unlimited-chatgpt-text-chats-to-free-users/"}
+        ]
+      },
+      {
+        "name": "Omilia Raises $67 Million Series B to Scale Its Agentic Customer Experience Platform",
+        "date": "August 6, 2026",
+        "relevance": "high",
+        "description": "Omilia, based in Larnaca, Cyprus, raised a $67 million Series B led by Expedition Growth Capital – its first funding round since a $20 million round in 2020 – after annual recurring revenue grew tenfold (to $60 million). The self-learning agentic CX platform is already deployed at enterprise scale, including at a major US bank with over 1 million customer calls per day and a multinational insurer with an agent assist program for 600,000+ calls per day; other customers include Capital One, Discover, RBC, Taco Bell, DWP and PSEG. The funding finances Omilia's first US office and the expansion of its sales/product teams – directly relevant for modernization engagements in the enterprise contact center space.",
+        "sources": [
+          {"label": "TechCrunch – Omilia raises $67M to scale its customer support platform", "url": "https://techcrunch.com/2026/08/06/omilia-raises-67m-to-scale-its-customer-support-platform/"}
+        ]
+      },
+      {
+        "name": "Anthropic Closes $10 Billion Six-Year Compute Deal with AI Cloud Startup Volta",
+        "date": "August 4, 2026",
+        "relevance": "medium",
+        "description": "Anthropic signed a $10 billion, six-year agreement with Volta, a compute leasing startup founded in January 2026 by former Brookfield Asset Management executives that recently raised $300 million at a $2.4 billion valuation. Together with crypto miner Bitdeer, Volta is building a 133-megawatt data center in Norway with Nvidia's next-generation Vera Rubin systems to provide Anthropic with capacity. The deal follows Anthropic's recent compute agreements with SpaceX and Amazon in the race against OpenAI for training/inference capacity.",
+        "sources": [
+          {"label": "TechCrunch – Anthropic signs $10B deal with AI cloud startup Volta", "url": "https://techcrunch.com/2026/08/04/anthropic-signs-10-billion-deal-with-ai-cloud-startup-volta/"}
+        ]
+      },
+      {
+        "name": "Naive Raises $28.5 Million Series A to Automate the Back Office for AI-Agent-Run Companies",
+        "date": "August 6, 2026",
+        "relevance": "medium",
+        "description": "Palo Alto startup Naive raised a $28.5 million Series A led by Nexus Venture Partners (with Y Combinator, Zetta, Liquid 2 and angel investors such as Gokul Rajaram and former HubSpot COO JD Sherman), bringing total funding to about $32 million. Naive has a coding agent write a single config file and uses it to provision a company's complete \"operating stack\" through one API – LLC formation, payment cards, email inbox, phone number and integrations such as Stripe/QuickBooks. Founded by 20-year-old Berkeley dropouts Sean Dorje and Dennis Zax, the company has increased its annualized revenue tenfold to the low tens of millions within a few months and won over 30,000 developer customers.",
+        "sources": [
+          {"label": "TechCrunch – Naive raises $28.5M to automate the grunt work of setting up and running a company", "url": "https://techcrunch.com/2026/08/06/naive-raises-28-5m-to-automate-the-grunt-work-of-setting-up-and-running-a-company/"}
+        ]
+      },
+      {
+        "name": "Mirendil Closes $100 Million+ Google Cloud Deal to Scale Self-Improving AI Research",
+        "date": "August 6, 2026",
+        "relevance": "medium",
+        "description": "Mirendil, a San Francisco AI lab founded by former Anthropic researchers (end of June 2026, with $200 million in seed funding at a $1 billion valuation), signed a multi-year Google Cloud partnership worth over $100 million (about half of its seed capital) for access to Google TPUs, Nvidia GPUs and managed training clusters. CEO Behnam Neyshabur says the deal supports Mirendil's work on recursive self-improvement – AI systems that iteratively improve their own capabilities – with the long-term goal of automating research work on the scale of an entire frontier AI lab.",
+        "sources": [
+          {"label": "TechCrunch – Exclusive: Mirendil inks $100M+ Google Cloud deal to scale self-improving AI", "url": "https://techcrunch.com/2026/08/06/exclusive-mirendil-inks-100m-google-cloud-deal-to-scale-self-improving-ai/"}
+        ]
+      },
+      {
+        "name": "Notion Adds Custom Agent Triggers That Fire After AI Meeting Notes Complete",
+        "date": "July 31, 2026",
+        "relevance": "medium",
+        "description": "According to Notion's official release log, Custom Agents can now run automatically directly after an AI meeting note summary – for example to update project trackers, send recaps to Slack/email or turn meeting feedback into engineering tickets without a manual handover. It is activated in the Custom Agent settings by adding a \"Meeting note summarized\" trigger – a small but concrete step toward chained, autonomous post-meeting workflows in a widely used productivity tool.",
+        "sources": [
+          {"label": "Notion Releases", "url": "https://www.notion.com/releases"}
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "The EU AI Act transparency obligations and GPAI enforcement took effect on August 2, while high-risk deadlines were postponed via the Digital Omnibus; the White House finalized a voluntary CAISI/NIST cybersecurity testing framework that leaves out open weights; Microsoft's 10-K revealed $24.1 billion in OpenAI-related revenue; Sequoia committed $10 billion to AI plus reindustrialization; and a new arXiv paper identifies why LLMs fail at tabular prediction.",
+    "items": [
+      {
+        "title": "EU AI Act: Commission begins enforcement, new transparency obligations take effect on August 2",
+        "description": "According to a European Commission press release of July 31, 2026, the AI Office and national authorities began actively enforcing the AI Act on August 2, 2026. New transparency obligations have applied since then: interactive AI systems (chatbots) must disclose that users are interacting with AI, deepfakes must be labeled, and AI-generated/manipulated content must carry machine-readable markings for detectability. Providers of general-purpose AI (GPAI) must document training/model information for authorities and downstream providers, and publish a copyright policy plus a sufficiently detailed summary of the training content. Over 180 organizations have signed the associated Code of Practice on transparency of AI-generated content. Separately, the AI Omnibus amendments (in effect since July 27, 2026) postponed stricter high-risk obligations: standalone high-risk systems (recruiting, credit scoring, education, law enforcement, border control, critical infrastructure) now only have to be compliant by December 2, 2027 (instead of August 2, 2026), and AI embedded in regulated products not until August 2, 2028.",
+        "sources": [
+          {"label": "European Commission – Commission starts enforcing AI Act rules and new transparency requirements", "url": "https://digital-strategy.ec.europa.eu/en/news/commission-starts-enforcing-ai-act-rules-and-new-transparency-requirements-2-august"}
+        ]
+      },
+      {
+        "title": "White House finalizes voluntary AI cybersecurity testing framework, leaves out open weights",
+        "description": "On August 4, 2026, the White House briefed AI industry executives on its finalized voluntary AI safety/testing framework, administered by the NIST Center for AI Standards and Innovation (CAISI). The framework requires advance cybersecurity testing only from developers of closed, proprietary frontier models that score at the frontier on hacking/cyber evaluations, with a 30-day voluntary early access review window; it explicitly creates no licensing or pre-approval requirement, and participation is voluntary. Open-weight models are entirely exempt from review, although officials say they could be reviewed later as capabilities grow. The government justifies the exemption with support for competitive, US-led open alternatives to Chinese models.",
+        "sources": [
+          {"label": "Tech Brew – The White House sets open weights free", "url": "https://www.techbrew.com/stories/white-house-ai-framework-open-weights-exclusion"}
+        ]
+      },
+      {
+        "title": "Microsoft's FY26 10-K reveals $24.1 billion in OpenAI-related revenue and a $13 billion investment commitment",
+        "description": "Microsoft's Form 10-K for the fiscal year ended June 30, 2026, reported on August 6, 2026, shows the financial scale of the OpenAI relationship for the first time: $24.1 billion in commercial revenue (incl. revenue sharing), $6 billion in outstanding receivables from OpenAI as of June 30, 2026, and a total investment commitment of around $13 billion, of which $11.9 billion had actually been paid out as of that date. The report also shows that Microsoft's equity stake in OpenAI fell to 27% (from 32.5%) after the April 2026 restructuring of the partnership; analysts estimate that OpenAI-related revenue accounts for around 70% of Microsoft's actual AI revenue and about 7% of total FY26 revenue.",
+        "sources": [
+          {"label": "Techzine – Microsoft earned 24 billion from OpenAI, but it's unclear exactly how", "url": "https://www.techzine.eu/news/infrastructure/143461/microsoft-earned-24-billion-from-openai-but-its-unclear-exactly-how/"}
+        ]
+      },
+      {
+        "title": "Sequoia Capital commits $10 billion to AI and physical \"reindustrialization\"",
+        "description": "On August 5/6, 2026, Sequoia Capital announced a $10 billion commitment – the largest investment in the firm's 54-year history – targeting AI combined with manufacturing, defense, robotics, energy and supply chain reshoring (\"reindustrialization\"), under the firm's new leadership of Alfred Lin and Pat Grady. The thesis: AI models are only as valuable as the physical infrastructure (factories, power plants, machines) they can act upon – including autonomous critical minerals mining and Pentagon robotics contracts. The move follows Sequoia's earlier $7 billion AI fund and a significantly increased Anthropic stake – a change of course for a firm that previously tended to favor OpenAI and xAI.",
+        "sources": [
+          {"label": "The Next Web – Sequoia Capital is putting $10bn behind AI and 'reindustrialization'", "url": "https://thenextweb.com/news/sequoia-capital-is-putting-10bn-behind-ai-and-reindustrialization"}
+        ]
+      },
+      {
+        "title": "New arXiv paper identifies why LLMs fail at tabular prediction",
+        "description": "A paper by Marta Garnelo and Wojciech M. Czarnecki submitted to arXiv on August 3, 2026 (\"Why Large Language Models Fail at Tabular Prediction\") tests five hypotheses for why LLMs lag behind classical methods on tabular data despite their strengths in other areas. Using a single generation pass over prompts with complete training/test data, the authors identify dimensionality as the decisive factor: the LLM was the only one of nine tested methods whose accuracy decreased as dimensionality rose, while classical baselines stayed constant or improved. In two dimensions, LLM predictions agreed with distance-based classical methods with up to 91.6% grid agreement, but in higher dimensions they could not be reproduced by any of the 252 configured classical models. The authors stress that LLMs consistently lose against \"fifty-year-old baselines\" on tabular tasks.",
+        "sources": [
+          {"label": "arXiv:2608.02412", "url": "https://arxiv.org/abs/2608.02412"}
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Google reorganized its AI leadership (Demis Hassabis becomes Chairman/Chief Scientist), Anthropic hired Tino Cuéllar as its first Chief Global Affairs Officer, OpenAI confirmed the upcoming shutdown of its ChatGPT Atlas browser, and Yellow.ai agreed to go public via a $550 million SPAC merger.",
+    "items": [
+      {
+        "company": "Google DeepMind / Alphabet",
+        "description": "On August 5, Sundar Pichai and Demis Hassabis announced that Hassabis is stepping back from day-to-day operations at DeepMind and becoming Chairman of Google DeepMind and Chief Scientist of Alphabet (while continuing to lead Isomorphic Labs); DeepMind CTO Koray Kavukcuoglu becomes SVP of Google DeepMind and takes over Gemini model development, reporting directly to Pichai – coinciding with the departure of 27-year Google veteran Jeff Dean, who is starting the independent research initiative Discovery Loop.",
+        "sources": [{"label": "Google Blog – The next chapter of our AI momentum", "url": "https://blog.google/company-news/inside-google/message-ceo/next-chapter-ai-momentum/"}]
+      },
+      {
+        "company": "Anthropic",
+        "description": "On August 4, Anthropic named Mariano-Florentino (Tino) Cuéllar, former justice of the California Supreme Court and ex-president of the Carnegie Endowment for International Peace, as its first Chief Global Affairs Officer for global policy and government relations – amid ongoing friction with the Trump administration over export controls and Pentagon restrictions.",
+        "sources": [{"label": "Anthropic – Tino Cuellar joins Anthropic", "url": "https://www.anthropic.com/news/tino-cuellar"}]
+      },
+      {
+        "company": "OpenAI",
+        "description": "OpenAI confirmed this week that the ChatGPT Atlas browser (launched October 2025) will be shut down on August 9, 2026 – less than a year after launch; the agentic browsing features move into a new ChatGPT Chrome extension, the ChatGPT desktop app and a cloud-based remote browser, and users must manually export bookmarks before the shutdown, as they are not transferred automatically.",
+        "sources": [{"label": "9to5Mac – OpenAI explains what happens when ChatGPT Atlas shuts down", "url": "https://9to5mac.com/2026/08/04/openai-explains-what-will-happen-when-chatgpt-atlas-shuts-down-this-weekend/"}]
+      },
+      {
+        "company": "Yellow.ai",
+        "description": "On August 3, enterprise agentic AI provider Yellow.ai announced a definitive agreement to go public via an approximately $550 million merger with Bluerock Acquisition Corp. (Nasdaq: BLRK) (future ticker \"YAI\"); the deal includes $30 million in PIPE financing and is expected to bring in over $200 million in gross proceeds, compared with Yellow.ai's unaudited prior-year revenue of about $34 million and more than 650 enterprise customers.",
+        "sources": [{"label": "PR Newswire – Yellow.ai to Go Public via $550 Million Merger", "url": "https://www.prnewswire.com/news-releases/yellowai-a-global-leader-in-enterprise-agentic-ai-to-go-public-via-550-million-merger-with-bluerock-acquisition-corp-nasdaq-blrk-302840634.html"}]
+      }
+    ]
+  }
+}

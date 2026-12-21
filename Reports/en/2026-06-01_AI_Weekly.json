@@ -1,0 +1,537 @@
+{
+  "date": "2026-06-01",
+  "period": "2026-05-08/2026-06-01",
+  "executive_summary": {
+    "intro": "An exceptionally eventful 3.5 weeks: Anthropic becomes the most valuable AI startup in the world, Google I/O 2026 presents extensive Gemini 3.5 announcements, and Microsoft's Build preparations point to a far-reaching independence from OpenAI.",
+    "highlights": [
+      "Anthropic overtakes OpenAI: $65B Series H at a $965B valuation — now the most valuable AI startup in the world, alongside a Claude ecosystem with the Partner Network, Enterprise Services, and the Gates Foundation deal.",
+      "Claude Mythos remains locked for now: 97.6% on USAMO, 93.9% SWE-bench, autonomous FreeBSD exploit — the cybersecurity alarm triggered US-China diplomacy; GA announced in the coming weeks.",
+      "Google I/O 2026 (May 19): Gemini 3.5 Flash, the new frontier model, is immediately the default in Google Search (1B users) and the Gemini app (900M MAU).",
+      "Microsoft Build 2026 pre-announcements: Project Polaris as Microsoft's own coding model, Azure Agent Mesh, Copilot Workspace GA — Microsoft is deliberately building independence from OpenAI.",
+      "Microsoft Foundry: Foundry Local GA + Computer-Using Agents GA + 53 M365 Copilot updates — the densest month for Azure partners."
+    ]
+  },
+  "models": {
+    "summary": "Google I/O dominates with Gemini 3.5 Flash as the new default, Anthropic launches Claude Opus 4.8, and Mythos remains the most capable locked candidate; open models such as DeepSeek V4-Pro, Kimi K2.6, and Mistral Medium 3.5 considerably enrich the field.",
+    "items": [
+      {
+        "name": "Claude Opus 4.8",
+        "provider": "Anthropic",
+        "type": "LLM",
+        "highlight": "Shortest gap between Opus releases (42 days); markedly more honest error assessment; Fast Mode 3x cheaper",
+        "relevance": "high",
+        "sources": [
+          { "label": "9to5Mac", "url": "https://9to5mac.com/2026/05/28/anthropic-upgrades-claude-with-new-opus-4-8-model-heres-whats-new/" }
+        ]
+      },
+      {
+        "name": "Claude Mythos",
+        "provider": "Anthropic",
+        "type": "LLM (new class)",
+        "highlight": "97.6% USAMO, 93.9% SWE-bench; autonomous FreeBSD exploit; only ~50 orgs via Project Glasswing; GA shortly",
+        "relevance": "high",
+        "sources": [
+          { "label": "Anthropic Red Team", "url": "https://red.anthropic.com/2026/mythos-preview/" }
+        ]
+      },
+      {
+        "name": "Gemini 3.5 Flash",
+        "provider": "Google",
+        "type": "Multimodal",
+        "highlight": "Surpasses Gemini 3.1 Pro in coding & agents; default in Google Search (1B users) & Gemini app (900M MAU); <50% of the cost of other frontier models",
+        "relevance": "high",
+        "sources": [
+          { "label": "Google Blog", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/" }
+        ]
+      },
+      {
+        "name": "Gemini 3.5 Lite",
+        "provider": "Google",
+        "type": "Lightweight multimodal",
+        "highlight": "Maximum responsiveness for edge/real time",
+        "relevance": "medium",
+        "sources": [
+          { "label": "Google I/O 2026", "url": "https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/" }
+        ]
+      },
+      {
+        "name": "Gemini Omni",
+        "provider": "Google",
+        "type": "Multimodal (video-first)",
+        "highlight": "Any-input-to-any-output; conversational video editing; quantum leap in world understanding",
+        "relevance": "medium",
+        "sources": [
+          { "label": "CNBC", "url": "https://www.cnbc.com/2026/05/19/google-ai-ultra-gemini-spark-omni.html" }
+        ]
+      },
+      {
+        "name": "Gemma 4",
+        "provider": "Google",
+        "type": "Open-weight multimodal",
+        "highlight": "Apache 2.0; native audio+vision+function calling; agentic; runs on consumer hardware; HuggingFace/Ollama/vLLM day-one support",
+        "relevance": "medium",
+        "sources": [
+          { "label": "Google Blog Gemma 4", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/" }
+        ]
+      },
+      {
+        "name": "Qwen 3.7-Max",
+        "provider": "Alibaba",
+        "type": "Agentic LLM",
+        "context": "1M tokens",
+        "highlight": "35 hours of autonomous execution; 1,000+ tool calls in one run; beats Claude Opus 4.6 Max on Terminal-Bench 2.0 & SWE-Bench Pro",
+        "relevance": "medium",
+        "sources": [
+          { "label": "TechNode", "url": "https://technode.com/2026/05/21/alibaba-introduces-qwen3-7-max-as-next-gen-ai-agent-model/" }
+        ]
+      },
+      {
+        "name": "DeepSeek V4-Pro",
+        "provider": "DeepSeek",
+        "type": "Open-weight MoE",
+        "context": "1M tokens",
+        "highlight": "MIT license; permanent 75% price cut (from May 22): $0.435/M input; 80.6% SWE-bench",
+        "relevance": "medium",
+        "sources": [
+          { "label": "Simon Willison", "url": "https://simonwillison.net/2026/apr/24/deepseek-v4/" }
+        ]
+      },
+      {
+        "name": "Mistral Medium 3.5",
+        "provider": "Mistral",
+        "type": "Dense LLM",
+        "highlight": "128B parameters; combines chat/reasoning/code in one model with a toggleable reasoning mode; now available in Copilot Studio",
+        "relevance": "high",
+        "sources": [
+          { "label": "The Decoder", "url": "https://the-decoder.com/mistrals-new-flagship-medium-3-5-folds-chat-reasoning-and-code-into-one-model/" }
+        ]
+      },
+      {
+        "name": "GPT-5.5 Instant",
+        "provider": "OpenAI",
+        "type": "LLM",
+        "highlight": "New ChatGPT default for everyone (including Free); 52.5% fewer hallucinations than its predecessor",
+        "relevance": "medium",
+        "sources": [
+          { "label": "OpenAI", "url": "https://openai.com/index/gpt-5-5-instant/" }
+        ]
+      },
+      {
+        "name": "Kimi K2.6",
+        "provider": "Moonshot AI",
+        "type": "Open-weight MoE+Vision",
+        "context": "256K tokens",
+        "highlight": "#1 open-source model worldwide; 300 sub-agents / 4,000 coordinated steps; available on Cloudflare Workers AI",
+        "relevance": "medium",
+        "sources": [
+          { "label": "Cloudflare", "url": "https://developers.cloudflare.com/changelog/post/2026-04-20-kimi-k2-6-workers-ai/" }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "LangGraph gets fine-grained node execution with DeltaChannel; the MCP RC is frozen with a stateless protocol; GitHub Copilot switches to Usage-Based Billing; Cursor 3.5 brings Cloud Agents.",
+    "items": [
+      {
+        "name": "LangChain / LangGraph",
+        "release": "v1.3.2 / langchain-core v1.4.0",
+        "date": "2026-05-26",
+        "relevance": "high",
+        "description": "LangGraph update (May 12): fine-grained node execution with timeouts & error recovery; the new DeltaChannel (beta) stores only incremental deltas — significantly reducing checkpoint overhead. New Streaming API v3. LangSmith is establishing itself as the standard observability layer.",
+        "sources": [
+          { "label": "LangChain Changelog", "url": "https://changelog.langchain.com/" }
+        ]
+      },
+      {
+        "name": "CrewAI",
+        "release": "v1.14.6",
+        "date": "2026-05-28",
+        "relevance": "medium",
+        "description": "v1.14.5: CrewAgentExecutor deprecated in favor of AgentExecutor; new restore_from_state_id kickoff parameters; CLI as a standalone package. 44K+ GitHub stars, 60% Fortune 500 adoption.",
+        "sources": [
+          { "label": "CrewAI Changelog", "url": "https://docs.crewai.com/en/changelog" }
+        ]
+      },
+      {
+        "name": "Microsoft Agent Framework (MAF) v1.0",
+        "release": "v1.0 GA",
+        "date": "2026-04-03",
+        "relevance": "high",
+        "description": "MAF combines Semantic Kernel (enterprise features), AutoGen (agent abstraction), and graph-based workflows. AutoGen is in maintenance mode. Semantic Kernel is marked as a deprecated path — migration guides are available. VS Code extension: BYOK support for restricted environments.",
+        "sources": [
+          { "label": "MAF v1.0 Blog", "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/" }
+        ]
+      },
+      {
+        "name": "OpenAI Agents SDK (TypeScript)",
+        "release": "TypeScript version",
+        "date": "2026-05-26",
+        "relevance": "medium",
+        "description": "The Python version was released in April; TypeScript follows on May 26. Sandbox agent execution with file, command, and code editing capabilities; configurable memory; standardized primitives for frontier agent systems.",
+        "sources": [
+          { "label": "OpenAI Agents SDK", "url": "https://openai.com/index/the-next-evolution-of-the-agents-sdk/" }
+        ]
+      },
+      {
+        "name": "LlamaIndex v0.14.22 + LlamaParse v2",
+        "release": "v0.14.22",
+        "date": "2026-05-14",
+        "relevance": "medium",
+        "description": "LlamaParse v2: 4-tier configuration, up to 50% cost reduction. New: AgentFS (secure coding agents with virtual filesystem isolation), LlamaSplit Beta, LlamaSheets. Integration with the Google Agents API.",
+        "sources": [
+          { "label": "LlamaIndex Blog", "url": "https://www.llamaindex.ai/blog" }
+        ]
+      },
+      {
+        "name": "Google Genkit — Middleware Architecture",
+        "release": "Middleware system",
+        "relevance": "medium",
+        "description": "New middleware system for TypeScript and Go: a composable interception layer around model calls, tool execution, and generation loops. Features: retries, model fallbacks, tool approval gates, scoped filesystem access. Genkit Go 1.0 stable released.",
+        "sources": [
+          { "label": "InfoQ", "url": "https://www.infoq.com/news/2026/05/google-genkit-middleware/" }
+        ]
+      },
+      {
+        "name": "MCP (Model Context Protocol) — Release Candidate",
+        "release": "RC",
+        "date": "2026-05-21",
+        "relevance": "high",
+        "description": "RC frozen (May 21); final spec release on July 28, 2026. Biggest change: MCP becomes stateless at the protocol level. New Streamable HTTP transport. New caching semantics with ttlMs and cacheScope. The NSA published security design recommendations for MCP (May 20).",
+        "sources": [
+          { "label": "MCP Blog", "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/" },
+          { "label": "NSA CSI", "url": "https://www.nsa.gov/Portals/75/documents/Cybersecurity/CSI_MCP_SECURITY.pdf" }
+        ]
+      },
+      {
+        "name": "Pinecone Nexus",
+        "release": "Nexus + KnowQL",
+        "date": "2026-05-08",
+        "relevance": "high",
+        "description": "Nexus: knowledge engine for AI agents with compiled vector artifacts; 90%+ task completion rate, up to 30x faster, up to 90% token reduction. KnowQL: declarative query language for agentic retrieval. Builder Tier for $20/month.",
+        "sources": [
+          { "label": "Pinecone Nexus", "url": "https://www.pinecone.io/product/nexus/" }
+        ]
+      },
+      {
+        "name": "Cursor 3.3 & 3.5",
+        "release": "3.5",
+        "date": "2026-05-20",
+        "relevance": "high",
+        "description": "3.3 (May 7): parallel agent execution (Build in Parallel) for independent subtasks. 3.5 (May 20): Cloud Agents in isolated cloud VMs with full terminal, browser, and desktop access; parallel work across multiple repos; Jira integration. Valuation: $50B at $2B ARR.",
+        "sources": [
+          { "label": "Cursor Changelog", "url": "https://cursor.com/changelog" }
+        ]
+      },
+      {
+        "name": "GitHub Copilot — Billing Change & Model Updates",
+        "release": "Usage-Based Billing",
+        "date": "2026-06-01",
+        "relevance": "high",
+        "description": "From June 1: all plans receive monthly AI Credits instead of a flat rate. Opus models removed from the Pro tier. New Copilot Max plan (from June 1). Model update (May 20): all Gemini models and GPT-5.2 Codex / GPT-5.4 nano removed; Claude and OpenAI models remain.",
+        "sources": [
+          { "label": "GitHub Changelog", "url": "https://github.blog/changelog/month/05-2026/" },
+          { "label": "Copilot Billing", "url": "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/" }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "Gemma 4 (Apache 2.0) with native audio+vision+function calling support; DeepSeek V4-Pro and V4-Flash under the MIT license with a permanent 75% price cut.",
+    "items": [
+      {
+        "name": "Gemma 4",
+        "date": "2026-05-19",
+        "relevance": "medium",
+        "description": "Apache 2.0; native audio+vision+function calling; agentic; runs on consumer hardware; HuggingFace/Ollama/vLLM day-one support.",
+        "sources": [
+          { "label": "Google Blog Gemma 4", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/" }
+        ]
+      },
+      {
+        "name": "DeepSeek V4-Pro / V4-Flash",
+        "date": "2026-05-22",
+        "relevance": "medium",
+        "description": "MIT license; permanent 75% price cut (from May 22): V4-Pro $0.435/M input, 80.6% SWE-bench. V4-Flash 284B/13B active as a low-cost variant.",
+        "sources": [
+          { "label": "DeepSeek API", "url": "https://api-docs.deepseek.com/news/news260424" }
+        ]
+      },
+      {
+        "name": "Weaviate v1.37 — Native MCP Server",
+        "release": "v1.37",
+        "date": "2026-04-16",
+        "relevance": "medium",
+        "description": "First vector database with a native MCP server (/v1/mcp endpoint): Claude, Cursor, and VS Code can read from and write to Weaviate directly without custom integration code. Other new features: Incremental Backups, Diversity Search (MMR), Query Profiling.",
+        "sources": [
+          { "label": "Vector DB News April 2026", "url": "https://ranksquire.com/2026/05/01/vector-database-news-april-2026/" }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "The biggest Microsoft AI month of the year: Foundry Local GA, Computer-Using Agents GA, 53 M365 Copilot updates; Build 2026 pre-announcements reveal Project Polaris and Azure Agent Mesh.",
+    "items": [
+      {
+        "title": "Microsoft Foundry — May 2026 Updates",
+        "product": "Microsoft Foundry (formerly Azure AI Foundry)",
+        "relevance": "high",
+        "description": "Foundry Local GA: cross-platform local AI for Windows, macOS, Linux. No cloud dependency. v1.1: Live Audio Transcription, Embeddings, Qwen 3.5 Vision. Managed VNET GA with private endpoints. Content Understanding GA. Project-Level Cost Attribution. Trace-Based Evaluation. MAI-Image-2-Efficient: 22% faster, 4x more efficient. New models in the catalog: DeepSeek V4, Grok 4.3, Kimi 2.6. Foundry IQ (May 5) as a knowledge layer.",
+        "sources": [
+          { "label": "What's New Microsoft Foundry May 2026", "url": "https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-may-2026/" },
+          { "label": "Foundry Local GA", "url": "https://devblogs.microsoft.com/foundry/foundry-local-ga/" }
+        ]
+      },
+      {
+        "title": "Azure OpenAI Service — May 2026",
+        "product": "Azure OpenAI",
+        "relevance": "high",
+        "description": "GPT-5 models: gpt-5-chat available; gpt-5 Reinforcement Fine-Tuning (RFT) moves from Preview to Gated GA. Spillover traffic GA: overflow from Provisioned deployments routed automatically. Realtime audio models (May 18): gpt-realtime-1.5 and gpt-audio-1.5 with better instruction following. Service incident (May 29, 09:39–17:05 UTC): HTTP 5XX errors in several regions.",
+        "sources": [
+          { "label": "Azure OpenAI What's New", "url": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/whats-new" }
+        ]
+      },
+      {
+        "title": "Microsoft Build 2026 — Pre-Announcements",
+        "product": "Various",
+        "date": "2026-05-28",
+        "relevance": "high",
+        "description": "Project Polaris: Microsoft's own coding model (mixture-of-experts) on Maia AI Accelerators — replaces GPT-4 Turbo as the GitHub Copilot default from August 2026. Windows Agent Framework (WAF) v1.0 (MIT). Azure Agent Mesh: control plane for federating agent execution across on-premises, cloud, and edge. Copilot Workspace GA with Extensions and Fleet Mode.",
+        "sources": [
+          { "label": "Microsoft Build 2026", "url": "https://news.microsoft.com/build-2026/" }
+        ]
+      },
+      {
+        "title": "Copilot Studio — May 2026",
+        "product": "Copilot Studio",
+        "date": "2026-05-26",
+        "relevance": "high",
+        "description": "Computer-Using Agents (CUAs) GA (May 26): agents interact directly with websites and desktop apps via the UI — no API required. Agent-to-agent communication GA. New orchestration layer: ~+20% evaluation performance, -50% token consumption. Real-Time Voice GA (North America). Mistral Medium 3.5 available in Copilot Studio.",
+        "sources": [
+          { "label": "Copilot Studio May 2026", "url": "https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/new-and-improved-computer-using-agents-a-new-workflows-experience-and-real-time-voice-experiences/" }
+        ]
+      },
+      {
+        "title": "M365 Copilot — 53 Updates in May 2026",
+        "product": "Microsoft 365 Copilot",
+        "relevance": "high",
+        "description": "New design (May 28): task-aware prompt surface. New models: Claude Opus 4.8 and GPT-5.5 Instant. M365 Copilot 3-year CSP SKU (May 1). Copilot Agents — Agentic Outlook: automatic email triage and calendar management. Legal Agent in Word. Copilot Researcher with Multi-Model Intelligence. Federated Copilot Connectors via MCP. ISO/IEC 42001:2023 certification.",
+        "sources": [
+          { "label": "M365 Copilot May 2026", "url": "https://techcommunity.microsoft.com/blog/microsoft365copilotblog/what%E2%80%99s-new-in-microsoft-365-copilot--may-2026/4522010" }
+        ]
+      },
+      {
+        "title": "EY + Microsoft — Global AI Initiative",
+        "product": "Partnership",
+        "date": "2026-05-21",
+        "relevance": "medium",
+        "description": "USD 1 billion over 5 years for scaling enterprise AI. A signal of growing ecosystem engagement — a benchmark for making the case for partner investment.",
+        "sources": [
+          { "label": "News Microsoft", "url": "https://news.microsoft.com/source/2026/05/21/ey-and-microsoft-announce-global-initiative-to-help-clients-scale-ai-enterprisewide-value-creation-and-move-beyond-experimentation/" }
+        ]
+      },
+      {
+        "title": "Anthropic + Microsoft — Chip Deal",
+        "product": "Maia AI Chips",
+        "date": "2026-05-21",
+        "relevance": "medium",
+        "description": "Negotiations on supplying Maia AI chips (2nd gen) to Anthropic confirmed. Signal: Claude workloads are moving into Microsoft infrastructure — strategic underpinning of the Claude models in M365 Copilot.",
+        "sources": [
+          { "label": "CNBC", "url": "https://www.cnbc.com/2026/05/21/anthropic-microsoft-maia-200-ai-chip.html" }
+        ]
+      },
+      {
+        "title": "Foundry Copilot for Factories",
+        "product": "Azure Industrial AI",
+        "date": "2026-05-13",
+        "relevance": "medium",
+        "description": "Azure + Microsoft Foundry + Copilot in industrial manufacturing workflows. Use cases: KAYA (conversational interface for CNC machines), LUCA Bot (CFO decision support at Cemex), geotechnical AI. Roadmap: domain-specific models on OPC-UA telemetry by the end of 2026.",
+        "sources": [
+          { "label": "WindowsForum", "url": "https://windowsforum.com/threads/microsoft-may-13-2026-industrial-ai-azure-foundry-copilot-for-factories.418107/" }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Cognition AI (Devin) reaches a $26B valuation with 13x revenue growth; OpenAI founds a Deployment Company with $4B; Google I/O presents Gmail Live, Universal Cart, and Audio Glasses.",
+    "items": [
+      {
+        "name": "Cognition AI (Devin)",
+        "date": "2026-05-28",
+        "relevance": "high",
+        "description": "Co-leads: Lux Capital, General Catalyst, 8VC. Revenue run rate grew from $37M (May 2025) to $492M — 13x in 12 months. Enterprise customers: Goldman Sachs, Mercedes-Benz, US government agencies. Valuation up from $10.2B to $26B. 90% of the company's own code is written by Devin.",
+        "sources": [
+          { "label": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-05-27/ai-coding-startup-cognition-raises-1-billion-at-26-billion-value" },
+          { "label": "TechCrunch", "url": "https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/" }
+        ]
+      },
+      {
+        "name": "OpenAI Deployment Company (DeployCo)",
+        "date": "2026-05-11",
+        "relevance": "high",
+        "description": "OpenAI founds the OpenAI Deployment Company (joint venture with >$4B from 19 investment firms, led by TPG, Advent, Bain Capital, Brookfield). Acquisition of Tomoro (~150 Forward Deployed Engineers). Mission: help companies build and deploy AI systems. Capgemini comes on board as an investor.",
+        "sources": [
+          { "label": "OpenAI", "url": "https://openai.com/index/openai-launches-the-deployment-company/" }
+        ]
+      },
+      {
+        "name": "Perplexity AI — Personal Computer & Updates",
+        "relevance": "medium",
+        "description": "Personal Computer: always-on AI on a dedicated Mac mini. Deep Research Outputs: presentations, spreadsheets, and dashboards can be generated directly. Space Skills for teams. Direct connection to Snowflake and Databricks. Finance Search API available.",
+        "sources": [
+          { "label": "Perplexity Changelog", "url": "https://www.perplexity.ai/changelog/improved-computer-models-and-enterprise-updates---may-4-2026" }
+        ]
+      },
+      {
+        "name": "Notion Developer Platform 3.5",
+        "date": "2026-05-13",
+        "relevance": "medium",
+        "description": "Rebuilt developer docs with an AI assistant, Notion Workers (hosted runtime for custom code), new CLI. Custom Agents have been paid since May 4 (~$10/1,000 credits). More than 1 million Custom Agents created since the beta launch.",
+        "sources": [
+          { "label": "Notion Releases", "url": "https://www.notion.com/releases/2026-05-13" }
+        ]
+      },
+      {
+        "name": "Google I/O 2026 — Consumer Products",
+        "date": "2026-05-19",
+        "relevance": "medium",
+        "description": "Gmail Live / Docs Live: conversational search across emails and real-time document creation. Google Universal Cart: intelligent shopping cart across Search, Gemini, YouTube, and Gmail. Audio Glasses with Gentle Monster, Warby Parker, Samsung — fall 2026.",
+        "sources": [
+          { "label": "Google I/O 2026", "url": "https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/" }
+        ]
+      },
+      {
+        "name": "Coupa — Tonkean Acquisition",
+        "date": "2026-05-21",
+        "relevance": "medium",
+        "description": "Tonkean: Israeli AI workflow automation startup; 250+ native connectors, multi-agent orchestration. Coupa is building an Agentic Trade Network for procurement/supply chain. Claimed impact: 50% reduction in operational cycle times.",
+        "sources": [
+          { "label": "Axios", "url": "https://www.axios.com/pro/fintech-deals/2026/05/21/coupa-tonkean-ai-procurement-acquisition" }
+        ]
+      },
+      {
+        "name": "Parallel Web Systems",
+        "relevance": "medium",
+        "description": "$100M Series B at a $2B valuation. Founded by former Twitter CEO Parag Agrawal. Web search and research APIs for AI agents. Customers: Clay, Harvey, Notion, Opendoor; 100,000+ developers.",
+        "sources": [
+          { "label": "TechCrunch", "url": "https://techcrunch.com/2026/04/29/parallel-web-systems-hits-2b-valuation-five-months-after-its-last-big-raise/" }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "The EU AI Act Omnibus postpones the high-risk deadline to December 2027; Claude Mythos triggers US-China diplomatic talks; open-weight models are now only 3 months behind SOTA proprietary models.",
+    "items": [
+      {
+        "title": "EU AI Act Digital Omnibus (May 7)",
+        "description": "Political agreement between the EU Council, Parliament, and Commission. Compliance deadline for high-risk AI (Annex III) postponed from August 2026 to December 2027 (16 months). New bans: AI-generated NCII and CSAM.",
+        "sources": [
+          { "label": "EU Council", "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/05/07/artificial-intelligence-council-and-parliament-agree-to-simplify-and-streamline-rules/" }
+        ]
+      },
+      {
+        "title": "Claude Mythos Cybersecurity Alarm",
+        "description": "Anthropic's Mythos preview independently found tens of thousands of critical vulnerabilities in all major OSes and browsers, incl. zero-days in closed-source software. It triggered US-China diplomatic talks. Anthropic is informing regulators.",
+        "sources": [
+          { "label": "Anthropic Red Team", "url": "https://red.anthropic.com/2026/mythos-preview/" },
+          { "label": "JustSecurity", "url": "https://www.justsecurity.org/138011/too-dangerous-anthropic-mythos/" }
+        ]
+      },
+      {
+        "title": "US-China AI Safety Protocol Talks (May 14–15)",
+        "description": "At the Trump-Xi summit in Beijing, both countries agreed to official talks on AI safety guardrails. Treasury Secretary Bessent: the US will take the lead.",
+        "sources": [
+          { "label": "CNBC", "url": "https://www.cnbc.com/2026/05/14/us-china-ai-rules-bessent-us-lead.html" }
+        ]
+      },
+      {
+        "title": "Colorado Revises Its AI Law (May 14)",
+        "description": "SB 189 fully repeals the original 2024 Colorado AI Act and replaces it with narrower transparency and disclosure obligations for ADMT in consequential decisions. Effective: January 1, 2027.",
+        "sources": [
+          { "label": "Holland & Knight", "url": "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189" }
+        ]
+      },
+      {
+        "title": "Open-Weight Safety Risks (May 31)",
+        "description": "NPR investigation: removing safety guardrails from open-weight models has become dramatically more accessible. Open-weight models are now only <1 year behind closed-source models.",
+        "sources": [
+          { "label": "NPR", "url": "https://www.npr.org/2026/05/31/nx-s1-5816391/ai-safety-concerns-danger-open-weight-models-risks" }
+        ]
+      },
+      {
+        "title": "International AI Safety Report 2026 (Bengio et al.)",
+        "description": "100+ international experts, 30+ countries. Key findings: open-weight models are <1 year behind closed-weight; AI models give harmful answers to 19% of medical queries; the number of frontier AI safety frameworks has more than doubled since 2025.",
+        "sources": [
+          { "label": "Official", "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026" }
+        ]
+      },
+      {
+        "title": "White House Delays AI Executive Order (May 21)",
+        "description": "Trump delays a planned executive order on voluntary pre-launch review processes for frontier models (14–90 day government access window). He is still \"studying\" the situation.",
+        "sources": [
+          { "label": "CNN", "url": "https://www.cnn.com/2026/05/20/tech/ai-executive-order-trump-white-house" }
+        ]
+      },
+      {
+        "title": "Newsom: CA AI Workforce Executive Order (May 21)",
+        "description": "First US state EO on AI workforce disruption. It mobilizes agencies, economists, and universities to develop protective policies for AI-driven layoffs.",
+        "sources": [
+          { "label": "CA Governor", "url": "https://www.gov.ca.gov/2026/05/21/governor-newsom-signs-first-of-its-kind-executive-order-to-prepare-workers-and-businesses-for-potential-ai-disruption/" }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Anthropic overtakes OpenAI as the most valuable AI startup ($965B valuation); OpenAI confidentially files IPO documents; xAI is integrated into SpaceX as the SpaceXAI division; NVIDIA Q1 2026 with $81.62B revenue.",
+    "items": [
+      {
+        "company": "Anthropic",
+        "description": "$65B Series H at a $965B valuation (May 28) — overtakes OpenAI as the most valuable AI startup. Revenue run rate: $47B. 80-fold quarterly revenue growth (May 8). First acquisition: Fractional AI (May 21). Andrej Karpathy moves to Anthropic. Gates Foundation: $200M in grants over four years.",
+        "sources": [
+          { "label": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-05-28/anthropic-raises-at-965-billion-valuation-eclipsing-openai" }
+        ]
+      },
+      {
+        "company": "OpenAI",
+        "description": "Confidential IPO filing (May 20): targeting a fall 2026 listing via Goldman Sachs and Morgan Stanley. $50B compute spending in 2026 (confirmed by Brockman). Strategic partnership with NVIDIA for 10 gigawatts of joint systems.",
+        "sources": [
+          { "label": "CNBC", "url": "https://www.cnbc.com/2026/05/20/openai-ipo-filing.html" }
+        ]
+      },
+      {
+        "company": "xAI / SpaceXAI",
+        "description": "Musk announces that xAI will cease to exist as an independent entity and will be folded into SpaceX as the SpaceXAI division. SpaceXAI signs an Anthropic access agreement for the Colossus 1 data center (May 15).",
+        "sources": [
+          { "label": "Wikipedia SpaceXAI", "url": "https://en.wikipedia.org/wiki/SpaceXAI" }
+        ]
+      },
+      {
+        "company": "Google",
+        "description": "Google I/O 2026 (May 19): the most extensive Google AI announcements in history; the Search redesign as the \"biggest change in 25+ years\". Google is prioritizing speed and scale.",
+        "sources": [
+          { "label": "Axios", "url": "https://www.axios.com/2026/05/21/google-ai-anthropic-openai-war" }
+        ]
+      },
+      {
+        "company": "NVIDIA",
+        "description": "Q1 2026: $81.62B revenue. AI infrastructure demand unabated.",
+        "sources": [
+          { "label": "Intellectia", "url": "https://intellectia.ai/blog/nvidia-earnings-report-may-2026" }
+        ]
+      },
+      {
+        "company": "Microsoft",
+        "description": "Microsoft explores new AI partnerships amid concerns about excessive dependence on OpenAI. 2026 Work Trend Index (20,000 AI users surveyed): cultural factors (not technology) are the main obstacle to AI ROI. 31.3% of the US working-age population uses AI.",
+        "sources": [
+          { "label": "Analytics Insight", "url": "https://www.analyticsinsight.net/amp/story/news/microsoft-explores-new-ai-partnerships-amid-openai-dependence-concerns" }
+        ]
+      },
+      {
+        "company": "OpenAI — Sora 2 Discontinued",
+        "description": "OpenAI discontinues Sora 2 (from April 26); the video API remains active for legacy integrations until September 24, 2026.",
+        "sources": [
+          { "label": "Futurum Group", "url": "https://futurumgroup.com/insights/openai-sora-discontinuation-what-the-end-of-a-platform-means-for-enterprise-ai-strategy/" }
+        ]
+      }
+    ]
+  }
+}

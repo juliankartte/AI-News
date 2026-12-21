@@ -1,0 +1,226 @@
+{
+  "date": "2026-07-10",
+  "period": "2026-07-04/2026-07-10",
+  "executive_summary": {
+    "intro": "The week of July 4 to 10, 2026 marks the shift from announced to actually available frontier models — GPT-5.6 and Grok 4.5 both leave their gating or beta phase and become publicly usable — while the regulatory divide between the EU and China deepens with each side's own AI safety measures, and OpenAI, by discontinuing Atlas, further concentrates its product strategy on ChatGPT.",
+    "highlights": [
+      "GPT-5.6 goes public: After the two-week government preview, Sol, Terra and Luna have been available to everyone since July 9 — including the new GPT-Live-1 voice models for more natural conversations.",
+      "Grok 4.5 launches publicly: On July 8, xAI releases its strongest coding/agentic model to date at an aggressive price ($2/$6 per million tokens) and integrates it into Cursor right away.",
+      "EU and China regulate AI risks in parallel: The European Commission presents a cybersecurity AI action plan on July 7, while China's new rules for anthropomorphic AI interaction force ByteDance and Alibaba to shut down their agent features from July 15.",
+      "OpenAI discontinues the Atlas browser: Nine months after launch, the functionality moves back into ChatGPT — part of a consolidation strategy under CEO Fidji Simo, which is also retiring dozens of legacy models on July 23.",
+      "Microsoft's agent stack reaches production readiness: Foundry Hosted Agents go GA, and GitHub Copilot gets its first open-weight model with Kimi K2.7 Code — directly relevant for partner projects with Foundry or Copilot workloads."
+    ]
+  },
+  "models": {
+    "summary": "The two big US labs lift their access restrictions this week: GPT-5.6 (Sol/Terra/Luna) and Grok 4.5 leave their gating or beta phase and are now publicly usable, while Google postpones Gemini 3.5 Pro yet again because of a complete architecture rebuild — this time to July 17.",
+    "items": [
+      {
+        "name": "GPT-5.6 (Sol, Terra, Luna)",
+        "provider": "OpenAI",
+        "type": "LLM (3 tiers)",
+        "highlight": "Publicly available since July 9 — around two weeks after the preview launch that was limited at the government's request. Sol (flagship, $5/$30) reaches 80 points in the Artificial Analysis Coding Agent Index (2.8 ahead of Claude Fable 5) and introduces new inference controls: 'Max Reasoning' for extended chains of thought and 'Ultra Mode' for coordinated parallel subagents. Terra ($2.50/$15) delivers GPT-5.5 level at half the price, and Luna ($1/$6) is the speed/cost variant. Programmatic Tool Calling executes model-written JavaScript in an isolated V8 runtime without network access.",
+        "relevance": "high",
+        "sources": [
+          {"label": "MarkTechPost", "url": "https://www.marktechpost.com/2026/07/09/openai-releases-gpt-5-6-a-three-tier-model-family-with-programmatic-tool-calling/"},
+          {"label": "CNBC", "url": "https://www.cnbc.com/2026/07/08/openai-expanding-gpt-5point6-ai-model-release-ending-government-limits.html"}
+        ]
+      },
+      {
+        "name": "Grok 4.5",
+        "provider": "xAI",
+        "type": "LLM (coding/agentic)",
+        "context": "500K tokens",
+        "highlight": "Publicly available since July 8 via the xAI API, Grok Build and, effective immediately, in Cursor on all plans — after a two-week private beta exclusively at SpaceX and Tesla. Trained on tens of thousands of Nvidia GB300 GPUs, priced at $2/$6 per million tokens (cheaper than Claude Opus 4.8, comparable to GPT-5.6 Luna). Elon Musk positions it as 'Opus-class, but faster and cheaper'. EU availability has only been announced for mid-July.",
+        "relevance": "high",
+        "sources": [
+          {"label": "Yahoo Tech / SpaceXAI", "url": "https://tech.yahoo.com/ai/articles/spacexai-launches-grok-4-5-204749219.html"},
+          {"label": "xAI", "url": "https://x.ai/news/grok-4-5"}
+        ]
+      },
+      {
+        "name": "GPT-Live-1 / GPT-Live-1 mini",
+        "provider": "OpenAI",
+        "type": "Voice (full-duplex)",
+        "highlight": "New voice models (July 8) can speak and listen at the same time, allow natural interruptions and offer live translation; GPT-Live-1 mini replaces the previous Advanced Voice Mode as the default for all users, while the larger GPT-Live-1 remains reserved for paid tiers. Weaknesses still show in pronunciation in non-English languages.",
+        "relevance": "medium",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/07/08/openai-releases-new-voice-models-for-more-natural-live-conversations/"}
+        ]
+      },
+      {
+        "name": "Leanstral 1.5",
+        "provider": "Mistral AI",
+        "type": "Code LLM (theorem proving)",
+        "highlight": "An Apache-2.0-licensed Lean 4 proof agent that solves 587 of 672 PutnamBench problems. It appeared on July 3 as a niche addition to Mistral's broader announcement of a new open-weight model family ('fat but sparse' MoE), which enters early access in July.",
+        "relevance": "low",
+        "sources": [
+          {"label": "MarkTechPost", "url": "https://www.marktechpost.com/2026/07/03/mistral-ai-releases-leanstral-1-5-an-apache-2-0-lean-4-code-agent-model-solving-587-of-672-putnambench-problems/"}
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "GitHub Copilot gets its first open-weight model in the model picker with Kimi K2.7 Code and achieves full image support with Copilot Vision; VS Code 1.128 delivers parallel multi-chat agent sessions for Claude.",
+    "items": [
+      {
+        "name": "GitHub Copilot Vision (GA) + Kimi K2.7 Code",
+        "release": "General Availability",
+        "date": "2026-07-01",
+        "relevance": "high",
+        "description": "Copilot Vision (image/PDF attachments in chat) has been GA since July 1 across VS Code, github.com and Copilot CLI. On the same day, Moonshot AI's Kimi K2.7 Code (1 trillion parameter MoE, 32B active, 256K context, Multi-Head Latent Attention) became the first open-weight model in Copilot's model picker — hosted by GitHub on Azure, billed by usage, rolling out to Pro/Pro+/Max plans.",
+        "sources": [
+          {"label": "GitHub Changelog — Copilot Vision", "url": "https://github.blog/changelog/2026-07-01-copilot-vision-is-generally-available/"},
+          {"label": "GitHub Changelog — Kimi K2.7", "url": "https://github.blog/changelog/2026-07-01-kimi-k2-7-is-now-available-in-github-copilot/"}
+        ]
+      },
+      {
+        "name": "VS Code 1.128",
+        "release": "1.128",
+        "date": "2026-07-08",
+        "relevance": "medium",
+        "description": "New multi-chat agent sessions allow several related chats in parallel (comparing approaches, branching from earlier turns); subagent transcripts appear as read-only peer chats next to the main conversation. Also GA for Copilot Vision in the editor, plus OS-wide keyboard shortcuts and configurable browser tab placement.",
+        "sources": [
+          {"label": "Visual Studio Magazine", "url": "https://visualstudiomagazine.com/articles/2026/07/08/claude-ai-gets-yet-another-boost-in-vs-code-1-128.aspx"},
+          {"label": "VS Code Updates", "url": "https://code.visualstudio.com/updates/v1_128"}
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "Open-source activity beyond the frontier models remains modest this week; the biggest movement comes from robotics, where NVIDIA and Hugging Face are extending the open LeRobot library with new models and tooling.",
+    "items": [
+      {
+        "name": "LeRobot + Isaac GR00T 1.7 / Isaac Teleop",
+        "languageType": "Robotics / Vision-Language-Action",
+        "date": "2026-07-07",
+        "relevance": "medium",
+        "description": "NVIDIA and Hugging Face are extending the open robotics library LeRobot with the Isaac GR00T 1.7 VLA model for humanoid robotics and the Isaac Teleop framework for standardized teleoperation data collection. For AI engineers working on Physical AI/embodied agents, this provides an open entry point without a proprietary robotics stack.",
+        "sources": [
+          {"label": "NVIDIA Blog", "url": "https://blogs.nvidia.com/blog/hugging-face-lerobot-models-frameworks-open-robotics/"}
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft's agent infrastructure reaches production readiness — Foundry Hosted Agents go GA — while GitHub Copilot follows with an open-weight model and full image support, and Microsoft 365 reorganizes its Copilot pricing structure as of July 1.",
+    "items": [
+      {
+        "title": "Foundry Hosted Agents — General Availability",
+        "product": "Microsoft Foundry / Foundry Agent Service",
+        "date": "2026-07-08",
+        "relevance": "high",
+        "description": "Hosted Agents in Foundry Agent Service are now generally available: every session runs in its own sandbox with dedicated compute, memory and filesystem access, framework-agnostic for Microsoft Agent Framework, GitHub Copilot SDK, LangGraph and other SDKs. Also newly supported are long-running agents such as OpenClaw with persistent state, as well as scheduled 'Routines' (public preview). For partner projects, this means a production-ready, Azure-native agent runtime instead of self-hosted infrastructure.",
+        "sources": [
+          {"label": "Microsoft Foundry Blog", "url": "https://devblogs.microsoft.com/foundry/hosted-agents-build26/"},
+          {"label": "byteiota", "url": "https://byteiota.com/foundry-agent-service-ga/"}
+        ]
+      },
+      {
+        "title": "GitHub Copilot: Vision GA & First Open-Weight Model",
+        "product": "GitHub Copilot",
+        "date": "2026-07-01",
+        "relevance": "high",
+        "description": "See the Frameworks section: Copilot Vision (image/PDF context) is GA, and with Kimi K2.7 Code there is an open-weight model in the Copilot model picker for the first time — hosted on Azure. For partner teams, this opens up a cheaper model option directly within the existing Copilot subscription, without a separate vendor contract.",
+        "sources": [
+          {"label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-07-01-kimi-k2-7-is-now-available-in-github-copilot/"}
+        ]
+      },
+      {
+        "title": "Microsoft 365: Copilot as a Fixed Part of Plans, New Prices",
+        "product": "Microsoft 365 / Copilot",
+        "date": "2026-07-01",
+        "relevance": "medium",
+        "description": "As of July 1, Microsoft permanently offers Business Standard and Business Premium with built-in Copilot (Standard+Copilot $23.50, Premium+Copilot $32 per user/month); at the same time, the price of Business Standard without Copilot rises from $12.50 to $14, and the standalone Copilot license becomes more expensive. Existing customers keep their prices until their next contract renewal — partners should review customer licensing models before the next renewal round.",
+        "sources": [
+          {"label": "Microsoft Licensing News", "url": "https://www.microsoft.com/en-us/licensing/news/2026-m365-packaging-pricing-updates"},
+          {"label": "Windows Latest", "url": "https://www.windowslatest.com/2026/07/05/microsoft-365-just-got-a-price-hike-over-continuous-innovation-but-copilot-is-the-ai-tax-on-businesses/"}
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "The funding landscape remains active with a large infrastructure round for open models, while Notion expands its agent features for everyday team work.",
+    "items": [
+      {
+        "name": "Together AI — $800 Million Series C",
+        "date": "2026-07-01",
+        "relevance": "high",
+        "description": "Together AI secured an $800 million Series C round led by Aramco Ventures at an $8.3 billion valuation (with Nvidia, General Catalyst and Vista Equity Partners among the investors). The company runs a full-stack cloud for training, fine-tuning and inference of open models and reports more than $1.15 billion in annualized bookings — a signal of growing demand for open-weight infrastructure beyond closed APIs.",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/07/01/neocloud-together-ai-raises-800m-leaps-to-8-3b-valuation/"},
+          {"label": "Together AI Blog", "url": "https://www.together.ai/blog/announcing-our-series-c"}
+        ]
+      },
+      {
+        "name": "Notion 3.6 — External Agents & Multi-Agent Workflows",
+        "date": "2026-07-01",
+        "relevance": "medium",
+        "description": "Notion 3.6 brings External Agents to general availability — Claude and Cursor can be assigned tasks as team members via @-mention directly from shared boards. It also adds multi-agent workflows in a shared UI, audio uploads for AI Meeting Notes with speaker labeling, and an audit log for custom agent activity.",
+        "sources": [
+          {"label": "Notion Releases", "url": "https://www.notion.com/releases/2026-07-01"}
+        ]
+      },
+      {
+        "name": "Bespoke Labs — $40 Million Funding",
+        "date": "2026-07-06",
+        "relevance": "low",
+        "description": "Bespoke Labs secured $40 million for simulated training environments in which autonomous systems train and improve before going into production — relevant for teams building agent evals and RL pipelines.",
+        "sources": [
+          {"label": "Tech Startups", "url": "https://techstartups.com/2026/07/06/venture-capital-startup-funding-roundup-july-6-2026/"}
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "This week the EU and China follow up with independent but contrasting AI safety measures, while cost pressure from cheaper Chinese models is measurably shifting customers at US companies for the first time.",
+    "items": [
+      {
+        "title": "EU Action Plan on Cybersecurity and Artificial Intelligence",
+        "description": "On July 7, the European Commission presented an action plan addressing both the benefits of AI for cybersecurity (vulnerability detection, attack prevention) and AI risks (automated attacks): a European blueprint with ENISA for secure access to advanced AI systems and a secure testing platform for critical sectors (energy, transport, health, finance) are to be operational by 2027.",
+        "sources": [
+          {"label": "European Commission", "url": "https://commission.europa.eu/news-and-media/news/new-eu-plan-address-risks-and-opportunities-advanced-ai-cybersecurity-2026-07-07_en"}
+        ]
+      },
+      {
+        "title": "China: New rules for anthropomorphic AI interaction take effect on July 15",
+        "description": "The 'Interim Measures for the Administration of Anthropomorphic AI Interaction Services', issued in April, prohibit, among other things, emotional manipulation and virtual companion offerings for minors; as a direct consequence, ByteDance's Doubao and Alibaba's Qwen are shutting down their AI agent creation features on the effective date — existing user agents will no longer work after that.",
+        "sources": [
+          {"label": "TechNode", "url": "https://technode.com/2026/07/06/bytedances-doubao-and-alibabas-qwen-to-shut-down-ai-agent-features-on-july-15/"}
+        ]
+      },
+      {
+        "title": "Chinese models are gaining ground with US companies due to cost pressure",
+        "description": "According to CNBC (July 7), more and more US companies are switching to open Chinese models that are 60–90% cheaper than comparable offerings from OpenAI and Anthropic — a trend likely to intensify further with the aggressive prices of Grok 4.5 and GPT-5.6 Luna that became public in parallel this week.",
+        "sources": [
+          {"label": "CNBC", "url": "https://www.cnbc.com/2026/07/07/chinese-ai-models-costs-us-openai-anthropic.html"}
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "OpenAI is cleaning up its product portfolio — the end of the Atlas browser and a large wave of model deprecations — while Google remains under pressure with yet another Gemini 3.5 Pro delay.",
+    "items": [
+      {
+        "company": "OpenAI",
+        "description": "OpenAI is discontinuing the Atlas browser, launched only in October 2025, after nine months and moving its agentic features back into ChatGPT (new Chrome extension, extended desktop app with cloud browser). CEO Fidji Simo is pursuing a consolidation strategy with this ('the browser is a feature, not a destination product') and is also phasing out dozens of older models in two waves (July 23, October 23).",
+        "sources": [
+          {"label": "Eastern Herald", "url": "https://easternherald.com/2026/07/10/openai-atlas-browser-shutdown-chatgpt-strategy/"}
+        ]
+      },
+      {
+        "company": "Google DeepMind",
+        "description": "Google is postponing Gemini 3.5 Pro again — from the original June window now to July 17 — and in doing so is completely discarding the previous 2.5 Pro architecture in favor of a rebuild intended to close gaps in mathematical reasoning, SVG generation and image quality in order to keep up with GPT-5.6 and Claude Fable 5.",
+        "sources": [
+          {"label": "BigGo Finance", "url": "https://finance.biggo.com/news/6f0c6bb2-795f-4c57-9d09-6db691d7638a"}
+        ]
+      },
+      {
+        "company": "ByteDance / Alibaba",
+        "description": "Doubao (ByteDance) and Qwen (Alibaba) are shutting down their features for creating custom AI agents on July 15 to comply with China's new regulation of anthropomorphic AI interaction — a regulatory-forced rollback of consumer agentic features in the middle of the global agent hype.",
+        "sources": [
+          {"label": "TechNode", "url": "https://technode.com/2026/07/06/bytedances-doubao-and-alibabas-qwen-to-shut-down-ai-agent-features-on-july-15/"}
+        ]
+      }
+    ]
+  }
+}

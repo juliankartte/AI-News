@@ -1,37 +1,38 @@
 ---
 import '../styles/global.css';
 import type { ReportMeta } from '../lib/reports';
+import { fmtMonth, LANGS, rootPath, UI, type Lang } from '../lib/i18n';
+import { REPO_URL } from '../lib/site';
 
 interface Props {
   title: string;
   reports: ReportMeta[];
   activeSlug?: string;
+  lang: Lang;
 }
 
-const { title, reports, activeSlug } = Astro.props;
+const { title, reports, activeSlug, lang } = Astro.props;
+const t = UI[lang];
 const base = import.meta.env.BASE_URL;            // "/AI-News/"
-const reportHref = (slug: string) => `${base}reports/${slug}/`;
+const home = rootPath(lang);
+const reportHref = (slug: string) => `${home}reports/${slug}/`;
+// The same page in the other language, for the switch in the topbar.
+const page = Astro.url.pathname.slice(base.length).replace(/^en(\/|$)/, '');
+// Search covers the section the visitor is in: the podcast pages search episodes, everything else searches reports.
+const scope = page.startsWith('podcast/') ? 'podcast' : page === '' ? 'all' : 'news';
 const total = reports.length;
 
 // Unique months for the sidebar month-filter select (#12).
-const DE_MONTHS_SIDEBAR = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-const seenMonths = new Set<string>();
-const filterMonths: { key: string; label: string }[] = [];
-for (const r of reports) {
-  const key = r.iso.slice(0, 7);
-  if (!seenMonths.has(key)) {
-    seenMonths.add(key);
-    const [yr, mo] = key.split('-');
-    filterMonths.push({ key, label: `${DE_MONTHS_SIDEBAR[Number(mo) - 1]} ${yr}` });
-  }
-}
+const filterMonths = [...new Set(reports.map((r) => r.iso.slice(0, 7)))]
+  .map((key) => ({ key, label: fmtMonth(key, lang) }));
 ---
 <!DOCTYPE html>
-<html lang="de">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href={`${base}logo.svg`} />
   <!-- Set the theme before first paint to avoid a flash of the wrong palette. -->
   <script is:inline>
     (function () {
@@ -50,8 +51,9 @@ for (const r of reports) {
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
-  <link rel="alternate" type="application/rss+xml" title="AI Weekly News" href={`${base}rss.xml`} />
-  <link rel="alternate" type="application/rss+xml" title="AI Podcast" href={`${base}podcast.xml`} />
+  {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(`${rootPath(l)}${page}`, Astro.site).href} />)}
+  <link rel="alternate" type="application/rss+xml" title="AI Under the Hood — Weekly" href={`${home}rss.xml`} />
+  <link rel="alternate" type="application/rss+xml" title="AI Under the Hood — Podcast" href={`${base}podcast.xml`} />
 </head>
 <body>
 
@@ -63,17 +65,22 @@ for (const r of reports) {
       <line x1="2" y1="13.5" x2="16" y2="13.5" />
     </svg>
   </button>
-  <a class="topbar-brand" href={base}>
-    <span class="brand-title">AI Weekly</span>
-    <span class="brand-issue">Microsoft Partner Edition</span>
+  <a class="topbar-brand" href={home}>
+    <img class="brand-logo" src={`${base}logo.svg`} alt="" width="32" height="32" />
+    <span class="brand-title">AI Under the Hood</span>
   </a>
   <div class="topbar-rule"></div>
-  <span class="topbar-meta">KI-Neuigkeiten für AI Engineers</span>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Hell-/Dunkelmodus umschalten" title="Hell / Dunkel">
+  <span class="topbar-meta">{t.tagline}</span>
+  <nav class="lang-switch" aria-label={t.language}>
+    {LANGS.map((l) => (
+      <a href={`${rootPath(l)}${page}`} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+    ))}
+  </nav>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label={t.themeLabel} title={t.themeTitle}>
     <svg class="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.5 9.7A5.5 5.5 0 0 1 6.3 2.5a.6.6 0 0 0-.8-.77 6.5 6.5 0 1 0 8.74 8.74.6.6 0 0 0-.77-.78z"/></svg>
     <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg>
   </button>
-  <a class="topbar-gh" href="https://github.com/juliankartte/AI-News" target="_blank" rel="noopener" title="GitHub">
+  <a class="topbar-gh" href={REPO_URL} target="_blank" rel="noopener" title="GitHub">
     <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
   </a>
 </header>
@@ -83,7 +90,7 @@ for (const r of reports) {
 <div class="layout">
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-top">
-      <div class="sidebar-label">Suche</div>
+      <div class="sidebar-label">{t.search}</div>
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <circle cx="6.5" cy="6.5" r="4.5" />
@@ -93,25 +100,29 @@ for (const r of reports) {
           class="search-input"
           id="searchInput"
           type="search"
-          placeholder="Inhalte durchsuchen…"
+          data-scope={scope}
+          placeholder={scope === 'podcast' ? t.searchPlaceholderPodcast : scope === 'all' ? t.searchPlaceholderAll : t.searchPlaceholder}
           autocomplete="off"
           spellcheck="false"
         />
-        <button class="search-clear" id="searchClear" aria-label="Suche leeren">×</button>
+        <button class="search-clear" id="searchClear" aria-label={t.searchClear}>×</button>
       </div>
     </div>
-    <a class:list={['podcast-link', { active: Astro.url.pathname === `${base}podcast/` }]} href={`${base}podcast/`}>
+    <a class:list={['podcast-link', { active: page === 'podcast/' }]} href={`${home}podcast/`}>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="6" y="1.5" width="4" height="8" rx="2"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5M5.5 14.5h5"/></svg>
       <span>Podcast</span>
     </a>
+    <div class:list={['podcast-link', 'news-row', { active: scope === 'news' }]}>
+      <a class="news-link" href={`${home}news/`}>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h8.5a1 1 0 0 1 1 1V13H4.5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M12.5 5.5h1a.5.5 0 0 1 .5.5v5.5a1.5 1.5 0 0 1-1.5 1.5M5.5 5.5h4M5.5 8h4M5.5 10.5h2.5"/></svg>
+        <span>{t.navNews}</span>
+      </a>
+      <select class="nav-month-select" id="navMonthSelect" aria-label={t.monthFilter}>
+        <option value="">{t.allMonths}</option>
+        {filterMonths.map((m) => <option value={m.key}>{m.label}</option>)}
+      </select>
+    </div>
     <div class="report-nav">
-      <div class="nav-filter-row">
-        <span class="sidebar-label" style="margin-bottom:0">Alle Reports</span>
-        <select class="nav-month-select" id="navMonthSelect" aria-label="Nach Monat filtern">
-          <option value="">Alle Zeiträume</option>
-          {filterMonths.map((m) => <option value={m.key}>{m.label}</option>)}
-        </select>
-      </div>
       {reports.map((r, i) => (
         <a
           class:list={['nav-item', { active: r.slug === activeSlug }]}
@@ -120,10 +131,12 @@ for (const r of reports) {
         >
           <span class="nav-num">{total - i}</span>
           <span class="nav-text">
-            <span class="nav-date">{r.iso}</span>
+            <span class="nav-date-row">
+              <span class="nav-date">{r.iso}</span>
+              {i === 0 && <span class="badge-new">{t.isNew}</span>}
+            </span>
             <span class="nav-title">{r.label}</span>
           </span>
-          {i === 0 && <span class="badge-new">Neu</span>}
         </a>
       ))}
     </div>
@@ -196,8 +209,11 @@ for (const r of reports) {
   // Custom search UI powered by the Pagefind JS API.
   // Input lives in the sidebar; results render full-width in the content area
   // as cards — the whole card links to the report (clear "click = open report").
+  import { fmtDate, pageLang, UI } from '../lib/i18n';
+
   const base = import.meta.env.BASE_URL; // "/AI-News/"
-  const DE_MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  const lang = pageLang();
+  const t = UI[lang];
 
   const input = document.getElementById('searchInput') as HTMLInputElement | null;
   const clearBtn = document.getElementById('searchClear');
@@ -206,15 +222,12 @@ for (const r of reports) {
   const contentArea = document.getElementById('contentArea');
 
   if (input && clearBtn && reportView && resultsEl && contentArea) {
+    const scope = input.dataset.scope === 'podcast' ? 'podcast' : input.dataset.scope === 'all' ? 'all' : 'news';
     let pagefind: any = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const escapeHtml = (s: string) =>
       s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const fmtDate = (iso: string) => {
-      const [y, m, d] = iso.split('-').map(Number);
-      return `${d}. ${DE_MONTHS[m - 1]} ${y}`;
-    };
     const fixUrl = (u: string) => {
       const b = base.replace(/\/$/, '');
       return u && u.startsWith('/') && !u.startsWith(b + '/') ? b + u : u;
@@ -240,22 +253,28 @@ for (const r of reports) {
       const head = (label: string) => `
         <div class="results-hd">
           <div class="results-hd-left">
-            <span class="results-label">Suche</span>
+            <span class="results-label">${t.search}</span>
             <span class="results-count">${label}</span>
-            <span class="results-query">„${escapeHtml(query)}"</span>
+            <span class="results-query">${t.quote(escapeHtml(query))}</span>
           </div>
-          <button class="results-close" type="button">Schließen</button>
+          <button class="results-close" type="button">${t.close}</button>
         </div>`;
 
-      if (!results.length) {
-        resultsEl!.innerHTML = `<div class="results-panel">${head('Keine Treffer für')}
-          <div class="results-none">Keine Ergebnisse gefunden.<br>
-          <strong>Tipp:</strong> Versuche einen kürzeren oder allgemeineren Begriff.</div></div>`;
+      // Episodes come from the podcast page (one hit per episode), reports from their own pages.
+      const isEpisodePage = (d: any) => /\/podcast\//.test(d.url);
+      const reportResults = results.filter((d) => !isEpisodePage(d));
+      const episodeHits = results.filter(isEpisodePage).flatMap((d) => d.sub_results ?? []);
+      const total = reportResults.length + episodeHits.length;
+
+      if (!total) {
+        resultsEl!.innerHTML = `<div class="results-panel">${head(t.noHits)}
+          <div class="results-none">${t.noResults}<br>
+          <strong>${t.tipLabel}</strong> ${t.tip}</div></div>`;
       } else {
-        const cards = results.map((d) => {
+        const reportCards = reportResults.map((d) => {
           const url = fixUrl(d.url) + `?q=${encodeURIComponent(query)}`;
           const iso = dateFromUrl(url);
-          const label = iso ? fmtDate(iso) : (d.meta?.title || 'Report');
+          const label = iso ? fmtDate(iso, lang) : (d.meta?.title || 'Report');
           const subs = (d.sub_results && d.sub_results.length
             ? d.sub_results
             : [{ title: '', excerpt: d.excerpt }]).slice(0, 3);
@@ -265,11 +284,21 @@ for (const r of reports) {
           return `<a class="result-card" href="${url}">
             <div class="result-header">
               <span class="result-date-label">${escapeHtml(label)}</span>
-              <span class="result-open">Report öffnen <span class="result-arrow">&#8594;</span></span>
+              <span class="result-open">${t.openReport} <span class="result-arrow">&#8594;</span></span>
             </div>${blocks}</a>`;
         }).join('');
-        const noun = results.length === 1 ? 'Report' : 'Reports';
-        resultsEl!.innerHTML = `<div class="results-panel">${head(`${results.length} ${noun} für`)}${cards}</div>`;
+        const episodeCards = episodeHits.map((s: any) => {
+          const [path, hash = ''] = fixUrl(s.url).split('#');
+          const url = `${path}?q=${encodeURIComponent(query)}${hash ? '#' + hash : ''}`;
+          return `<a class="result-card" href="${url}">
+            <div class="result-header">
+              <span class="result-date-label">${escapeHtml(s.title || '')}</span>
+              <span class="result-open">${t.openEpisode} <span class="result-arrow">&#8594;</span></span>
+            </div>
+            <p class="result-snippet">${s.excerpt}</p></a>`;
+        }).join('');
+        const label = scope === 'podcast' ? t.hitsEpisodes(total) : scope === 'all' ? t.hitsAll(total) : t.hits(total);
+        resultsEl!.innerHTML = `<div class="results-panel">${head(label)}${reportCards}${episodeCards}</div>`;
       }
       resultsEl!.querySelector('.results-close')?.addEventListener('click', exitSearch);
     }
@@ -277,9 +306,11 @@ for (const r of reports) {
     async function runSearch(query: string) {
       try {
         const pf = await loadPagefind();
-        const search = await pf.search(query);
+        // Everywhere search covers both sections: query each one separately so reports cannot crowd out episodes.
+        const sections = scope === 'all' ? ['news', 'podcast'] : [scope];
+        const searches = await Promise.all(sections.map((section) => pf.search(query, { filters: { section } })));
         if (input!.value.trim() !== query) return; // query changed while loading
-        const results = await Promise.all(search.results.slice(0, 20).map((r: any) => r.data()));
+        const results = await Promise.all(searches.flatMap((s: any) => s.results.slice(0, 20)).map((r: any) => r.data()));
         results.sort((a: any, b: any) => {
           const da = dateFromUrl(fixUrl(a.url)) ?? '';
           const db = dateFromUrl(fixUrl(b.url)) ?? '';
@@ -289,7 +320,7 @@ for (const r of reports) {
       } catch (e) {
         showResults();
         resultsEl!.innerHTML = `<div class="results-panel"><div class="results-none">
-          Suche ist nur im Build verfügbar (<code>npm run build &amp;&amp; npm run preview</code>).</div></div>`;
+          ${t.searchBuildOnly} (<code>npm run build &amp;&amp; npm run preview</code>).</div></div>`;
       }
     }
 
@@ -302,7 +333,7 @@ for (const r of reports) {
       timer = setTimeout(() => {
         if (!pagefind) {
           showResults();
-          resultsEl.innerHTML = '<div class="search-loading"><div class="spinner"></div><span>Suche wird vorbereitet…</span></div>';
+          resultsEl.innerHTML = `<div class="search-loading"><div class="spinner"></div><span>${t.searchPreparing}</span></div>`;
         }
         runSearch(q);
       }, 300);

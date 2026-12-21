@@ -1,0 +1,232 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishedEpisodes } from '../../lib/episodes';
+import { PODCAST } from '../../lib/podcastConfig';
+import { getReports } from '../../lib/reports';
+import { fmtDate, langPaths, rootPath, UI, type Lang } from '../../lib/i18n';
+import { REPO_URL } from '../../lib/site';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const h = UI[lang].home;
+const reports = await getReports(lang);
+const episodes = publishedEpisodes();
+const home = rootPath(lang);
+
+const newsStat = reports.length ? h.news.count(reports.length, reports[0].label) : '';
+const podcastStat = episodes.length ? h.podcast.count(episodes.length, fmtDate(episodes[0].date, lang)) : '';
+
+// Pipeline diagram: one lane per product, a shared repository in the middle.
+const a = h.arch;
+const lanes = [
+  { key: 'news', label: h.news.title, steps: [a.news.trigger, a.news.research, a.news.publish, a.news.result] },
+  { key: 'podcast', label: h.podcast.title, steps: [a.podcast.trigger, a.podcast.research, a.podcast.publish, a.podcast.result] },
+];
+// Grid columns: node, arrow, node, arrow, repository, arrow, node, arrow, node.
+const COLUMN = [1, 3, 7, 9];
+---
+<Base title="AI Under the Hood" reports={reports} lang={lang}>
+  <div class="home">
+    <header class="hero">
+      <div class="hero-text">
+        <h1 lang="en">AI Under the Hood</h1>
+        <p class="lead">{h.lead}</p>
+        <div class="cta">
+          <a class="btn btn--primary" href={`${home}news/`}>{h.ctaNews}</a>
+          <a class="btn" href={`${home}podcast/`}>{h.ctaPodcast}</a>
+          <a class="btn btn--ghost" href={REPO_URL} target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+            {h.ctaGithub}
+          </a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="520 1230 1960 1340" aria-hidden="true">
+        <g class="art-fill" stroke-width="80" stroke-linejoin="round">
+          <path d="M1500 1970 L2420 2240 L1500 2510 L580 2240Z" stroke="#8cc4a8" />
+          <path d="M1500 1630 L2420 1900 L1500 2170 L580 1900Z" stroke="#4f9a77" />
+          <path d="M1500 1290 L2420 1560 L1500 1830 L580 1560Z" stroke="#2d6a4f" />
+        </g>
+      </svg>
+    </header>
+
+    <section class="duo">
+      <article class="card news">
+        <span class="tag">{h.news.tag}</span>
+        <h2>{h.news.title}</h2>
+        <p class="text">{h.news.text}</p>
+        <ul class="points">
+          {h.news.points.map((p) => <li>{p}</li>)}
+        </ul>
+        <h3 class="label">{h.howTitle}</h3>
+        <ol class="steps">
+          {h.news.how.map((s) => <li>{s}</li>)}
+        </ol>
+        <footer class="card-foot">
+          <span class="stat">{newsStat}</span>
+          <a class="btn btn--primary" href={`${home}news/`}>{h.news.cta} →</a>
+        </footer>
+      </article>
+
+      <article class="card podcast">
+        <span class="tag">{h.podcast.tag}</span>
+        <h2>{h.podcast.title}</h2>
+        <p class="text">{h.podcast.text}</p>
+        <ul class="points">
+          {h.podcast.points.map((p) => <li>{p}</li>)}
+        </ul>
+        <h3 class="label">{h.howTitle}</h3>
+        <ol class="steps">
+          {h.podcast.how.map((s) => <li>{s}</li>)}
+        </ol>
+        <footer class="card-foot">
+          <span class="stat">{podcastStat}</span>
+          <span class="foot-links">
+            {PODCAST.spotifyUrl && <a class="btn" href={PODCAST.spotifyUrl} target="_blank" rel="noopener">Spotify</a>}
+            <a class="btn btn--primary" href={`${home}podcast/`}>{h.podcast.cta} →</a>
+          </span>
+        </footer>
+      </article>
+    </section>
+
+    <section class="arch">
+      <h2 class="section-title">{a.title}</h2>
+      <p class="section-sub">{a.sub}</p>
+
+      <div class="arch-grid">
+        {a.cols.map((column, i) => <div class="ah" style={`grid-column:${i * 2 + 1};grid-row:1`}>{column}</div>)}
+        {lanes.map((lane, row) => (
+          <>
+            {lane.steps.map((step, i) => (
+              <div class={`node ${lane.key}`} style={`grid-column:${COLUMN[i]};grid-row:${row + 2}`}>
+                {i === 0 && <span class="lane-tag">{lane.label}</span>}
+                <b>{step[0]}</b>
+                <p>{step[1]}</p>
+              </div>
+            ))}
+            {[2, 4, 6, 8].map((column) => (
+              <span class="arrow" style={`grid-column:${column};grid-row:${row + 2}`}>
+                <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h19M15 1.5 21 6l-6 4.5" /></svg>
+              </span>
+            ))}
+          </>
+        ))}
+        <div class="node repo" style="grid-column:5;grid-row:2 / span 2">
+          <b>{a.repo[0]}</b>
+          <p>{a.repo[1]}</p>
+        </div>
+      </div>
+
+      <div class="arch-stack">
+        {lanes.map((lane) => {
+          const steps = [lane.steps[0], lane.steps[1], a.repo, lane.steps[2], lane.steps[3]];
+          return (
+            <div class="stack-lane">
+              <span class={`lane-tag ${lane.key}`}>{lane.label}</span>
+              {steps.map((step, i) => (
+                <>
+                  <div class={`node ${i === 2 ? 'repo' : lane.key}`}>
+                    <b>{step[0]}</b>
+                    <p>{step[1]}</p>
+                  </div>
+                  {i < steps.length - 1 && <span class="down" aria-hidden="true">↓</span>}
+                </>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="oss">
+      <div>
+        <h2 class="section-title">{h.oss.title}</h2>
+        <p class="section-sub">{h.oss.text}</p>
+      </div>
+      <a class="btn btn--primary" href={REPO_URL} target="_blank" rel="noopener">{h.oss.cta} →</a>
+    </section>
+
+    <p class="disclaimer">{h.disclaimer}</p>
+  </div>
+</Base>
+
+<style>
+  .home { --amber: #b7791f; padding: 2.5rem 2.5rem 4rem; }
+  :global([data-theme="dark"]) .home { --amber: #d9a441; }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem; border: 1px solid var(--rule-2); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 0.86rem; font-weight: 600; text-decoration: none; transition: border-color 0.15s, color 0.15s, background 0.15s; }
+  .btn:hover { border-color: var(--green); color: var(--green); }
+  .btn svg { width: 15px; height: 15px; fill: currentColor; }
+  .btn--primary { background: var(--green); border-color: var(--green); color: var(--paper); }
+  .btn--primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .btn--ghost { background: none; }
+
+  /* Hero */
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 3rem; padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
+  .hero-text { max-width: 62ch; }
+  .hero h1 { font-family: 'Instrument Serif', serif; font-size: 3.6rem; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 1rem; }
+  .lead { font-family: 'Lora', serif; font-size: 1.12rem; line-height: 1.6; color: var(--ink-2); margin-bottom: 1.5rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .hero-art { width: 250px; flex-shrink: 0; }
+  .art-fill { fill: var(--paper); }
+  :global([data-theme="dark"]) .art-fill path:nth-child(1) { stroke: #3f7f60; }
+  :global([data-theme="dark"]) .art-fill path:nth-child(2) { stroke: #58a07c; }
+  :global([data-theme="dark"]) .art-fill path:nth-child(3) { stroke: #8fdcb4; }
+
+  /* Product cards */
+  .duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+  .card { --accent: var(--green); display: flex; flex-direction: column; gap: 0.9rem; padding: 1.6rem 1.75rem 1.4rem; background: var(--paper-2); border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: 10px; }
+  .card.podcast { --accent: var(--amber); }
+  .tag { align-self: flex-start; padding: 0.2rem 0.75rem; border: 1px solid var(--accent); border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .card h2 { font-family: 'Instrument Serif', serif; font-size: 2.1rem; font-weight: 400; line-height: 1.1; color: var(--ink); }
+  .text { font-family: 'Lora', serif; font-size: 0.95rem; line-height: 1.6; color: var(--ink-2); }
+  .points { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .points li { padding: 0.2rem 0.7rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 999px; font-size: 0.78rem; color: var(--ink-2); }
+  .label { margin-top: 0.4rem; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); }
+  .steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 0.7rem; }
+  .steps li { counter-increment: step; position: relative; padding-left: 2.1rem; font-size: 0.86rem; line-height: 1.5; color: var(--ink-2); }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent); color: var(--paper); font-size: 0.72rem; font-weight: 700; }
+  .card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .stat { font-size: 0.78rem; color: var(--ink-3); }
+  .foot-links { display: flex; gap: 0.5rem; }
+
+  /* Pipeline diagram */
+  .arch { container-type: inline-size; margin-bottom: 3rem; }
+  .section-title { font-family: 'Instrument Serif', serif; font-size: 1.9rem; font-weight: 400; color: var(--ink); margin-bottom: 0.3rem; }
+  .section-sub { font-size: 0.9rem; color: var(--ink-3); margin-bottom: 1.5rem; }
+  .arch-grid { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1.1fr 34px 1fr 34px 1fr; row-gap: 0.75rem; align-items: stretch; }
+  .ah { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); padding-bottom: 0.2rem; }
+  .node { --accent: var(--green); display: flex; flex-direction: column; gap: 0.25rem; justify-content: center; padding: 0.85rem 0.95rem; background: var(--paper-2); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 8px; }
+  .node.podcast { --accent: var(--amber); }
+  .node.repo { --accent: var(--ink); background: var(--green-light); align-items: flex-start; }
+  .node b { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+  .node p { font-size: 0.78rem; line-height: 1.45; color: var(--ink-3); }
+  .lane-tag { align-self: flex-start; margin-bottom: 0.15rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .lane-tag.news { --accent: var(--green); }
+  .lane-tag.podcast { --accent: var(--amber); }
+  .arrow { display: grid; place-items: center; color: var(--ink-4); }
+  .arrow svg { width: 26px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  .arch-stack { display: none; }
+  .stack-lane { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; margin-bottom: 1.75rem; }
+  .down { align-self: center; color: var(--ink-4); line-height: 1; }
+  @container (max-width: 940px) {
+    .arch-grid { display: none; }
+    .arch-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.5rem; }
+  }
+
+  /* Open source band */
+  .oss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 1.75rem; background: var(--green-light); border: 1px solid var(--rule); border-radius: 10px; margin-bottom: 1.5rem; }
+  .oss .section-sub { margin-bottom: 0; color: var(--ink-2); }
+  .disclaimer { font-size: 0.78rem; color: var(--ink-3); }
+
+  @media (max-width: 760px) {
+    .home { padding: 1.5rem 1rem 3rem; }
+    .hero { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; }
+    .hero h1 { font-size: 2.6rem; }
+    .hero-art { width: 150px; }
+    .card { padding: 1.25rem 1.1rem 1.1rem; }
+  }
+</style>

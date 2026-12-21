@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="430 830 2140 2140">
+<rect x="430" y="830" width="2140" height="2140" rx="360" fill="#1f4d39"/>
+<g fill="#1f4d39" stroke-width="110" stroke-linejoin="round">
+<path d="M1500 1970 L2320 2240 L1500 2510 L680 2240 Z" stroke="#3c8865"/>
+<path d="M1500 1630 L2320 1900 L1500 2170 L680 1900 Z" stroke="#47a077"/>
+<path d="M1500 1290 L2320 1560 L1500 1830 L680 1560 Z" stroke="#52b788"/>
+</g>
+</svg>

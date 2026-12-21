@@ -1,0 +1,390 @@
+{
+  "date": "2026-03-27",
+  "period": "2026-03-20/2026-03-27",
+  "executive_summary": {
+    "intro": "An eventful week with far-reaching developments in enterprise AI, model leaks, and regulatory compliance.",
+    "highlights": [
+      "Microsoft Foundry Agent Service is Generally Available with enterprise features such as End-to-End Private Networking, Voice Live, and MCP authentication.",
+      "Anthropic Claude Mythos was revealed through an internal data leak — the next flagship model with significant advances in coding and cybersecurity.",
+      "OpenAI releases GPT-5.4 including Mini and Nano variants with 1M-token context as its strongest enterprise model.",
+      "The Microsoft Agent Framework RC 1.0 unifies AutoGen and Semantic Kernel as the new default recommendation for Azure AI projects.",
+      "The EU AI Act compliance deadline is approaching: the main rules take effect on August 2, 2026, and customer projects must be assessed for high-risk classification."
+    ]
+  },
+  "models": {
+    "summary": "Significant new models this week: GPT-5.4 from OpenAI as its strongest enterprise model, a leaked Anthropic flagship model named Claude Mythos focused on coding and cybersecurity, and open-source models from Mistral and NVIDIA.",
+    "items": [
+      {
+        "name": "GPT-5.4 (+ Mini, Nano)",
+        "provider": "OpenAI",
+        "type": "LLM (3 variants: Standard, Thinking, Pro)",
+        "context": "1M tokens",
+        "highlight": "83% GDPval, 33% fewer errors vs. 5.2; Mini/Nano from March 17 for high volume",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/03/05/openai-launches-gpt-5-4-with-pro-and-thinking-versions/"
+          }
+        ]
+      },
+      {
+        "name": "Claude Mythos (Leak)",
+        "provider": "Anthropic",
+        "type": "LLM — new \"Capybara\" tier (> Opus)",
+        "highlight": "\"Step change\" in coding & cybersecurity; early access only for cyber defense orgs",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Fortune",
+            "url": "https://fortune.com/2026/03/26/anthropic-says-testing-mythos-powerful-new-ai-model-after-data-leak-reveals-its-existence-step-change-in-capabilities/"
+          }
+        ]
+      },
+      {
+        "name": "Voxtral TTS",
+        "provider": "Mistral AI",
+        "type": "Text-to-Speech (Open Source)",
+        "context": "4B params",
+        "highlight": "9 languages, runs on-device (laptop/smartphone), voice cloning with a <5s sample",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/03/26/mistral-releases-a-new-open-source-model-for-speech-generation/"
+          }
+        ]
+      },
+      {
+        "name": "Nemotron 3 Super",
+        "provider": "NVIDIA",
+        "type": "LLM — Enterprise Coding",
+        "context": "120B params",
+        "highlight": "60.47% SWE-Bench Verified; available via Microsoft Foundry",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "NVIDIA",
+            "url": "https://blogs.nvidia.com/blog/gtc-2026-news/"
+          }
+        ]
+      },
+      {
+        "name": "GDPval",
+        "provider": "OpenAI",
+        "type": "Benchmark",
+        "highlight": "New eval covering 44 occupations / knowledge-work tasks; GPT-5.4 scores 83%",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "LM Council",
+            "url": "https://lmcouncil.ai/benchmarks"
+          }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "The Microsoft Agent Framework RC 1.0 unifies AutoGen and Semantic Kernel as the new standard framework. MCP reaches 97 million monthly downloads and publishes an enterprise-focused 2026 roadmap.",
+    "items": [
+      {
+        "name": "Microsoft Agent Framework",
+        "release": "RC 1.0",
+        "date": "2026-02-19",
+        "relevance": "high",
+        "description": "The Microsoft Agent Framework (MAF) unifies AutoGen and Semantic Kernel into a single framework for .NET and Python. New agent projects should build directly on MAF; migration documentation for existing projects is available.",
+        "sources": [
+          {
+            "label": "MAF RC Blog",
+            "url": "https://devblogs.microsoft.com/semantic-kernel/migrate-your-semantic-kernel-and-autogen-projects-to-microsoft-agent-framework-release-candidate/"
+          },
+          {
+            "label": "Learn Docs",
+            "url": "https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-semantic-kernel/"
+          }
+        ]
+      },
+      {
+        "name": "MCP (Model Context Protocol) v1.27",
+        "release": "Roadmap March 2026",
+        "date": "2026-03",
+        "relevance": "high",
+        "description": "MCP has reached 97 million monthly downloads and 5,800+ community and enterprise servers. The 2026 roadmap focuses on Transport Scalability, Governance Maturation, Enterprise Readiness, and Agent Communication for multi-agent architectures.",
+        "sources": [
+          {
+            "label": "MCP 2026 Roadmap",
+            "url": "http://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/"
+          },
+          {
+            "label": "VentureBeat: MCP Update",
+            "url": "https://venturebeat.com/ai/the-open-source-model-context-protocol-was-just-updated-heres-why-its-a-big-deal"
+          }
+        ]
+      },
+      {
+        "name": "LangChain Deep Agents",
+        "date": "2026-03",
+        "relevance": "medium",
+        "description": "LangChain's Deep Agents collected 9,900 GitHub stars within 5 hours of release. A strategic NVIDIA partnership positions LangGraph as the enterprise standard for complex stateful workflows.",
+        "sources": [
+          {
+            "label": "LangChain Deep Agents",
+            "url": "https://emelia.io/hub/deep-agents-langchain-autonomous-ai-agents"
+          }
+        ]
+      },
+      {
+        "name": "GitHub Copilot",
+        "date": "2026-03-17",
+        "relevance": "medium",
+        "description": "New updates: Semantic Code Search (March 17) and Jira integration (March 25). Important privacy change: starting April 24, 2026, interaction data from Free/Pro/Pro+ users will be used for model training — opt-out recommended. Business/Enterprise not affected.",
+        "sources": [
+          {
+            "label": "GitHub Changelog: Semantic Search",
+            "url": "https://github.blog/changelog/2026-03-17-copilot-coding-agent-works-faster-with-semantic-code-search/"
+          },
+          {
+            "label": "Data Policy",
+            "url": "https://helpnetsecurity.com/2026/03/26/github-copilot-data-privacy-policy-update/"
+          }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "No dedicated open-source library releases this week; Mistral's Voxtral TTS stands out as an open-source model.",
+    "items": [
+      {
+        "name": "Voxtral TTS",
+        "languageType": "Python",
+        "relevance": "medium",
+        "description": "Mistral AI releases Voxtral as an open-source text-to-speech model with 4B parameters, 9 languages, and voice cloning from less than 5 seconds of sample audio. Runs on-device on laptops and smartphones.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/03/26/mistral-releases-a-new-open-source-model-for-speech-generation/"
+          },
+          {
+            "label": "Mistral",
+            "url": "https://mistral.ai/news/voxtral"
+          }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft Foundry Agent Service is Generally Available with significant enterprise features. Azure OpenAI Service offers GPT-5.4 Mini/Nano and Spillover GA. M365 Copilot Wave 3 and the new E7 Frontier Suite are announced.",
+    "items": [
+      {
+        "title": "Microsoft Foundry Agent Service — Generally Available",
+        "product": "Azure AI Foundry / Microsoft Foundry",
+        "date": "2026-03-16",
+        "relevance": "high",
+        "description": "The Foundry Agent Service is GA with End-to-End Private Networking, Voice Live integration, extended MCP authentication, GA Evaluations with Continuous Monitoring, Hosted Agent Deployments in 6 new Azure regions, and NVIDIA Nemotron models in the Foundry model catalog.",
+        "sources": [
+          {
+            "label": "Microsoft Blog: NVIDIA GTC",
+            "url": "https://blogs.microsoft.com/blog/2026/03/16/microsoft-at-nvidia-gtc-new-solutions-for-microsoft-foundry-azure-ai-infrastructure-and-physical-ai/"
+          },
+          {
+            "label": "Foundry What's New",
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry"
+          }
+        ]
+      },
+      {
+        "title": "Azure OpenAI Service — GPT-5.4 Mini/Nano + Spillover GA",
+        "product": "Azure OpenAI Service",
+        "date": "2026-03",
+        "relevance": "high",
+        "description": "GPT-5.4 Mini and Nano now available in Azure AI Foundry. Spillover is Generally Available for traffic management on Provisioned Deployments. New audio models with improved instruction following, multilingual support, and tool calling.",
+        "sources": [
+          {
+            "label": "Azure What's New: OpenAI",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/whats-new"
+          },
+          {
+            "label": "Azure Update Hub",
+            "url": "https://www.hubsite365.com/en-ww/crm-pages/azure-update-20th-march-2026-d3b75320-a9e5-49c4-a091-c2838f5b8467.htm"
+          }
+        ]
+      },
+      {
+        "title": "Microsoft 365 Copilot Wave 3 + E7 Frontier Suite",
+        "product": "M365 Copilot / Microsoft 365",
+        "date": "2026-03-09",
+        "relevance": "high",
+        "description": "New M365 E7 Frontier Suite (GA May 1, 2026): $99/user/month with all E5 features plus the Copilot suite and frontier AI models (Claude + next-gen OpenAI). Agent 365 for $15/user/month and Claude Cowork in M365 Copilot announced.",
+        "sources": [
+          {
+            "label": "Microsoft Blog: Frontier Suite",
+            "url": "https://blogs.microsoft.com/blog/2026/03/09/introducing-the-first-frontier-suite-built-on-intelligence-trust/"
+          }
+        ]
+      },
+      {
+        "title": "Copilot Leadership Restructuring",
+        "product": "Microsoft Copilot",
+        "date": "2026-03-17",
+        "relevance": "medium",
+        "description": "Jacob Andreou is the new EVP Copilot, reporting directly to Satya Nadella — responsible for the Consumer and Commercial Copilot Experience.",
+        "sources": [
+          {
+            "label": "Microsoft Blog: Copilot Leadership",
+            "url": "https://blogs.microsoft.com/blog/2026/03/17/announcing-copilot-leadership-update/"
+          }
+        ]
+      },
+      {
+        "title": "Windows Copilot — Fewer Integrations",
+        "product": "Windows / Copilot",
+        "date": "2026-03-20",
+        "relevance": "low",
+        "description": "Microsoft is scaling back Copilot integrations in Windows apps (Photos, Widgets, Notepad, Snipping Tool) with the aim of focusing on genuinely useful AI experiences. No impact on Business/Enterprise usage.",
+        "sources": [
+          {
+            "label": "TechCrunch: Windows Copilot Rollback",
+            "url": "https://techcrunch.com/2026/03/20/microsoft-rolls-back-some-of-its-copilot-ai-bloat-on-windows/"
+          }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Yann LeCun's AMI Labs closes the largest European seed round, and Anthropic Cowork arrives as an autonomous Claude desktop agent. Robotics startups raise more than $1.2 billion in one week.",
+    "items": [
+      {
+        "name": "AMI Labs",
+        "date": "2026-03",
+        "relevance": "medium",
+        "description": "Yann LeCun's AMI Labs (Advanced Machine Intelligence) closes the largest European seed round at $1.03 billion (Bezos, NVIDIA, Samsung, Temasek). Goal: world models based on the JEPA architecture as an alternative to Transformer-based LLMs.",
+        "sources": [
+          {
+            "label": "Crunchbase: AMI Labs Funding",
+            "url": "https://news.crunchbase.com/ai/humans-raises-huge-seed-round-unicorn-valuation/"
+          }
+        ]
+      },
+      {
+        "name": "Robotics Boom",
+        "date": "2026-03",
+        "relevance": "low",
+        "description": "Mind Robotics ($500M), Rhoda AI ($450M), Sunday ($165M, unicorn), and Oxa ($103M) raise more than $1.2 billion in one week for AI robotics in industrial, household, and logistics applications.",
+        "sources": [
+          {
+            "label": "Crunchbase: Funding Rounds",
+            "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-space-tech-sierra-ai-ayar/"
+          }
+        ]
+      },
+      {
+        "name": "Anthropic Cowork",
+        "date": "2026-03",
+        "relevance": "medium",
+        "description": "Anthropic launches Cowork as a standalone Claude desktop agent that works directly in local files. The technology is being integrated into M365 Copilot Wave 3 at the same time.",
+        "sources": [
+          {
+            "label": "AI Developer Tools",
+            "url": "https://dev.to/ajay_kumar_1daef5fe089885/ai-developer-tools-enter-autonomous-era-the-rise-of-agentic-systems-in-march-2026-31l0"
+          }
+        ]
+      },
+      {
+        "name": "Oracle AI Database 26ai",
+        "date": "2026-03",
+        "relevance": "low",
+        "description": "Oracle unveils AI Database 26ai with agentic innovations: persistent memory for AI agents and a no-code Private Agent Factory."
+      }
+    ]
+  },
+  "industry": {
+    "summary": "The EU AI Act compliance deadline is drawing closer, Anthropic is in conflict with the Pentagon, and a new jailbreak safety benchmark framework has been published.",
+    "items": [
+      {
+        "title": "EU AI Act — August 2, 2026 Deadline",
+        "description": "The main rules take effect; on March 13, the EU Council adopted a simplification package (Omnibus VII) with postponed high-risk deadlines (stand-alone: Dec 2027, embedded: Aug 2028).",
+        "sources": [
+          {
+            "label": "EU Council",
+            "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/03/13/council-agrees-position-to-streamline-rules-on-artificial-intelligence/"
+          }
+        ]
+      },
+      {
+        "title": "Anthropic vs. Pentagon",
+        "description": "The DoD classified Anthropic as a supply chain risk after the company refused use for mass surveillance and autonomous weapons targeting; 30+ OpenAI/Google employees publicly support Anthropic.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/03/09/openai-and-google-employees-rush-to-anthropics-defense-in-dod-lawsuit/"
+          }
+        ]
+      },
+      {
+        "title": "JBDistill (Johns Hopkins) — Jailbreak Safety Benchmark",
+        "description": "New renewable jailbreak safety benchmark framework with up to 81.8% effectiveness, compatible with 13 different LLMs.",
+        "sources": [
+          {
+            "label": "TechXplore",
+            "url": "https://techxplore.com/news/2026-03-renewable-benchmark-llm-jailbreak-safety.html"
+          }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "OpenAI reports $25+ billion in annualized revenue and is preparing a possible IPO, while Anthropic doubles its ARR to $19 billion. NVIDIA announces $1 trillion in orders at GTC.",
+    "items": [
+      {
+        "company": "OpenAI",
+        "description": "$25+ billion in annualized revenue; preparing for a possible IPO in late 2026. Enterprise market share fell by 1.5% MoM — the largest decline of any AI provider since the launch of the Ramp AI Index.",
+        "sources": [
+          {
+            "label": "Axios",
+            "url": "https://www.axios.com/2026/03/11/openai-anthropic-pentagon-google"
+          }
+        ]
+      },
+      {
+        "company": "Anthropic",
+        "description": "$19 billion in annualized revenue (doubled from $9 billion at the end of 2025). Enterprise adoption +4.9% MoM. At the same time, a data leak (Mythos) and the Pentagon dispute.",
+        "sources": [
+          {
+            "label": "European Business Magazine",
+            "url": "https://europeanbusinessmagazine.com/business/sam-altmans-openai-is-burning-billions-most-users-pay-nothing-as-anthropic-closes-in/"
+          }
+        ]
+      },
+      {
+        "company": "NVIDIA",
+        "description": "GTC 2026 (March 16–19): Jensen Huang reports $1 trillion in orders for Blackwell and Vera Rubin through 2027. Vera Rubin unveiled as the next GPU generation.",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/03/16/nvidia-gtc-2026-ceo-jensen-huang-keynote-blackwell-vera-rubin.html"
+          }
+        ]
+      },
+      {
+        "company": "GitHub / Microsoft",
+        "description": "Starting April 24, 2026, interaction data from Free/Pro/Pro+ users will be used for model training — opt-out required. Business/Enterprise not affected.",
+        "sources": [
+          {
+            "label": "Help Net Security",
+            "url": "https://www.helpnetsecurity.com/2026/03/26/github-copilot-data-privacy-policy-update/"
+          }
+        ]
+      },
+      {
+        "company": "Ramp AI Index",
+        "description": "Business AI adoption at a record high of 47.6%. Almost one in four companies now pays for Anthropic (a year ago: 1 in 25).",
+        "sources": [
+          {
+            "label": "Ramp AI Index",
+            "url": "https://ramp.com/velocity/ai-index-march-2026"
+          }
+        ]
+      }
+    ]
+  }
+}

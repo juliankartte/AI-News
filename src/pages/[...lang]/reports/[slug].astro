@@ -1,0 +1,21 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Report from '../../../components/Report.astro';
+import { getReports } from '../../../lib/reports';
+import { LANGS, langPaths } from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const perLang = await Promise.all(LANGS.map((lang) => getReports(lang)));
+  return langPaths().flatMap(({ params, props }, i) =>
+    perLang[i].map((current) => ({
+      params: { ...params, slug: current.slug },
+      props: { ...props, current, reports: perLang[i] },
+    })),
+  );
+}
+
+const { current, reports, lang } = Astro.props;
+---
+<Base title={`AI Under the Hood — Weekly, ${current.label}`} reports={reports} activeSlug={current.slug} lang={lang}>
+  <Report report={current} lang={lang} indexed />
+</Base>

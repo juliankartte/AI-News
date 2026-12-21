@@ -1,0 +1,462 @@
+{
+  "date": "2026-08-28",
+  "period": "2026-08-21/2026-08-28",
+  "executive_summary": {
+    "intro": "The week of August 21 to 28, 2026 was marked by aggressive Chinese model competition against Anthropic's flagship models, an unprecedented wave of compute investment around Anthropic's upcoming IPO, and extensive Microsoft Copilot governance updates for partners.",
+    "highlights": [
+      "Models: Z.ai, Alibaba, and DeepSeek release three new multimodal or agentic models within a few days (GLM-5.3-Flash, Qwen3.8-Flash-Next, DeepSeek-V4-Flash-Vision-Exp), explicitly positioned against Anthropic's Opus 4.6/4.8.",
+      "Azure/Microsoft: GitHub Copilot gets a global model policy (GA), integrations into Teams and Slack, and a Dataverse MCP server, while the Azure Blog presents four concrete levers for optimizing the cost of Foundry agents.",
+      "Compute & M&A: Anthropic closes a $45 billion compute deal with Nscale and has Broadcom arrange over $60 billion in debt financing for custom chips, while Nvidia reports a record quarter and is reportedly close to acquiring Hugging Face for around $12.9 billion.",
+      "Business: OpenAI loses another executive, its data center chief, ahead of the planned IPO, permanently shuts down the Assistants API, and Amazon ends its Mechanical Turk crowdworking service after 21 years.",
+      "Frameworks/MCP: The Model Context Protocol project publishes a new roadmap focused on agentic messaging primitives, LangChain integrates MCP tooling natively into its core package, and Anthropic introduces the Model Hardware Standard, an open specification for physical lab agents."
+    ]
+  },
+  "models": {
+    "summary": "Chinese providers dominated the week's model news with three new multimodal or agentic releases that explicitly measure themselves against Anthropic's Opus models, while OpenAI mainly followed suit on pricing and tooling.",
+    "items": [
+      {
+        "name": "GLM-5.3-Flash",
+        "provider": "Z.ai (Zhipu)",
+        "type": "Open-weight LLM (multimodal, MoE)",
+        "context": "1,000,000-token context window",
+        "highlight": "Released on August 26–27, 2026: 320 billion total parameters, 18 billion activated (320B-A18B), and the first natively multimodal model of the GLM-5 series (text, image, video, files). Hybrid architecture combining sparse and linear attention with only 45 layers instead of 92 as in GLM-4.5; attention computation reduced by a factor of 3.0 and KV cache by a factor of 4.44 compared with GLM-5.3. Scores 57 points on the Artificial Analysis Intelligence Index v4.1.1 (GLM-5.3: 60) at only a fraction of the cost (approx. $0.045-0.09 per task vs. $0.68 for GLM-5.3). On Z.ai Code Bench v1.0 (max effort), it reaches 29.0 points, practically on par with Claude Opus 4.8 (29.5). API prices: $0.15/million input, $0.50/million output tokens; weights under the MIT license on Hugging Face. It had previously been tested anonymously on OpenRouter/OpenCode under the codename 'Ox Alpha', where it rose to become the most used model of the week before Z.ai revealed its identity. It also runs on Chinese AI chips instead of Nvidia GPUs via its own SGLang-based serving stack.",
+        "relevance": "high",
+        "sources": [
+          {"label": "Z.ai Docs - GLM-5.3-Flash Overview", "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash"},
+          {"label": "Z.ai (X/Twitter) announcement", "url": "https://x.com/Zai_org/status/2092616204787626030"},
+          {"label": "The Decoder", "url": "https://the-decoder.com/the-chinese-ai-model-glm-5-3-flash-runs-without-nvidia-and-costs-a-fraction-of-what-the-competition-does/"}
+        ]
+      },
+      {
+        "name": "Qwen3.8-Flash-Next",
+        "provider": "Alibaba (Qwen Team)",
+        "type": "Open-weight LLM (multimodal MoE, architecture preview)",
+        "context": "262,144 tokens natively, extendable to 1M tokens via YaRN",
+        "highlight": "Released on August 26, 2026 as an early, open preview of the upcoming Qwen4 architecture. Mixture-of-experts model with 125 billion parameters (only 6 billion of them active per token) plus 51 billion for N-gram embeddings; revised attention, residual, embedding, and optimization building blocks for better scalability. According to Alibaba, only about one ninth of the training cost of Qwen3.7-Plus. Ahead of Claude Opus 4.6 Max on several benchmarks: SWE-bench Pro 62.5 vs. 53.4, JobBench 55.7 vs. 36.6, IFBench 81.3 vs. 62.5, GPQA Diamond 91.7 vs. 91.3. With a 1M-token context, the model is said to deliver 7.6x faster prefill and 4.9x faster decoding. Weights openly available via Hugging Face/ModelScope/GitHub; the planned API version is expected to cost approx. $0.16/million input and $0.47/million output tokens.",
+        "relevance": "high",
+        "sources": [
+          {"label": "MarkTechPost", "url": "https://www.marktechpost.com/2026/08/26/alibabas-qwen-team-releases-qwen3-8-flash-next-a-125b-multimodal-moe-with-6b-active-parameters-previewing-the-qwen4-architecture/"},
+          {"label": "Qwen (X/Twitter) announcement", "url": "https://x.com/Alibaba_Qwen/status/2092591393424515114"},
+          {"label": "GitHub - QwenLM/Qwen3.8-Flash-Next", "url": "https://github.com/QwenLM/Qwen3.8-Flash-Next"}
+        ]
+      },
+      {
+        "name": "DeepSeek-V4-Flash-Vision-Exp",
+        "provider": "DeepSeek",
+        "type": "Multimodal model (experimental, vision)",
+        "highlight": "Released on August 21, 2026 via the DeepSeek API (model ID deepseek-v4-flash-vision-exp) - the first multimodal extension of the current V4-Flash line: processes images (JPEG, PNG, GIF, WebP) in addition to text via Chat Completions, Messages, and Responses, with image input via Base64, URL, or the Files API. According to DeepSeek, pure text performance (agents, reasoning, world knowledge) is on par with the regular V4-Flash, while multimodal agent benchmarks show a significant jump that brings its capabilities close to Anthropic's Opus 4.8 - according to Bloomberg reports, the model beats Opus 4.8 on 3 of 11 tested benchmarks. Billing: images are charged at up to 384 tokens per image at regular V4-Flash prices; file access via the Files API is free.",
+        "relevance": "high",
+        "sources": [
+          {"label": "DeepSeek API Docs - official release news", "url": "https://api-docs.deepseek.com/news/news260821/"},
+          {"label": "DeepSeek (X/Twitter) announcement", "url": "https://x.com/deepseek_ai/status/2090730032574631962"},
+          {"label": "Bloomberg via The Star", "url": "https://www.thestar.com.my/tech/tech-news/2026/08/23/deepseek-unveils-test-model-to-rival-anthropics-opus-48"}
+        ]
+      },
+      {
+        "name": "GPT-5.6 (Sol/Terra/Luna) Price Cut & Kiro Integration",
+        "provider": "OpenAI",
+        "type": "Pricing/product update (no new model)",
+        "highlight": "On August 21, 2026, OpenAI cut the API/credit prices of the GPT-5.6 family for three months (until at least November 21, 2026): Sol input from $5.00 to $4.00/million tokens, output from $30.00 to $20.00/million tokens; Terra from $2.50 to $2.00 and from $15.00 to $12.00/million; Luna from $1.00 to $0.20 and from $6.00 to $1.20/million tokens. Applies to Fast Mode, long-context requests, Batch/Flex, as well as ChatGPT Work and Codex credits, but not to Pro/Plus/Business subscription usage. In parallel, the entire GPT-5.6 model family was integrated into the AI coding agent Kiro for planning, development, review, and testing.",
+        "relevance": "medium",
+        "sources": [
+          {"label": "OpenAI - GPT-5.6 in Kiro", "url": "https://openai.com/index/gpt-5-6-in-kiro/"},
+          {"label": "OpenAI Community", "url": "https://community.openai.com/t/20-price-reduction-for-gpt-5-6-sol-api-codex-credits-and-chatgpt-work/1391726"}
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "The Model Context Protocol was at the center of the week with a new roadmap and native LangChain integration, complemented by point releases for DSPy, CrewAI, and Cursor as well as API extensions from Anthropic and OpenAI.",
+    "items": [
+      {
+        "name": "LangChain - Native MCP Tooling in the Core Package",
+        "release": "langchain==1.4.0a1 (Alpha), langchain-core==1.6.1",
+        "date": "2026-08-27",
+        "relevance": "high",
+        "description": "With the alpha release 1.4.0a1, LangChain has ported MCP tool conversion directly into the core package and introduced a new namespace, langchain.mcp, with the MCPAdapter class, which simplifies setting up multi-server MCP configurations and improves error handling for unsupported content types. The MCP extra requires FastMCP 4.0.0b4. Also released on the same day were langchain-core 1.6.1 (streaming fixes, JSON serialization for StructuredTool) and langchain==1.3.18 (bug fixes in PIIMiddleware and streaming content indexing).",
+        "sources": [
+          {"label": "LangChain GitHub Releases", "url": "https://github.com/langchain-ai/langchain/releases"}
+        ]
+      },
+      {
+        "name": "Model Context Protocol - New Roadmap",
+        "release": "Roadmap update",
+        "date": "2026-08-22",
+        "relevance": "high",
+        "description": "The MCP project published an updated roadmap that summarizes progress since March 2026 and builds on the specification of July 28, 2026 (removal of protocol sessions/handshakes in favor of stateless servers, cacheable list results, moving Tasks into an official extension, multi-round-trip requests instead of server-initiated requests, issuer validation, and Client ID Metadata Documents for auth). Five priorities for the future: agentic messaging primitives (server-side events, webhooks), a unified HTTP-native transport, agent identity/enterprise security (Workload Identity Federation, DPoP), standardized tool-calling primitives, and an improved SDK developer experience.",
+        "sources": [
+          {"label": "MCP Blog - The New MCP Roadmap", "url": "https://blog.modelcontextprotocol.io/posts/mcp-roadmap/"}
+        ]
+      },
+      {
+        "name": "OpenAI Codex - mcp-server Command Deprecated",
+        "release": "Deprecation",
+        "date": "2026-08-24",
+        "relevance": "medium",
+        "description": "OpenAI has marked the 'codex mcp-server' command as deprecated; users should use the new Codex App Server instead. Invoking it now prints a warning to stderr, but the server still starts. For using Codex from within Claude Code, users are referred to the new Codex plugin for Claude Code.",
+        "sources": [
+          {"label": "OpenAI Codex/ChatGPT Changelog", "url": "https://learn.chatgpt.com/docs/changelog"}
+        ]
+      },
+      {
+        "name": "DSPy 3.3.1",
+        "release": "v3.3.1",
+        "date": "2026-08-21",
+        "relevance": "medium",
+        "description": "Brings extensive improvements to the PythonInterpreter: managed runtime installation with optional Deno support, hardened sandbox isolation (unpredictable request IDs, protection of bundled files, blocking of Deno cache access after startup, protection against file path collisions), and full end-to-end visibility across the interpreter lifecycle via the callback system. The GEPA optimizer was bumped to 0.1.4 (multi-proposal sampling with concurrent candidate evaluation without higher resource requirements). The MCP bridge now supports both MCP SDK v1 and v2, including an optional 'structured' result mode.",
+        "sources": [
+          {"label": "DSPy GitHub Releases (3.3.1)", "url": "https://github.com/stanfordnlp/dspy/releases/tag/3.3.1"}
+        ]
+      },
+      {
+        "name": "CrewAI 1.15.18 - Conversational Flows Stable",
+        "release": "v1.15.18",
+        "date": "2026-08-27",
+        "relevance": "medium",
+        "description": "CrewAI promotes 'Conversational Flows' from experimental to stable and extends the associated Flow documentation/API (response format for routers, custom state shape for chat flows, crew-like LLM configuration in declarative chats). Bug fixes include preserving tool results when final responses are empty, an updated mapping of Claude Sonnet 4.6 to its 1M-token context window, and higher default max_tokens for large Anthropic tool calls.",
+        "sources": [
+          {"label": "crewAI GitHub Releases (1.15.18)", "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.18"}
+        ]
+      },
+      {
+        "name": "Cursor - Start Cloud Agents without a Connected Repo",
+        "date": "2026-08-27",
+        "relevance": "medium",
+        "description": "Cursor removes the requirement that Cloud Agents need a connected GitHub or source control repo before starting work. Via 'Start from scratch' in the repo picker, you can start prompting right away while Cursor automatically creates an Origin repo in the background; after completion, the work can be saved via 'Create repo'. Also new are a live preview via port forwarding of the cloud agent environment into the browser and a publish function via a connected Vercel account.",
+        "sources": [
+          {"label": "Cursor Changelog", "url": "https://cursor.com/changelog"}
+        ]
+      },
+      {
+        "name": "Claude Developer Platform - Personal/Service Account Keys, Admin API in SDKs",
+        "date": "2026-08-27",
+        "relevance": "medium",
+        "description": "On August 27, the Claude Console introduced 'Personal Keys' and 'Service Account Keys', which act with the same permissions as the underlying account and are automatically deactivated as soon as that account is removed from the organization; they can be scoped to a workspace or used org-wide for admin endpoints. On August 26, the Admin API was made available in the ant CLI and in the SDKs for Python, TypeScript, C#, Go, Java, PHP, and Ruby under client.beta.organization (org info, members, invites, workspaces, API keys, rate limits, service accounts, Workload Identity Federation, CMEK); in addition, the Compliance API session endpoints for Cowork and Claude Code sessions left beta.",
+        "sources": [
+          {"label": "Claude Platform Release Notes", "url": "https://platform.claude.com/docs/en/release-notes/overview"}
+        ]
+      },
+      {
+        "name": "OpenAI API - Regional Processing",
+        "date": "2026-08-21",
+        "relevance": "medium",
+        "description": "OpenAI introduced 'Regional Processing': customers with Global geography projects can choose the processing region per request via a prefixed domain; existing requirements for eligibility, data retention, endpoint, and model support remain unchanged. On the same day, OpenAI also announced the three-month price cut for the GPT-5.6 model family (see the Models section).",
+        "sources": [
+          {"label": "OpenAI API Changelog", "url": "https://developers.openai.com/api/docs/changelog"}
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "This week, two Chinese infrastructure projects from large tech companies (OpenViking from Volcengine, AI-Infra-Guard from Tencent) and a specialized inference server for Apple Silicon stood out in particular.",
+    "items": [
+      {
+        "name": "OpenViking",
+        "languageType": "Rust (with Python bindings)",
+        "stars": "33,900 (+3,078 in one week)",
+        "date": "2026-08-21",
+        "relevance": "high",
+        "description": "Open-source context database for AI agents developed by Volcengine (ByteDance). Organizes memories, resources, and skills as a virtual filesystem via its own 'viking://' protocol, so that agents can search context deterministically by URI instead of via black-box vector stores. Content is processed in three loading tiers (L0 abstract, L1 overview, L2 details) to reduce token consumption. According to the project's own benchmark, OpenViking achieves 80-83% memory accuracy compared with a 24-57% baseline and reduces input tokens by 34-91% and query latency by 58-66%. License: AGPLv3 for the core, Apache 2.0 for CLI/examples. Release v0.4.16 of August 21, 2026 brought VikingBot support for longer agent workflows, remote skill discovery with caching, per-user memory extraction policies, and faster asynchronous resource imports. Integrations exist for Claude Code, Codex, and LangChain, among others.",
+        "sources": [
+          {"label": "GitHub - volcengine/OpenViking", "url": "https://github.com/volcengine/OpenViking"},
+          {"label": "GitHub Releases (v0.4.16)", "url": "https://github.com/volcengine/OpenViking/releases"}
+        ]
+      },
+      {
+        "name": "AI-Infra-Guard",
+        "languageType": "Go",
+        "stars": "approx. 6,000 (+1,182 in one week)",
+        "date": "2026-08-26",
+        "relevance": "high",
+        "description": "Full-stack red-teaming platform from Tencent's Zhuque Lab for securing AI infrastructure: 'ClawScan' for risk assessment of OpenClaw setups, Agent-Scan for multi-agent workflows, an infrastructure scanner with over 2000 CVE rules (including for Ollama, vLLM), MCP server security scans, and jailbreak evaluation with multi-language support and Docker deployment. License: Apache 2.0. Release v4.6.0 of August 26, 2026 added detection of API relay abuse via traffic analysis, full internationalization of reports, migration to MCP SDK 2.0, seven new component fingerprints, and over 100 new CVE rules.",
+        "sources": [
+          {"label": "GitHub - Tencent/AI-Infra-Guard", "url": "https://github.com/Tencent/AI-Infra-Guard"}
+        ]
+      },
+      {
+        "name": "omlx",
+        "languageType": "Python",
+        "stars": "approx. 20,800 (+777 in one week)",
+        "date": "2026-08-24",
+        "relevance": "medium",
+        "description": "LLM inference server specifically for Apple Silicon Macs with continuous batching, a tiered KV cache (hot RAM plus cold SSD), and a native macOS menu bar app for management. Supports text LLMs, vision-language models, embeddings, and rerankers via an OpenAI-compatible API as well as a built-in admin dashboard; allows multi-model serving with LRU eviction, per-model profiles, and distributed inference across multiple Macs. License: Apache 2.0. Release candidate 0.6.3rc3 of August 24, 2026 added fused Qwen ANE MLP/down-projection offloading and tuner-calibrated tail padding; the stable version 0.6.3 followed on August 27, 2026.",
+        "sources": [
+          {"label": "GitHub - jundot/omlx", "url": "https://github.com/jundot/omlx"},
+          {"label": "GitHub Releases", "url": "https://github.com/jundot/omlx/releases"}
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "This week, Microsoft concentrated on GitHub Copilot governance (global model policy, Teams/Slack integration) and new Foundry capabilities (Dataverse MCP server, Grok 4.6, cost optimization), while Partner Center brought new sales tools and a stricter CSP eligibility check.",
+    "items": [
+      {
+        "title": "Global Model Policy for GitHub Copilot Now Generally Available",
+        "product": "GitHub Copilot",
+        "date": "2026-08-26",
+        "relevance": "high",
+        "description": "GitHub has introduced a global default model policy for all GA models in Copilot Business and Copilot Enterprise. Admins can set a default status per organization (enabled, disabled, delegated to enterprise teams/apps, or delegated to the default policy), which applies to all models not yet explicitly configured; model decisions already set individually remain untouched. Open-weight models (e.g., DeepSeek, Kimi K2) and models without a GitHub data protection agreement are disabled by default. Staggered rollout until September 1, 2026. Practical impact: enterprise customers with Copilot Business/Enterprise should now actively review and configure their model policies - a concrete governance/managed service topic for partners.",
+        "sources": [
+          {"label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-08-26-global-model-policy-generally-available/"}
+        ]
+      },
+      {
+        "title": "GitHub Copilot in Microsoft Teams: Shared Agentic Work (Public Preview)",
+        "product": "GitHub Copilot / Microsoft Teams",
+        "date": "2026-08-21",
+        "relevance": "high",
+        "description": "Teams members can use an @GitHub mention in channels, threads, or direct messages to start a Copilot cloud agent that investigates problems, plans work, and executes it in a secure cloud sandbox. Users with repository write permissions can authorize the agent to make changes; progress appears in the channel thread. Requires paid Copilot plans as well as cloud agent/sandbox features enabled by admins; billing via AI credits or separate sandbox usage. Practical impact: a new cross-sell between GitHub Copilot and Teams customers, but it requires the partner to actively configure governance (PR approvals, cost caps).",
+        "sources": [
+          {"label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-08-21-shared-agentic-work-with-github-copilot-in-microsoft-teams"}
+        ]
+      },
+      {
+        "title": "GitHub Copilot Experience in Slack (Public Preview)",
+        "product": "GitHub Copilot",
+        "date": "2026-08-21",
+        "relevance": "high",
+        "description": "Via the '@GitHub' mention, Copilot brings agentic capabilities directly into Slack: questions about code/GitHub activity, issue triage, bug fixes and validation in a secure cloud sandbox, and opening pull requests with linked conversations. Dedicated code channels bundle tasks, and agent sessions are visible team-wide. Available for Copilot Business/Enterprise; requires admins to enable the cloud agent policy and the GitHub app for Slack. Practical impact: for partners with development teams that use Slack, another channel for embedding Copilot adoption and governance into existing collaboration tools.",
+        "sources": [
+          {"label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-08-21-the-new-github-copilot-experience-in-slack/"}
+        ]
+      },
+      {
+        "title": "Dataverse MCP Server Usable in Microsoft Foundry",
+        "product": "Azure AI Foundry / Dataverse",
+        "date": "2026-08-25",
+        "relevance": "high",
+        "description": "A Dataverse MCP server makes business data from Dynamics 365/Power Platform usable for AI agents in Microsoft Foundry: table queries, record creation, and relationship navigation via a standardized protocol, with authentication via a Microsoft Entra ID app registration. Any MCP-compatible client - a Foundry agent, Copilot Studio agent, or custom application - can automatically discover the available skills after OAuth authorization; the same server works with Copilot Studio as well as with GitHub Copilot and Azure AI Foundry. Practical impact: for customers with an existing Dynamics 365/Power Platform footprint, a way to connect Foundry agents to real business data that, according to the vendor, can be set up in under 30 minutes - a concrete cross-sell argument between the Azure AI and Dynamics/Power Platform practices.",
+        "sources": [
+          {"label": "Microsoft Foundry Blog (Tech Community)", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/consume-dataverse-mcp-server-in-microsoft-foundry-bringing-business-data-to-ai-a/4548218"}
+        ]
+      },
+      {
+        "title": "Copilot Success Planner Available for 'Copilot in 30' Trials",
+        "product": "Microsoft 365 Copilot / Partner Center",
+        "date": "2026-08-24",
+        "relevance": "high",
+        "description": "The free, no-sign-in 'Copilot Success Planner' supports the CSP partner program 'Copilot in 30' (25-user/30-day trial of M365 Copilot Business, GA in CSP New Commerce since August 3, 2026). After briefly capturing industry, priorities, and way of working, the tool generates a personalized 4-week learning plan for each of the 25 trial users (Outlook, Teams/Meetings, Word/Excel/PowerPoint, Agents) as well as a separate sponsor roadmap with setup activities, weekly checkpoints, and a value summary for the conversion conversation. Practical impact: a ready-to-use, free sales enablement tool for CSP partners to guide Copilot trials in a structured way.",
+        "sources": [
+          {"label": "Partner Center Announcements - August 2026", "url": "https://learn.microsoft.com/en-us/partner-center/announcements/2026-august"}
+        ]
+      },
+      {
+        "title": "GitHub Copilot Code Review: Resolution Reasons and Support for Bot PRs",
+        "product": "GitHub Copilot",
+        "date": "2026-08-27",
+        "relevance": "medium",
+        "description": "When closing review comments, users can now select a reason ('Addressed', 'Won't fix', 'Incorrect'). Code Review now also covers pull requests created by bots (incl. the Copilot cloud agent), and the previous limit of 300 files/20,000 lines per PR has been removed. Organizations can centrally enable billing for reviews on bot PRs via a policy, without every participating user needing their own license. Practical impact: relevant for DevOps/platform teams at customers with high PR volumes - reduces licensing and process friction for CI/CD-heavy customers.",
+        "sources": [
+          {"label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-08-27-copilot-code-review-resolution-reasons-and-expanded-capabilities"}
+        ]
+      },
+      {
+        "title": "Grok 4.6 Available in Microsoft Foundry Models",
+        "product": "Azure AI Foundry",
+        "date": "2026-08-26",
+        "relevance": "medium",
+        "description": "xAI's Grok 4.6 is now available in Microsoft Foundry Models, positioned for long-horizon reasoning and complex agentic workflows (500K-token context window according to the xAI documentation). Concrete Azure-specific regional availability and prices should be verified in the Foundry portal before communicating with customers. Practical impact: an additional model choice in Foundry for customers with very long context or multi-step agent requirements.",
+        "sources": [
+          {"label": "Microsoft Foundry Blog (Tech Community)", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/grok-4-6-comes-to-microsoft-foundry-models-built-for-long-horizon-reasoning-and-/4547578"}
+        ]
+      },
+      {
+        "title": "Four Levers for Optimizing Agent Costs in Microsoft Foundry",
+        "product": "Azure AI Foundry",
+        "date": "2026-08-26",
+        "relevance": "medium",
+        "description": "The Azure Blog describes four optimization levers for Foundry agent costs: (1) Model Router routes requests in real time to the appropriate model behind one endpoint, complemented by Priority Processing, Provisioned Throughput Units, and batch deployments (up to 50% lower costs for asynchronous workloads); (2) prompt caching with discounted cache reads (up to 100% discount for provisioned deployments), complemented by semantic caching via the AI Gateway in Azure API Management; (3) Prompt Optimizer and Agent Optimizer for automated improvement of system prompts and agent configurations; (4) observability with cost-per-request tracking and integration with Azure budgets/alerts. Practical impact: concrete, vendor-documented starting points for FinOps consulting on Foundry agent projects beyond the PoC stage.",
+        "sources": [
+          {"label": "Azure Blog", "url": "https://azure.microsoft.com/en-us/blog/the-economics-of-agent-optimization-four-ways-to-lower-the-cost/"}
+        ]
+      },
+      {
+        "title": "New Eligibility Dashboard for CSP Direct Bill Partners - MAICPP Check Now at Tenant Level",
+        "product": "Partner Center / Microsoft AI Cloud Partner Program",
+        "date": "2026-08-27",
+        "relevance": "medium",
+        "description": "As of August 27, 2026, Microsoft is rolling out an Eligibility Dashboard (gradually until mid-September, initially for Direct Bill partners) that shows the status, actions, and deadlines for CSP Direct Bill authorization requirements in one place. Key change: enrollment in the Microsoft AI Cloud Partner Program (MAICPP) and the security requirement will in future be validated at the tenant level instead of the Partner Global Account level - enforcement begins 90 days after the dashboard becomes available. Practical impact: organizations with multiple CSP tenants should check whether each individual tenant is separately MAICPP-compliant, as individual tenants may otherwise lose their Direct Bill eligibility.",
+        "sources": [
+          {"label": "Partner Center Announcements - August 2026", "url": "https://learn.microsoft.com/en-us/partner-center/announcements/2026-august"}
+        ]
+      },
+      {
+        "title": "Microsoft 365 Roadmap Becomes the 'AI at Work Roadmap'",
+        "product": "Microsoft 365 / Copilot Roadmap",
+        "date": "2026-08-25",
+        "relevance": "medium",
+        "description": "Microsoft has renamed the Microsoft 365 Roadmap to the 'AI at Work Roadmap' and, from September 2026, will also publish Dynamics 365, Power Platform, and Dataverse content there. Instead of the previous semi-annual release wave logic, new capabilities are to be published continuously as soon as they are finally committed; existing entries dated June 1, 2026 or later will be migrated by November 15, 2026. Practical impact: partners who maintain customer roadmaps as a consulting service should adapt their reporting processes to the new name and the continuous publication pattern.",
+        "sources": [
+          {"label": "Microsoft Dynamics 365 Blog", "url": "https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/08/25/one-always-on-roadmap-dynamics-365-power-platform-and-dataverse-join-the-ai-at-work-roadmap/"}
+        ]
+      },
+      {
+        "title": "Customize Tab in the GitHub Copilot App Now GA",
+        "product": "GitHub Copilot",
+        "date": "2026-08-25",
+        "relevance": "low",
+        "description": "The new 'Customize' tab in the GitHub Copilot app is generally available and bundles customization options for MCP servers, plugins, skills, and canvases in one place, including category filtering, trending MCP servers, and featured canvases for delegating Azure DevOps backlog work. Practical impact: makes it easier for partners to onboard new customers to tailored Copilot extensions.",
+        "sources": [
+          {"label": "GitHub Changelog", "url": "https://github.blog/changelog/2026-08-25-github-copilot-app-customize-tab-is-generally-available"}
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Enterprise integrations (Salesforce x Claude, Perplexity Portable Computer), memory updates for Claude Cowork, and several significant funding rounds shaped this week's product landscape.",
+    "items": [
+      {
+        "name": "Salesforce in Claude ('Claudeforce')",
+        "date": "2026-08-26",
+        "relevance": "high",
+        "description": "Salesforce and Anthropic introduced 'Salesforce in Claude': a plugin for the Claude Cowork platform with 37 prebuilt sales skills (including meeting preparation, deal health reviews, pipeline analyses). Sales reps access and update CRM data live without opening Salesforce itself. The solution adopts existing Salesforce permissions, requires only a one-time admin setup, and generates AI-generated dashboards and daily briefings. Initially available to selected pilot customers, with an open beta planned for September 2026; billing through two separate contracts (Anthropic for inference, Salesforce for API usage). Relevant for consulting firms as a blueprint for agentic CRM integrations at customers.",
+        "sources": [
+          {"label": "VentureBeat", "url": "https://venturebeat.com/orchestration/salesforce-just-put-its-entire-crm-inside-claude-and-says-youll-never-need-its-app-again"}
+        ]
+      },
+      {
+        "name": "Perplexity Portable Computer (with Nvidia)",
+        "date": "2026-08-25",
+        "relevance": "high",
+        "description": "Together with Nvidia, Perplexity introduced 'Portable Computer', a fully locally running AI agent with no token costs. Agent, models, and tools run entirely on your own hardware, with optional cloud fallback for more complex tasks. Supported are Nvidia's DGX Spark platform and Linux machines with RTX GPUs with 24 GB of VRAM or more; the available models are Qwen 3.8 27B and PPLX 27B. Features: connectors to Google Drive, Gmail, GitHub, OS-level sandboxing, self-verification hooks, and a PII classifier before anything is sent to the cloud. The Linux version is available now to Pro, Max, Enterprise Pro, and Enterprise Max subscribers; Windows support follows in September 2026.",
+        "sources": [
+          {"label": "VentureBeat", "url": "https://venturebeat.com/infrastructure/perplexity-partners-with-nvidia-to-launch-portable-computer-a-fully-local-ai-agent-with-zero-token-costs"}
+        ]
+      },
+      {
+        "name": "Claude Cowork Gets Cross-Device Memory",
+        "date": "2026-08-25",
+        "relevance": "medium",
+        "description": "Anthropic has merged the memory systems of Claude Chat and Claude Cowork. Claude now saves topics continuously during a conversation and quickly syncs them between Chat and Cowork, so users do not have to repeat context. Users can view, edit, or delete stored information; sensitive data (health, ethnicity, religion, politics, gender identity) is not stored by default. Enabled by default for Free, Pro, and Max plans on web, desktop, and mobile.",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/08/25/claude-cowork-finally-remembers-what-you-told-the-app-in-chat/"}
+        ]
+      },
+      {
+        "name": "Google AI Mode: Flight Price Tracking and Hotel Booking",
+        "date": "2026-08-27",
+        "relevance": "medium",
+        "description": "Google has extended AI Mode with travel features: flight price tracking across more than 300 airlines/travel portals in over 180 countries with email notifications on price changes, as well as conversational hotel search and booking via 'Continue on Google' with partners such as Booking.com, Expedia, Hilton, or Marriott, paid via Google Pay. The rollout of hotel booking starts in the US in English.",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/08/27/googles-ai-mode-can-now-track-flight-prices-help-book-hotels-and-more/"}
+        ]
+      },
+      {
+        "name": "Instinct: $350 Million in Funding for a Personal AI Assistant",
+        "date": "2026-08-26",
+        "relevance": "medium",
+        "description": "According to Wall Street Journal reports, the startup Instinct has closed a $250 million Series B round, bringing total funding to $350 million and the valuation to $2.5 billion (led by Index Ventures and Benchmark). Instinct is an AI assistant that connects to apps and devices and can be reached by text or phone call; founder/CEO is 23-year-old Noah Shinn, and the company is still in private beta. Criticism already centers on far-reaching app permissions and potentially invasive terms of use.",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/08/26/viral-ai-startup-instinct-has-raised-350-million-at-a-2-5-billion-valuation/"}
+        ]
+      },
+      {
+        "name": "Stability AI Secures $76 Million from Music and Media Companies",
+        "date": "2026-08-25",
+        "relevance": "medium",
+        "description": "Stability AI has closed a $76 million Series B (bringing total funding to $232 million), with Universal Music Group, Sony Music Group, Warner Music Group, Electronic Arts, AMD Ventures, and Pacific Alliance Ventures as investors. The capital is to go into expanding the creative production suite (music, video, image generation) and the professional services business. The company recently largely prevailed in a copyright dispute with Getty Images in the United Kingdom.",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/08/25/stability-ai-maker-of-image-generator-stable-diffusion-raises-76-million-in-fresh-funding/"}
+        ]
+      },
+      {
+        "name": "Nvidia Reportedly Close to Acquiring Hugging Face (~$12.9 Billion)",
+        "date": "2026-08-26",
+        "relevance": "medium",
+        "description": "According to reports by The Information and Business Insider, Nvidia is close to acquiring the open-source AI platform Hugging Face for around $12.9 billion - a significant jump from the last valuation of $4.5 billion (2023) and a previously rejected offer of $500 million. No signed agreement existed at the time of reporting. Hugging Face CEO Clem Delangue said the company is 'close to profitability' with annual revenue of around $150 million. Since these are unconfirmed reports, caution is advised in assessing them.",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/08/26/nvidia-closes-in-on-hugging-face-acquisition/"}
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "Anthropic shaped the week with a research preview for physical lab agents and a $45 billion compute deal, while Nvidia reported a record quarter and new research on visual AGI and AI-accelerated scientific progress appeared.",
+    "items": [
+      {
+        "title": "Anthropic Launches Model Hardware Standard for Physical AI Agents",
+        "description": "Anthropic published a research preview of the 'Model Hardware Standard' (MHS), an open specification that enables Claude to control physical lab equipment such as microscopes, liquid handlers, and robotic arms safely and in parallel. Integrating a device, which previously required weeks to months of specialized development, is to be shortened to hours to minutes thanks to standardized read/write primitives. Test partners include Genentech (automated BCA protein assays), the University of Washington, Carnegie Mellon University (integration in 8 hours instead of weeks, R² > 0.98), HHMI Janelia Research Campus, and QuEra Computing (laser stabilization for quantum computers: success rate improved from 58% to 99.3%, recovery time reduced from 150 to 6 seconds). Anthropic plans to open-source MHS after building safety evaluations with the launch partners.",
+        "sources": [
+          {"label": "Anthropic - Model Hardware Standard Research Preview", "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview"},
+          {"label": "CNBC", "url": "https://www.cnbc.com/2026/08/27/anthropic-pushes-into-physical-world-with-new-standard-to-help-ai-agents-operate-machines.html"}
+        ]
+      },
+      {
+        "title": "Anthropic Closes $45 Billion Compute Deal with Nscale",
+        "description": "According to consistent reports, Anthropic has signed a six-year contract worth around $45 billion for computing capacity at Nscale's flagship data center in West Virginia. The deal covers around 460 megawatts of capacity and is based on Nvidia's upcoming Vera Rubin chip generation; the facility is due to go into operation at the end of 2027. The deal joins a series of infrastructure agreements Anthropic has closed in 2026 (including with AMD, SpaceX, Google, Broadcom, Microsoft, and Volta), ahead of an IPO expected in October at a valuation of over $2 trillion. Neither Anthropic nor Nscale has officially confirmed the deal.",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/08/26/anthropic-continues-compute-gobbling-streak-in-45-billion-deal-with-nscale/"},
+          {"label": "CNBC", "url": "https://www.cnbc.com/2026/08/26/anthropic-and-nscale-strike-45-billion-cloud-deal-sources-say.html"}
+        ]
+      },
+      {
+        "title": "Nvidia Reports Record Quarter - AI Demand at an 'Inflection Point', Says Huang",
+        "description": "Nvidia published its financial results for Q2 of fiscal 2027: revenue rose to a record $96.2 billion (+106% year over year, +18% quarter over quarter). Data center revenue reached $89.0 billion (+117% year over year), driven by the ramp-up of the Blackwell Ultra infrastructure. For Q3, Nvidia expects revenue of $108 billion (±2%) - not including China data center revenue. CEO Jensen Huang said AI has reached its 'inflection point' and pointed to a broader ecosystem of frontier labs compared with the previous year.",
+        "sources": [
+          {"label": "NVIDIA Newsroom - Q2 FY2027 Financial Results", "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027"}
+        ]
+      },
+      {
+        "title": "Research Paper 'Visual General Intelligence' Outlines a Vision-Based Path to AGI",
+        "description": "The white paper 'Visual General Intelligence: A White Paper' by 21 researchers from Google DeepMind, Stanford, and Oxford, among others, appeared on arXiv (2608.25924). The paper defines 'Visual General Intelligence' (VGI) as the ability to acquire usable world knowledge directly from visual experience (images, videos, geometry) and to use it for prediction, imagination, and action - as a possible alternative path to AGI alongside language-based approaches. The authors propose principles for computer vision in the 'AGI era', including on optimal input modalities, evaluation benchmarks, and the integration of visual and linguistic intelligence.",
+        "sources": [
+          {"label": "arXiv 2608.25924", "url": "https://arxiv.org/abs/2608.25924"}
+        ]
+      },
+      {
+        "title": "Import AI #470: AI-Driven Progress in Science and New Training Methods",
+        "description": "Issue 'Import AI 470' of Jack Clark's newsletter summarizes current research: a METR analysis finds a clear but uneven acceleration through LLMs in cybersecurity, mathematics, and algorithms - strongest for cyber vulnerabilities, moderate in mathematics (including the solution of the Jacobian conjecture with AI support). 'SPADE' (nine institutions) has language models alternately design and solve training environments, with +8.1 points for Qwen3-30B in game environments. 'Hawkeye' (Harvard, Stanford, Together AI, Caltech) enables AI agents to write optimized GPU kernels with up to 1.89x speedup over standard implementations.",
+        "sources": [
+          {"label": "Import AI 470 (jack-clark.net)", "url": "https://jack-clark.net/2026/08/24/"}
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Among the AI providers, the week was dominated by preparations for the Anthropic IPO, another leadership change at OpenAI, several product shutdowns, and multi-billion infrastructure financings.",
+    "items": [
+      {
+        "company": "OpenAI",
+        "description": "Chris Malone, head of the data center division, left OpenAI around August 25, 2026 as part of a reorganization of the infrastructure organization - already the fourth senior executive (after the COO, CRO, and head of product) to leave the company ahead of the IPO planned for 2027.",
+        "sources": [
+          {"label": "TechCrunch", "url": "https://techcrunch.com/2026/08/25/openai-loses-a-top-data-center-exec-as-stream-of-high-profile-departures-continues/"}
+        ]
+      },
+      {
+        "company": "OpenAI",
+        "description": "On August 26, 2026, OpenAI permanently shut down the Assistants API; calls to /v1/assistants and /v1/threads have since returned an error without a grace period, and there is no automatic migration tool to the new Responses/Conversations API.",
+        "sources": [
+          {"label": "OpenAI Developer Docs - Deprecations", "url": "https://developers.openai.com/api/docs/deprecations"}
+        ]
+      },
+      {
+        "company": "Amazon",
+        "description": "Amazon announced on August 26, 2026 that it will discontinue the crowdworking platform Mechanical Turk after 21 years as of September 30, 2026, as AI models now handle many labeling and classification tasks previously done by humans.",
+        "sources": [
+          {"label": "Tech Startups", "url": "https://techstartups.com/2026/08/26/amazon-is-shutting-down-mechanical-turk-after-21-years-as-ai-reshapes-crowdsourced-work/"}
+        ]
+      },
+      {
+        "company": "Broadcom / Anthropic",
+        "description": "Since August 21, 2026, Broadcom has been negotiating with lenders such as Apollo and Blackstone on over $60 billion in debt financing to fund custom AI chips for Anthropic, which are to be provided under a leasing model instead of direct purchase.",
+        "sources": [
+          {"label": "Dealroom", "url": "https://dealroom.co/news/146284-broadcom-seeks-over-60b-in-debt-to-bankroll-ai-chips-for-anthropic/"}
+        ]
+      },
+      {
+        "company": "Anthropic",
+        "description": "According to a report of August 26, 2026, Anthropic is pitching IPO investors a total addressable market of over $30 trillion and an annualized revenue run rate of $65 billion (as of the end of July) to justify a valuation of around $2 trillion.",
+        "sources": [
+          {"label": "Fortune", "url": "https://fortune.com/2026/08/26/anthropic-wants-investors-to-believe-its-market-is-worth-30-trillion-nearly-40-of-the-entire-us-stock-market/"}
+        ]
+      },
+      {
+        "company": "Moonshot AI",
+        "description": "As became known on August 26, 2026, the Chinese company Moonshot AI is negotiating revenue shares of up to 30% with Microsoft, Amazon, and Google so that its Kimi K3 model can be hosted on Azure, AWS, and Google Cloud - the first major revenue-share deal between a Chinese AI provider and a US cloud giant.",
+        "sources": [
+          {"label": "Yahoo Finance (Reuters)", "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-chinas-moonshot-talks-microsoft-075340033.html"}
+        ]
+      }
+    ]
+  }
+}

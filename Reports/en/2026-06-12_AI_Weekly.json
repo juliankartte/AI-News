@@ -1,0 +1,223 @@
+{
+  "date": "2026-06-12",
+  "period": "2026-06-06/2026-06-12",
+  "executive_summary": {
+    "intro": "A week of far-reaching developments: Microsoft Build 2026 dominated with seven new MAI models and the Foundry platform, while Anthropic set new standards with Claude Fable 5.",
+    "highlights": [
+      "Microsoft Build 2026: 7 MAI models, Agent Framework 1.0 GA and Microsoft Foundry as a unified agent platform.",
+      "Claude Fable 5: Public release of Anthropic's Mythos model; valuation close to one trillion dollars.",
+      "Apple WWDC 2026: New Siri powered by Google Gemini, iOS/macOS 27 with next-gen Apple Intelligence.",
+      "MCP Release Candidate: Stateless protocol, MCP Apps and Tasks extension; final spec on July 28.",
+      "EU AI Act: Compliance deadline August 2, 2026 — core requirements take effect."
+    ]
+  },
+  "models": {
+    "summary": "Microsoft dominated with seven new MAI models at Build 2026, including the reasoning flagship MAI-Thinking-1 and its first in-house coding model MAI-Code-1-Flash.",
+    "items": [
+      {
+        "name": "MAI-Thinking-1",
+        "provider": "Microsoft",
+        "type": "LLM Reasoning",
+        "context": "256K tokens",
+        "highlight": "35B-parameter reasoning model; beats Sonnet 4.6 in blind tests, matches Opus 4.6 on SWE-Bench Pro",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "microsoft.ai",
+            "url": "https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/"
+          }
+        ]
+      },
+      {
+        "name": "MAI-Code-1-Flash",
+        "provider": "Microsoft",
+        "type": "Code LLM",
+        "highlight": "First in-house Microsoft coding model, generates apps from natural-language descriptions",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/06/02/microsoft-unveils-new-ai-models-lessen-reliance-on-openai-lower-costs.html"
+          }
+        ]
+      },
+      {
+        "name": "Claude Fable 5",
+        "provider": "Anthropic",
+        "type": "LLM / Creative",
+        "highlight": "Public release of the Mythos model; long-form fiction, game gen, code",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/06/09/anthropic-mythos-claude-fable-5.html"
+          }
+        ]
+      },
+      {
+        "name": "Gemini 3.5 Flash",
+        "provider": "Google",
+        "type": "LLM",
+        "highlight": "GA since May 19; $1.50/$9.00 per million tokens; default in the Gemini app",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "wavespeed.ai",
+            "url": "https://wavespeed.ai/blog/posts/june-2026-ai-launch-wave/"
+          }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "Microsoft Agent Framework 1.0 GA and the MCP Release Candidate are the central framework news — both directly relevant to agent architectures at Microsoft partners.",
+    "items": [
+      {
+        "name": "Microsoft Agent Framework 1.0 GA",
+        "release": "1.0 GA + Build extensions",
+        "date": "2026-06-02",
+        "relevance": "high",
+        "description": "Unified successor to AutoGen and Semantic Kernel. Build 2026 introduced Agent Harness, Hosted Agents in Foundry Agent Service and framework-agnostic observability. Both Python and .NET are supported.",
+        "sources": [
+          {
+            "label": "Microsoft Agent Framework Blog",
+            "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-at-build-2026/"
+          },
+          {
+            "label": "Foundry Hosted Agents",
+            "url": "https://devblogs.microsoft.com/foundry/agent-service-build2026/"
+          }
+        ]
+      },
+      {
+        "name": "MCP Specification Release Candidate",
+        "date": "2026-07-28",
+        "relevance": "high",
+        "description": "Stateless protocol, MCP Apps (servers deliver interactive HTML UIs), Tasks extension (asynchronous tasks). More than 200 server implementations. Final spec on July 28.",
+        "sources": [
+          {
+            "label": "MCP RC Blog",
+            "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/"
+          }
+        ]
+      },
+      {
+        "name": "GitHub Copilot: AI Credits billing",
+        "date": "2026-06-01",
+        "relevance": "high",
+        "description": "Switch from request-based to usage-based AI Credits. The Pro subscription ($10/month) includes 1,500 credits/month. A new $100/month Max tier for heavy users.",
+        "sources": [
+          {
+            "label": "WeavAI Blog",
+            "url": "https://weavai.app/blog/en/2026/05/30/2026-github-copilot-vs-cursor-ai-assistant-vs-ai-ide/"
+          }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "JetBrains Mellum2 is the standout open-source release of the week — a 12B MoE coding model directly on Hugging Face.",
+    "items": [
+      {
+        "name": "Mellum2",
+        "languageType": "LLM (MoE)",
+        "date": "2026-06-12",
+        "relevance": "low",
+        "description": "12B mixture-of-experts coding model from JetBrains, available directly on Hugging Face.",
+        "sources": [
+          {
+            "label": "Hugging Face Blog",
+            "url": "https://huggingface.co/blog"
+          }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft Build 2026 brought a flood of Azure AI news: Microsoft Foundry as the central agent platform and new MAI models in Azure AI Foundry.",
+    "items": [
+      {
+        "title": "Microsoft Foundry — a unified agent platform",
+        "product": "Azure AI Foundry",
+        "date": "2026-06-02",
+        "relevance": "high",
+        "description": "Microsoft Foundry centralizes Model Catalog, Agent Service and observability under one roof. For Microsoft partners, this is the go-to platform for agent architectures.",
+        "sources": [
+          {
+            "label": "Microsoft Build Blog",
+            "url": "https://devblogs.microsoft.com/foundry/agent-service-build2026/"
+          }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Apple WWDC 2026 was the dominant consumer AI event of the week, with the new Siri (powered by Google Gemini), alongside the rebranding of Windsurf to Devin Desktop.",
+    "items": [
+      {
+        "name": "Apple Intelligence Next Gen / WWDC 2026",
+        "date": "2026-06-09",
+        "relevance": "medium",
+        "description": "New Siri with Google Gemini integration, iOS/macOS 27. Implications for mobile AI integration projects.",
+        "sources": [
+          {
+            "label": "WWDC 2026",
+            "url": "https://developer.apple.com/wwdc26/"
+          }
+        ]
+      },
+      {
+        "name": "Windsurf → Devin Desktop",
+        "date": "2026-06-02",
+        "relevance": "medium",
+        "description": "Windsurf has been renamed to Devin Desktop. Agent Command Center as the default interface, supports the open Agent Client Protocol.",
+        "sources": [
+          {
+            "label": "Lushbinary",
+            "url": "https://lushbinary.com/blog/ai-coding-agents-comparison-cursor-windsurf-claude-copilot-kiro-2026/"
+          }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "The EU AI Act moves into the foreground with the compliance deadline in August, while Anthropic makes headlines with a record valuation.",
+    "items": [
+      {
+        "title": "EU AI Act — August 2026 compliance deadline",
+        "description": "The core requirements take effect on August 2, 2026; Digital Omnibus amendments were provisionally agreed.",
+        "sources": [
+          {
+            "label": "EU AI Act",
+            "url": "https://artificialintelligenceact.eu/"
+          }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Anthropic's valuation jump and IPO signals, as well as Qwen3.7-Max as a challenger to Google, are the most important business news of the week.",
+    "items": [
+      {
+        "company": "Anthropic",
+        "description": "Anthropic overtakes OpenAI with a valuation of $965 billion and confidentially signaled IPO intentions.",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/06/09/anthropic-mythos-claude-fable-5.html"
+          }
+        ]
+      },
+      {
+        "company": "Alibaba / Qwen3.7-Max",
+        "description": "Challenges Google's position in 3rd place; remarkably competitive according to DeepLearning.AI.",
+        "sources": [
+          {
+            "label": "The Batch",
+            "url": "https://www.deeplearning.ai/the-batch/"
+          }
+        ]
+      }
+    ]
+  }
+}

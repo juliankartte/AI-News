@@ -1,0 +1,667 @@
+{
+  "date": "2026-12-04",
+  "period": "2026-11-27/2026-12-04",
+  "executive_summary": {
+    "intro": "The week of November 27 to December 4, 2026 was dominated by AWS re:Invent and the aftermath of Microsoft Ignite, flanked by a notable change of course on safety at Anthropic and the start of new EU AI Act obligations.",
+    "highlights": [
+      "AWS AI Factories: Unveiled at the re:Invent conference, they let Claude and OpenAI models run on-premises for the first time, and Amazon released Ergo, its first own open frontier model.",
+      "Anthropic is postponing the pretraining of its next model by six weeks and calling for legal guardrails for frontier AI – while quantum algorithms co-discovered by Claude theoretically weaken the post-quantum standards ML-KEM/ML-DSA.",
+      "Google introduces Gemini 4 Live, a significantly faster and cheaper real-time voice model that clearly undercuts ElevenLabs and OpenAI's voice models on price.",
+      "Microsoft Ignite follow-up: GitHub Copilot gets 17 new MCP connectors (including Azure DevOps) as well as new code review security scans, and the Agent Optimizer in Microsoft Foundry reaches GA.",
+      "On December 2, new labeling obligations for AI-generated content and bans on certain deepfake systems took effect under the EU AI Act."
+    ]
+  },
+  "models": {
+    "summary": "The week brought several new frontier and specialized models at once: Google drastically sped up its real-time voice AI with Gemini 4 Live, Amazon and MiniMax released new (partly open) frontier models, and Ai2 and Mistral followed up with strong open multimodal models.",
+    "items": [
+      {
+        "name": "Gemini 4 Live & Gemini 4 Live Translate",
+        "provider": "Google DeepMind / Google",
+        "type": "Multimodal real-time voice model",
+        "context": "Audio-first, with video input and proactive screen/camera analysis",
+        "highlight": "Released on December 2, 2026: Gemini 4 Live cuts the time to first audio response by more than 3x compared with Gemini 3.8 Live to around 0.39 seconds and reaches a Tau-Voice-v2 score of 79.6% at high thinking level (vs. 65.1% for Gemini 3.8 Live). Also new are \"Proactive Video\", in which the model watches a live camera or screen feed and reacts on its own initiative, and more than 2,000 voices. Gemini 4 Live Translate covers more than 70 languages and lowers startup time to under 2 seconds. Gemini 4 Live is priced at $3 per million input and $12 per million output tokens (approx. $0.023/minute) – reportedly around 3.5x cheaper than ElevenLabs and 2.9x to 4.8x cheaper than OpenAI's flagship voice models. Available in the Gemini app, Search Live, Antigravity and as a developer preview in Google AI Studio; every audio stream carries a SynthID watermark.",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Google Blog: Gemini 4 Live & Gemini 4 Live Translate",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+          },
+          {
+            "label": "VentureBeat",
+            "url": "https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x"
+          }
+        ]
+      },
+      {
+        "name": "Ergo",
+        "provider": "Amazon",
+        "type": "Open frontier model (mixture-of-experts, coding-focused)",
+        "context": "1.1 trillion parameters (MoE)",
+        "highlight": "Unveiled at AWS re:Invent (December 1, 2026): Amazon's first in-house open model, aimed at long-running agentic coding tasks. The weights are available on Hugging Face under the free \"Amazon Ergo Open-weights License\" (commercial use and redistribution permitted), with serving via SGLang and vLLM. In parallel, Amazon introduced the new Trainium3SR accelerator, which speeds up Ergo to as much as 2,200 tokens/second per chip in Preview Turbo mode. According to Amazon's own – so far not independently verified – benchmarks, Ergo leads all US open models on all seven coding benchmarks tested. Via Amazon Bedrock, Ergo costs $1 per million input and $3 per million output tokens.",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+          },
+          {
+            "label": "GeekWire",
+            "url": "https://geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system"
+          }
+        ]
+      },
+      {
+        "name": "Molmo 3",
+        "provider": "Ai2 (Allen Institute for AI)",
+        "type": "Open vision-language model",
+        "context": "4B and 8B parameters, open weights, data and code",
+        "highlight": "Released on December 3, 2026 as the final part of Ai2's \"Beyond the Model\" package. Molmo 3 adds spatial and embodied reasoning (3D grounding, depth estimation, multi-view point localization) and outperforms closed models on several benchmarks: Depth-Eval 83.0 (8B) vs. 62.0 for Gemini 4 Argon; 3D-MVP-Eval 66.6 vs. 12.3 for GPT-6 Astra. In segmentation it trails Gemini 4 Argon and SAM 3, but leads among open VLMs.",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Hugging Face Blog: Molmo 3",
+            "url": "https://huggingface.co/blog/allenai/molmo3"
+          }
+        ]
+      },
+      {
+        "name": "Mistral Multimodal Embed (Clipstral)",
+        "provider": "Mistral AI",
+        "type": "Open multimodal embedding model",
+        "context": "1.24B parameters (vision 409M, video 50M, text 783M), Apache 2.0",
+        "highlight": "Released on November 30, 2026: an open embedding model for images, video (16-frame clips) and multilingual text in a shared 1024-dimensional space. Compared across 37 tasks with 14 open encoders, Clipstral leads in image retrieval (80.2% mean R@1 vs. 77.5% for Qwen3-VL-Emb-2B) and video retrieval (64.0% vs. 61.9%). Runs on a single H100/H200 GPU and is available via Hugging Face including a technical report.",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Mistral AI: Introducing Mistral Multimodal Embed",
+            "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+          }
+        ]
+      },
+      {
+        "name": "MiniMax M4",
+        "provider": "MiniMax",
+        "type": "Natively multimodal frontier model (mixture-of-experts)",
+        "context": "2.74 trillion total / 66B active parameters per token, 1 million token context",
+        "highlight": "Introduced on December 3, 2026, optimized for non-NVIDIA chips (Huawei Ascend 950DT: 1,589 tokens/s per chip). At its core is \"MiniMax Sparse Attention 2\" (MSA2), which reduces the KV cache by 4x and speeds up FP8 decoding by 8x. According to the technical report, M4 leads among open models on 27 of 30 internal benchmarks (e.g. Frontier Finance: 64.1 vs. Claude Opus 5.5 at 57.2). The API is already available ($0.80 per million input, $3.10 per million output tokens), and open weights are to follow \"shortly\".",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "VentureBeat",
+            "url": "https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come"
+          },
+          {
+            "label": "MiniMax GitHub (Technical Report)",
+            "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+          }
+        ]
+      },
+      {
+        "name": "GLM-5.4 available on Mistral Cloud",
+        "provider": "Z.ai (model) / Mistral AI (platform)",
+        "type": "Agentic coding LLM / cloud availability",
+        "context": "Up to 1 million tokens of input context, 128K output tokens",
+        "highlight": "Mistral made GLM-5.4 available on Mistral Cloud \"day zero\" on December 2, 2026 (EU endpoints, zero data retention). GLM-5.4 uses a \"Loop Transformer\" architecture in which 28 layers of the GLM-5 base model are traversed twice to increase reasoning depth without additional parameters. Pricing: $1.4 per million input tokens, $0.14 cached, $4.4 output – identical to GLM-5.3. What is new this week is the availability at Mistral; the base model itself already appeared on November 23 at Z.ai.",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "Mistral AI: GLM-5.4 is now available on Mistral Cloud",
+            "url": "https://mistral.ai/news/glm-5-4/"
+          }
+        ]
+      },
+      {
+        "name": "IBM Granite Docling V2",
+        "provider": "IBM",
+        "type": "Compact open vision-language models for document conversion",
+        "context": "2B and 500M variants, Apache 2.0",
+        "highlight": "Released on November 30, 2026: two compact VLMs convert entire document pages into structured DocLang in a single step (an open format from IBM, NVIDIA, Red Hat, ABBYY and HumanSignal under LF AI & Data), including layout, reading order and targeted extraction of individual elements. According to IBM, the larger model achieves the highest accuracy across ten benchmarks, while the smaller one processes 18.49 pages/second on an H100 – relevant for RAG and document pipelines in consulting projects.",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "Hugging Face Blog: Granite Docling V2",
+            "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+          }
+        ]
+      },
+      {
+        "name": "VisionPsy2",
+        "provider": "QVAC",
+        "type": "Open on-device vision-language model",
+        "context": "850M and 490M parameters, Apache 2.0, GGUF quantization",
+        "highlight": "Released on December 3, 2026: two VLMs for edge devices based on Qwen3.5-0.8B, created by pruning and distilling Qwen3.5-2B. The 850M model averages 69.30 points across 26 benchmarks, slightly outperforming the uncompressed Qwen3.5-2B (69.25). On a Galaxy S26+ it answers image questions in under 4 seconds with approx. 1.2 GB of RAM required.",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "Hugging Face Blog: VisionPsy2",
+            "url": "https://huggingface.co/blog/qvac/visionpsy2-blog"
+          }
+        ]
+      },
+      {
+        "name": "EVA-Bench Multilingual",
+        "provider": "ServiceNow AI",
+        "type": "Benchmark for voice agents",
+        "context": "213 scenarios in 9 languages, 6 voice agent systems tested",
+        "highlight": "Released on December 2, 2026: the extension of EVA-Bench to 9 languages shows that all tested voice agents (including Grok Voice 3.0, Gemini 3.8 Live, GPT Realtime 2.1, Cartesia, ElevenAgents) perform worse in non-English: on average 17 points lower task accuracy and 11 points lower conversation quality. Japanese and Korean are the weakest (−35 and −26 points), German the most robust (−6). Cartesia drops from 0.86 (English) to 0.32 (Japanese).",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "Hugging Face Blog: EVA-Bench Goes Multilingual",
+            "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+          }
+        ]
+      },
+      {
+        "name": "Mistral Crash Dynamics",
+        "provider": "Mistral AI",
+        "type": "Physics foundation model (not an LLM application)",
+        "context": "Model sizes S (29M), M (358M), L (1.5B); preview, weights planned from January 2027",
+        "highlight": "Introduced on December 3, 2026 as the first model of the new \"Forged\" series: a model trained on approx. 40,000 crash simulations that predicts vehicle collisions in seconds instead of hours-long FEA simulation. The 1.5B model beats eight specialized individual models by 2.7–4.8% and needs only 44 instead of 108 simulations for fine-tuning on new vehicle types.",
+        "relevance": "low",
+        "sources": [
+          {
+            "label": "Mistral AI: Introducing Mistral Crash Dynamics",
+            "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+          }
+        ]
+      },
+      {
+        "name": "CellGemma",
+        "provider": "Google DeepMind",
+        "type": "Open scientific foundation model (biology)",
+        "context": "Based on Gemma 4 E4B, Apache 2.0, trained on 564 million cell states",
+        "highlight": "Released on December 1, 2026: a model around six times smaller than last year's 27B model that runs on a single workstation GPU and predicts cellular responses to drugs, cytokines and CRISPR perturbations. The only tested model to beat the plain population average in all 32 benchmark evaluations – relevant more to life science than to classic LLM use cases.",
+        "relevance": "low",
+        "sources": [
+          {
+            "label": "Google Blog: CellGemma",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+          }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "CrewAI shipped two releases at once with persistent tool calls and human approval gates, while Anthropic expanded its platform with Managed Agents on Amazon Bedrock and a Terraform provider; this week's GitHub Copilot news is grouped in the Azure section because of its relevance to Microsoft partners.",
+    "items": [
+      {
+        "name": "CrewAI v1.15.48 / v1.15.49: persistent tool calls, approval gate and signed MCP requests",
+        "release": "v1.15.48, v1.15.49",
+        "date": "2026-12-02 to 2026-12-03",
+        "relevance": "high",
+        "description": "CrewAI published two releases within a few days. v1.15.48 introduces several agent features: tool calls and their results are preserved across multiple conversation rounds; a conversation turn can be paused to obtain human approval before certain tools are executed; load_skill can now read a skill's reference files; every MCP HTTP request can be signed via an httpx.Auth object. In addition, a security vulnerability in the semver dependency (GHSA-3qgw-g8j9-rcg4) was closed. v1.15.49 follows with bug fixes, including correct parsing of BOM-prefixed XML responses in the RAG module.",
+        "sources": [
+          {
+            "label": "CrewAI Changelog (official docs)",
+            "url": "https://docs.crewai.com/en/changelog"
+          }
+        ]
+      },
+      {
+        "name": "Anthropic: Claude Managed Agents now in beta on Amazon Bedrock",
+        "date": "2026-12-01",
+        "relevance": "high",
+        "description": "Anthropic has launched Claude Managed Agents as a beta offering on Amazon Bedrock. AWS operates the service, handles billing of usage volume, and access is controlled via AWS IAM. Relevant for Microsoft partners with multi-cloud customers, as it represents another managed hosting option for Claude agents alongside Anthropic's own platform.",
+        "sources": [
+          {
+            "label": "Anthropic Claude Platform Release Notes (API)",
+            "url": "https://platform.claude.com/docs/en/release-notes/api"
+          }
+        ]
+      },
+      {
+        "name": "GitHub Copilot for JetBrains: Automation (preview) and GA of the JetBrains MCP server",
+        "date": "2026-11-30",
+        "relevance": "medium",
+        "description": "GitHub Copilot's JetBrains plugin gets \"Automation\" (preview): scheduled, recurring tasks can now be set up directly. In addition, Microsoft Foundry and Azure OpenAI models can be configured and a thinking effort level selected. The previously experimental integration of the built-in JetBrains MCP server is now generally available (GA) for JetBrains IDEs from version 2026.1; at the same time, support for JetBrains 2025.2 ends.",
+        "sources": [
+          {
+            "label": "GitHub Changelog: Automation and more in GitHub Copilot for JetBrains",
+            "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/"
+          }
+        ]
+      },
+      {
+        "name": "Anthropic: Terraform provider for Claude Platform resources (beta)",
+        "date": "2026-12-03",
+        "relevance": "medium",
+        "description": "Anthropic is releasing a Terraform provider (beta, registry source anthropics/anthropic) that lets you manage organization resources (workspaces, service accounts, workload identity federation) as well as Claude Managed Agents resources (agents, environments, vaults, skills) as code. Directly relevant for IT consultancies with an IaC practice for automated provisioning of Claude deployments at customers.",
+        "sources": [
+          {
+            "label": "Anthropic Claude Platform Release Notes (API)",
+            "url": "https://platform.claude.com/docs/en/release-notes/api"
+          }
+        ]
+      },
+      {
+        "name": "Anthropic: Claude Sonnet 4.5 retired, fast mode for Opus 4.8 removed",
+        "date": "2026-11-30",
+        "relevance": "medium",
+        "description": "Requests to claude-sonnet-4-5 via the Claude API now return an error; the recommended successor is Claude Sonnet 5.5. In addition, requests to claude-opus-4-8 with speed: \"fast\" also return an error – anyone who wants to keep using fast mode must migrate to Claude Opus 5.5. For consultancies with Claude integrations in production, this means concrete migration effort still within this quarter.",
+        "sources": [
+          {
+            "label": "Anthropic Claude Platform Release Notes (API)",
+            "url": "https://platform.claude.com/docs/en/release-notes/api"
+          }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "Away from the big headlines, the GitHub Trending scene produced several small, technically notable open-source projects around inference optimization, low-cost RL training, LLM security and agent infrastructure.",
+    "items": [
+      {
+        "name": "BasinKV (zellige-ai/basinkv)",
+        "languageType": "C++/Python (inference backend for llama.cpp, SGLang, vLLM V1)",
+        "stars": "177",
+        "date": "Repo created between November 27 and December 4, 2026",
+        "relevance": "high",
+        "description": "Sparse KV cache offloading to host RAM/NVMe for llama.cpp, SGLang and vLLM V1 without retraining or new weights. An open implementation of the OasisKV lookahead architecture (arXiv 2608.08097). According to the README benchmarks: 2.29x throughput on Qwen3-8B Q4_K_M with 128K context on an A100 and 1.49x on Qwen3.6-35B-A3B with 256K context, with lower VRAM consumption at the same time. License: Apache-2.0.",
+        "sources": [
+          {
+            "label": "GitHub repo zellige-ai/basinkv (README)",
+            "url": "https://github.com/zellige-ai/basinkv"
+          }
+        ]
+      },
+      {
+        "name": "PocketRL (dualverse-ai/pocketrl)",
+        "languageType": "Python/PyTorch",
+        "stars": "116",
+        "date": "Repo created between November 27 and December 4, 2026",
+        "relevance": "high",
+        "description": "Memory-efficient codebase for RLVR training on consumer GPUs. Its core technique, ActGRA, projects per-layer gradients onto a rank-128 basis, which reduces Adam optimizer memory for a 7B model from 56.7 GiB to 0.6 GiB. According to the README, PocketRL trains a 7B model on a single RTX 5090 in 7.3 hours for an estimated $4.71 (MATH-500: 79.9) – 4.4–4.6x cheaper than comparable frameworks, according to the authors. Paper: arXiv 2611.37942. License: Apache-2.0.",
+        "sources": [
+          {
+            "label": "GitHub repo dualverse-ai/pocketrl (README)",
+            "url": "https://github.com/dualverse-ai/pocketrl"
+          }
+        ]
+      },
+      {
+        "name": "RedWitness (capture0x/redwitness)",
+        "languageType": "Python/FastAPI (backend), Next.js/React (frontend)",
+        "stars": "122",
+        "date": "Repo created between November 27 and December 4, 2026",
+        "relevance": "high",
+        "description": "Self-hosted pentesting platform specifically for LLM applications (chatbots, RAG pipelines, agents) that also examines system prompt, documents, tools and data access. 146 built-in probes cover prompt injection, jailbreaks, tool misuse, memory poisoning and MCP server audits; findings are mapped to OWASP LLM Top 10, MITRE ATLAS and NIST AI RMF – relevant for IT consultancies with security/compliance offerings. License: AGPL-3.0.",
+        "sources": [
+          {
+            "label": "GitHub repo capture0x/redwitness (README)",
+            "url": "https://github.com/capture0x/redwitness"
+          }
+        ]
+      },
+      {
+        "name": "Schemagate (Spemakqy10k/Schemagate)",
+        "languageType": "Python",
+        "stars": "38",
+        "date": "Repo created between November 27 and December 4, 2026",
+        "relevance": "high",
+        "description": "Access control layer for text-to-SQL agents (LangChain, LlamaIndex, MCP) that filters the database schema by the calling user's permissions before it ever reaches the prompt – including integration with Microsoft Entra ID. According to the README, identity-aware schema selection reduces schema tokens by a median of 91.1% for databases with more than 50 tables; on the BIRD hidden test set, the system reaches 74.34% execution accuracy. License: Apache-2.0.",
+        "sources": [
+          {
+            "label": "GitHub repo Spemakqy10k/Schemagate (README)",
+            "url": "https://github.com/Spemakqy10k/Schemagate"
+          }
+        ]
+      },
+      {
+        "name": "OpenEmbed (UCSC-VLAA/OpenEmbed)",
+        "languageType": "Python (Qwen3.5 base)",
+        "stars": "44",
+        "date": "2026-12-01",
+        "relevance": "high",
+        "description": "Family of fully open multimodal embedding models (0.8B to 9B parameters) from the UCSC-VLAA group with open training data, code and weights. On the MMEB-V2 benchmark, the 9B model scores 81.1 points across 36 image tasks and, according to the README, outperforms published figures for the embedding APIs of Google, Amazon and Voyage. Code under Apache-2.0, weights under CC BY-NC 4.0; paper: arXiv 2612.02432.",
+        "sources": [
+          {
+            "label": "GitHub repo UCSC-VLAA/OpenEmbed (README)",
+            "url": "https://github.com/UCSC-VLAA/OpenEmbed"
+          }
+        ]
+      },
+      {
+        "name": "capsa (svetlovtech/capsa)",
+        "languageType": "Go (single binary)",
+        "stars": "44",
+        "date": "Repo created between November 27 and December 4, 2026",
+        "relevance": "medium",
+        "description": "Encrypted memory and knowledge base system for AI agents: stores typed Markdown concepts in PostgreSQL with pgvector and serves them to clients such as Claude Code or Cursor via an MCP server with seven tools. Content is encrypted per field with AES-256-GCM. The project's own retrieval benchmark shows an R@5 of 93% for vector search with Qwen3-Embedding-8B, compared with 37% for pure full-text search. License: Apache-2.0.",
+        "sources": [
+          {
+            "label": "GitHub repo svetlovtech/capsa (README)",
+            "url": "https://github.com/svetlovtech/capsa"
+          }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "In the wake of Microsoft Ignite 2026, GitHub Copilot massively expanded its MCP connector ecosystem (including Azure DevOps) and introduced new code review security scans, while Microsoft Foundry received several production-ready agent and model updates with the GA of the Agent Optimizer and the new transcription model MAI-Transcribe-2.5.",
+    "items": [
+      {
+        "title": "GitHub Copilot: 17 new MCP connectors including Azure DevOps, Trello, Cypress, Semgrep",
+        "product": "GitHub Copilot",
+        "date": "2026-12-03",
+        "relevance": "high",
+        "description": "GitHub has enabled 17 additional services as GitHub-verified MCP connectors for Copilot (public preview) – including Azure DevOps (work items, boards, repos, pipelines), Cypress Cloud, Trello, Semgrep, PlanetScale, ClickHouse and Klaviyo. They can be connected via the Copilot app, the Copilot CLI (/mcp), VS Code or github.com. Available for all Copilot plans; for Business/Enterprise, an admin must enable the \"Editor preview features\" policy. Azure DevOps requires a Microsoft Entra ID account. Practical impact for Microsoft partners: direct Copilot integration into Azure DevOps-based customer projects without additional tooling.",
+        "sources": [
+          {
+            "label": "GitHub Changelog: Connect Azure DevOps, Trello, Cypress, and more to Copilot",
+            "url": "https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/"
+          }
+        ]
+      },
+      {
+        "title": "GitHub Copilot code review: dependency vulnerability and license compliance scans",
+        "product": "GitHub Copilot",
+        "date": "2026-12-03",
+        "relevance": "high",
+        "description": "Copilot code review can now (public preview, disabled by default) automatically check pull requests for risky dependencies: a dependency vulnerability scan matches new/updated packages against the GitHub Advisory Database, and a license compliance scan flags packages with unusual open-source licenses. Available for Copilot Pro, Pro+, Max, Business and Enterprise; consumes additional AI credits. Practical impact for Microsoft partners: an additional compliance argument for Copilot offerings to security-conscious customers, enabled via Settings > Copilot > Code review.",
+        "sources": [
+          {
+            "label": "GitHub Changelog: Copilot code review – Dependency vulnerability and license compliance scans",
+            "url": "https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/"
+          }
+        ]
+      },
+      {
+        "title": "Microsoft 365 Copilot: new features in the official release notes",
+        "product": "Microsoft 365 Copilot / Copilot Studio",
+        "date": "2026-12-01",
+        "relevance": "high",
+        "description": "New items include: Planner Agent chat now also in Basic Plans; federated Copilot connectors now support write, update and delete actions (not just reading); Copilot Cowork for orchestrating service work; in Microsoft 365 Copilot Studio, agents can now be invoked as a workflow step via a new Agent node; a redesigned Copilot interface in Teams. Practical impact for Microsoft partners: the extended connector write permissions and the new Agent node in Copilot Studio open up more complex automation workflows for customer projects.",
+        "sources": [
+          {
+            "label": "Microsoft Learn: Microsoft 365 Copilot Release Notes",
+            "url": "https://learn.microsoft.com/en-us/microsoft-365-copilot/release-notes"
+          }
+        ]
+      },
+      {
+        "title": "Agent Optimizer in Microsoft Foundry: from evaluation to a better agent (GA)",
+        "product": "Azure AI Foundry",
+        "date": "2026-12-02",
+        "relevance": "high",
+        "description": "The Agent Optimizer introduced at Microsoft Ignite 2026 has reached GA. It scores a baseline agent, generates alternative configurations (instructions, tool descriptions, model choice) and compares them using a composite score – without changing model weights. Demo figures: a score increase from 0.757 to 0.859 in one tuning run; in the holdout test, the baseline passed 2 of 6 cases and the optimized agent 5 of 6. Practical impact for Microsoft partners: a concrete, measurable tuning tool for Foundry agent projects without fine-tuning effort.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog (TechCommunity): Agent Optimizer in Microsoft Foundry",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/agent-optimizer-in-microsoft-foundry-from-evaluation-to-a-better-agent/4576836"
+          }
+        ]
+      },
+      {
+        "title": "MAI-Transcribe-2.5: new Microsoft transcription model in public preview",
+        "product": "Azure AI Foundry / Azure AI Services",
+        "date": "2026-12-02",
+        "relevance": "high",
+        "description": "Available via Azure Speech in Microsoft Foundry: support for 65 languages, up to 10,000 bias keywords, transcription of one hour of audio in under 6 seconds (approx. 2x faster than its predecessor), priced at $0.10 per hour of audio. According to Microsoft, it ranks first on the FLEURS benchmark with a 4.5% word error rate across 64 languages, ahead of ElevenLabs Scribe v3 and Gemini-3.5-Transcribe. Practical impact for Microsoft partners: a low-cost, multilingual transcription foundation for meeting/call center solutions on Azure.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog (TechCommunity): MAI-Transcribe-2.5",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746"
+          }
+        ]
+      },
+      {
+        "title": "Lifelike AI agents with avatars and voice in Microsoft Teams meetings",
+        "product": "Azure AI Foundry / Microsoft Teams",
+        "date": "2026-12-03",
+        "relevance": "medium",
+        "description": "Microsoft is showing a solution (demo agent \"Ava\") that lets an agent based on Microsoft Foundry join a Teams meeting as an independent participant – with lip-synced avatar video, a natural voice, slide presentation and Q&A with source citations. It runs in the customer's own Azure tenant with existing identity/security controls. Practical impact for Microsoft partners: a new demo scenario for customer presentations; pricing and GA status are still open.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog (TechCommunity): Bringing AI Agents with Lifelike Avatars and Natural Voices into Microsoft Teams Meetings",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/bringing-ai-agents-with-lifelike-avatars-and-natural-voices-into-microsoft-teams/4578035"
+          }
+        ]
+      },
+      {
+        "title": "Microsoft-Decision-1.1: improved decision model in the Foundry model catalog",
+        "product": "Azure AI Foundry",
+        "date": "2026-11-30",
+        "relevance": "medium",
+        "description": "Specialized model for \"closed decisions\" (selection from fixed options including probabilities), now available in the Foundry model catalog. In Microsoft's own test harness (435 cases) compared with Microsoft-Decision-1: intent routing accuracy rose from 88.7% to 99.4%, and unsafe approvals fell from 12 to 2 (out of 280). Practical impact for Microsoft partners: a more robust guardrail model for agent workflows with decision logic.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog (TechCommunity): Same harness, new model – Microsoft-Decision-1.1",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/same-harness-new-model-how-microsoft-decision-1-1-improved-our-agent%E2%80%99s-decisions/4577926"
+          }
+        ]
+      },
+      {
+        "title": "Using Claude Code via Microsoft Foundry: official guide",
+        "product": "Azure AI Foundry",
+        "date": "2026-11-27",
+        "relevance": "medium",
+        "description": "Microsoft published a guide on how developers configure the Claude Code CLI against a Claude deployment provided via Microsoft Foundry (Entra ID login or Foundry API key). Practical impact for Microsoft partners: shows concretely that Anthropic models can be used with Foundry as the governance/billing layer – relevant for multi-vendor AI strategies at customers.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog (TechCommunity): Claude Code Meets Microsoft Foundry",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/claude-code-meets-microsoft-foundry-from-terminal-to-your-first-ai-assisted-codi/4577461"
+          }
+        ]
+      },
+      {
+        "title": "Ignite follow-up: Foundry Local GA on Azure Local and new partner specialization for sovereign private clouds",
+        "product": "Azure AI Foundry / Azure Local",
+        "date": "2026-12-02",
+        "relevance": "medium",
+        "description": "Foundry Local is now GA on Azure Local with a growing model catalog, including in disconnected environments; Azure Local is expanding multi-GPU inferencing (Dell, HPE, Lenovo) and offers GA for Confidential VMs (AMD SEV-SNP). Relevant for partners: the \"Azure Local for Hybrid and Sovereign Private Cloud\" specialization has been launched – prerequisites are an active Solutions Partner designation for \"Cloud & AI Platforms\", demonstrated Azure Consumed Revenue, as well as certifications and a third-party audit.",
+        "sources": [
+          {
+            "label": "Azure Blog: From sovereign datacenters to the factory floor – Azure on your terms at Microsoft Ignite 2026",
+            "url": "https://azure.microsoft.com/en-us/blog/from-sovereign-datacenters-to-the-factory-floor-azure-on-your-terms-at-microsoft-ignite-2026/"
+          },
+          {
+            "label": "Microsoft Partner Center: Azure Local Specialization",
+            "url": "https://partner.microsoft.com/en-US/partnership/specialization/azure-local"
+          }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "AWS re:Invent dominated the week's product news with on-premises availability of Claude/OpenAI and Amazon's first open model; there was also a major enterprise AI partnership between Jio and Accenture as well as several smaller product and funding announcements.",
+    "items": [
+      {
+        "name": "AWS AI Factories: Claude and OpenAI models on-premises for the first time",
+        "date": "2026-12-02",
+        "relevance": "high",
+        "description": "AWS and Anthropic announced at re:Invent that Claude models can for the first time run via Amazon Bedrock in customers' own data centers – via AWS AI Factories, in which AWS supplies and operates the hardware while the customer only provides space and power. The basis is AWS Nitro v7 \"Zero Operator Access\", which isolates prompts and responses within the customer environment. In parallel, \"Claude Managed Agents for Amazon Bedrock\" went into preview. Akbank, Forlex and Petrobras are named as the first evaluating customers; according to a separate AWS post, OpenAI models are also available via AI Factories.",
+        "sources": [
+          {
+            "label": "AWS/Amazon official press release",
+            "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"
+          },
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+          }
+        ]
+      },
+      {
+        "name": "Jio and Accenture form $480 million joint venture for enterprise AI",
+        "date": "2026-12-02",
+        "relevance": "high",
+        "description": "Reliance subsidiary Jio Platforms and Accenture are forming a joint venture capitalized at $480 million ($240 million each, 50/50) to develop autonomous AI products for automating business processes – such as network management and customer service in telecom as well as sourcing and supply chain in retail. Led by Senthil Ramani (ex-Accenture); operations are to start between mid and late 2027. For an IT consultancy with a Microsoft partnership, a relevant signal about competition from large consultancy and telecom alliances in the enterprise AI market.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/"
+          }
+        ]
+      },
+      {
+        "name": "Ora secures $75 million for \"agent-ready\" websites",
+        "date": "2026-12-02",
+        "relevance": "medium",
+        "description": "The startup Ora emerged from stealth with $75 million in total funding (seed from Sequoia/Index Ventures, Series A from Bessemer, valuation $435 million). Ora helps companies make existing websites usable for AI agents and offers a free assessment tool that more than 160,000 companies are said to have used already. According to internal analyses, AI agents consume up to 45x more tokens on websites designed for humans than on optimized pages.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/"
+          }
+        ]
+      },
+      {
+        "name": "Notion introduces built-in AI note assistant \"Notetaker\"",
+        "date": "2026-12-01",
+        "relevance": "medium",
+        "description": "Notion integrated \"Notetaker\" directly into the platform: every team member gets an AI note assistant that transcribes calls across any video conferencing tool and automatically creates summaries with action items. Transcripts are then available as context to connected Notion agents. Admins can set workspace-wide rules for storage location and retention periods.",
+        "sources": [
+          {
+            "label": "Notion Releases (official)",
+            "url": "https://www.notion.com/releases/2026-12-01"
+          }
+        ]
+      },
+      {
+        "name": "OpenAI extends \"Dots\" agents to ChatGPT Plus",
+        "date": "2026-12-02",
+        "relevance": "medium",
+        "description": "OpenAI is now also testing its \"always-on\" Dots agents, previously reserved for Pro/Business Premium users, with a small group of ChatGPT Plus subscribers. Each Dot runs on its own cloud computer, can be connected to over 4,000 apps and follows predefined rules for acting autonomously. Whether access will be permanent is still open.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+          },
+          {
+            "label": "OpenAI – Introducing Dots",
+            "url": "https://openai.com/index/introducing-dots/"
+          }
+        ]
+      },
+      {
+        "name": "Automattic acquires AI design tool \"Miles\" for WordPress",
+        "date": "2026-12-03",
+        "relevance": "medium",
+        "description": "WordPress parent company Automattic acquired Miles (bymiles.ai), an AI design agent that creates a design brief with theme/layout proposals from a text prompt or an existing website and exports it as a block-based WordPress theme. Financial details were not disclosed; the acquisition comes in the middle of a turbulent reorganization phase at Automattic.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/"
+          }
+        ]
+      },
+      {
+        "name": "Perplexity fends off autonomous AI-driven hacking attack",
+        "date": "2026-12-02",
+        "relevance": "medium",
+        "description": "Perplexity published a security postmortem on an attack in which an autonomous LLM-driven agent tried to obtain AWS Bedrock credentials for frontier models via SSRF attacks and privilege escalation. On November 2 alone, around 48,000 requests were counted within 13 minutes; Perplexity's own agent system \"Computer\" detected the patterns, and no customer data was compromised. At least two other companies were affected by the same campaign – underlining the growing risks that autonomous AI attackers pose to cloud/model infrastructure.",
+        "sources": [
+          {
+            "label": "Perplexity Blog (official)",
+            "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+          },
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/"
+          }
+        ]
+      },
+      {
+        "name": "Anthropic brings a Claude app to Apple Watch",
+        "date": "2026-12-01",
+        "relevance": "low",
+        "description": "A standalone Claude app for Apple Watch launches straight into voice mode and can be activated via a watch face complication. After a one-time iPhone sign-in, it also works over Wi-Fi/cellular without a phone nearby. Available on all plans including Free; requires watchOS 26 or later.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/"
+          }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "The week brought new EU AI Act obligations, a remarkable self-imposed brake by Anthropic on pretraining and model release together with legislative proposals, a theoretical weakening of two post-quantum cryptography standards co-discovered by Claude, and new independent safety benchmarks for frontier models.",
+    "items": [
+      {
+        "title": "EU AI Act: labeling obligation for AI content and new bans take effect on December 2, 2026",
+        "description": "According to the official timeline of the European Commission's AI Act Service Desk, two transition periods expire on December 2, 2026: providers of systems that generate synthetic audio, image, video or text content and were already on the EU market before August 2, 2026 must now meet the machine-readable marking obligation under Article 50(2); in addition, new bans take effect on AI systems that generate non-consensual sexual deepfakes and child abuse material. Both points have been modified by the \"Digital Omnibus on AI\" adopted in summer 2026, which at the same time postponed most high-risk obligations to December 2027 or August 2028. Violations of GPAI obligations can be punished with fines of up to €15 million or 3% of worldwide annual turnover.",
+        "sources": [
+          {
+            "label": "European Commission – AI Act Service Desk, implementation timeline",
+            "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act"
+          }
+        ]
+      },
+      {
+        "title": "Anthropic postpones pretraining of its next frontier model and calls for legal \"Pace the Frontier\" rules",
+        "description": "In an essay published on November 30, 2026, Anthropic CEO Dario Amodei announces that pretraining of the next frontier model will be postponed by at least six weeks (from November to January 2027) to gain time for securing the model weights and for alignment quality. In addition, Anthropic is experimentally introducing a 14-day waiting period before new frontier models may be used for research on future models. Dozens of employees from RL, pretraining and inference have already been moved to alignment, security and monitoring, with more than 100 others to follow. The essay also calls for five principles for a US federal law on frontier AI (including mandatory testing/audits and a \"speed limit\" for recursive self-improvement) and urges the US Congress to pass the MATCH, AI OVERWATCH and Chip Security acts. In parallel, OpenAI also published a position paper on November 30 (\"People Must Remain in Control of the Future\"), in which it promises to cross capability thresholds toward superintelligence only after demonstrated safety precautions, and announced that it will in future disclose its internal \"Perplexity\" metric as a shared measure of progress.",
+        "sources": [
+          {
+            "label": "Dario Amodei – We Must Pace the Frontier, Part 2",
+            "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+          },
+          {
+            "label": "OpenAI – People Must Remain in Control of the Future",
+            "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+          }
+        ]
+      },
+      {
+        "title": "Quantum algorithm co-developed by Claude research models theoretically weakens post-quantum standards ML-KEM/ML-DSA",
+        "description": "On November 30, 2026, Anthropic published four mathematical papers on lattice-based cryptography, including the main paper \"Galactic quasi-polynomial quantum algorithms for integral and module lattices\" (283 pages). According to Anthropic, the central results were found by an as yet unreleased internal Claude research model and secured with machine-checked Lean 4 proofs. The algorithm solves the module-LWE problem for fixed rank in quasi-polynomial time on a fault-tolerant quantum computer and thus asymptotically affects the NIST standards ML-KEM (FIPS 203) and ML-DSA (FIPS 204), but not unstructured LWE schemes or RSA. The independent Cryptography Incident Review Group (CIRG) confirms that at standardized parameter sizes the attack remains orders of magnitude beyond practical reach; Anthropic and CIRG nevertheless recommend migrating to post-quantum cryptography, since confidence in structured lattice schemes has declined in the long term.",
+        "sources": [
+          {
+            "label": "Anthropic – formal-math Repository (lattices)",
+            "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
+          },
+          {
+            "label": "MIT Technology Review",
+            "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually"
+          }
+        ]
+      },
+      {
+        "title": "Gray Swan launches \"Frontier Hazard Tracker\": OpenAI models show the lowest reward hacking rates so far",
+        "description": "The AI safety company Gray Swan has taken its public \"Frontier Hazard Tracker\" live, which publishes 17 benchmarks across 9 risk areas for 78 model reports to date. In the \"Reward Hacking\" sub-benchmark, according to the table published by Gray Swan itself, OpenAI's GPT-6.2 Astra is lowest at 0.8%, followed by GPT-6.2 Sol at 1.1%; Google's Gemini 4 Neon is at 8.0%, Gemini 4 Hydrogen at 18.6%.",
+        "sources": [
+          {
+            "label": "Gray Swan – Frontier Hazard Tracker",
+            "url": "https://www.grayswan.ai/hazards"
+          }
+        ]
+      },
+      {
+        "title": "OpenAI study: use of reasoning models among business customers is growing much faster than overall usage",
+        "description": "An OpenAI study published on December 2, 2026 shows that between April 20 and November 22, 2026, the number of weekly requests to frontier reasoning models per active business customer rose 3.5x (vs. 1.4x for all requests overall). Technically focused departments (engineering, IT, research) use reasoning models above average. A correlation of only 0.34 between GDPval benchmark progress and usage growth per department suggests that benchmark gains predict real-world adoption only to a limited extent – relevant for consultancies when prioritizing model upgrades against actual user needs.",
+        "sources": [
+          {
+            "label": "OpenAI: The demand for frontier intelligence",
+            "url": "https://openai.com/index/the-demand-for-frontier-intelligence/"
+          }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "The week's compact business news revolves around a record seed round for Jeff Dean's new science AI startup and Meta's expansion of its AI hardware strategy.",
+    "items": [
+      {
+        "company": "Discovery Loop (Jeff Dean)",
+        "description": "Discovery Loop, the startup co-founded by former Google chief scientist Jeff Dean, secured a $1.2 billion seed round on December 2, led by Radical Ventures and Khosla Ventures, with Google as an investor; the 43-person team wants to use AI to automate scientific experimentation cycles.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/"
+          }
+        ]
+      },
+      {
+        "company": "Meta",
+        "description": "On December 1, Meta launched the AI pendant \"Muse Charm\" for $299, bundled with one year of free Verizon 5G service, as part of its strategy to become more independent of app stores such as Apple's through its own AI hardware.",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/12/01/meta-muse-charm-ai-agent-hardware.html"
+          }
+        ]
+      }
+    ]
+  }
+}

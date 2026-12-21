@@ -1,35 +1,36 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-
-const DE_MONTHS = [
-  'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
-  'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember',
-];
+import { fmtDate, type Lang } from './i18n';
 
 /** ISO date (YYYY-MM-DD) parsed from the filename / entry id. */
 export function isoFromId(id: string): string {
   return id.slice(0, 10);
 }
 
-/** "12. Juni 2026" from an ISO date string. */
-export function fmtDate(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${d}. ${DE_MONTHS[m - 1]} ${y}`;
-}
-
 export interface ReportMeta {
-  entry: CollectionEntry<'reports'>;
+  entry: CollectionEntry<'reports'> | CollectionEntry<'reportsEn'>;
   iso: string;
   slug: string;
   label: string;
+  /** Language of the report text. German if no translation exists yet. */
+  contentLang: Lang;
 }
 
 /** All reports, newest first. Date comes from the filename, not frontmatter. */
-export async function getReports(): Promise<ReportMeta[]> {
-  const entries = await getCollection('reports');
-  return entries
+export async function getReports(lang: Lang = 'de'): Promise<ReportMeta[]> {
+  const german = await getCollection('reports');
+  const english = lang === 'en' ? await getCollection('reportsEn') : [];
+  const translations = new Map(english.map((entry) => [isoFromId(entry.id), entry]));
+  return german
     .map((entry) => {
       const iso = isoFromId(entry.id);
-      return { entry, iso, slug: iso, label: fmtDate(iso) };
+      const translation = translations.get(iso);
+      return {
+        entry: translation ?? entry,
+        iso,
+        slug: iso,
+        label: fmtDate(iso, lang),
+        contentLang: (translation ? 'en' : 'de') as Lang,
+      };
     })
     .sort((a, b) => b.iso.localeCompare(a.iso));
 }

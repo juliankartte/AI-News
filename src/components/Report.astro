@@ -1,36 +1,39 @@
 ---
 import { render } from 'astro:content';
 import type { ReportMeta } from '../lib/reports';
+import { UI, type Lang } from '../lib/i18n';
 
 interface Props {
   report: ReportMeta;
   indexed?: boolean;
+  lang: Lang;
 }
 
 // Shared report view used by both the homepage (newest report) and the per-date
 // pages. `indexed` adds data-pagefind-body so only the canonical /reports/<date>/
 // page is picked up by the search index (homepage stays out of the index).
-const { report, indexed = false } = Astro.props;
+const { report, indexed = false, lang } = Astro.props;
+const t = UI[lang];
 const { Content } = await render(report.entry);
 ---
 <div class="report-shell">
   <details class="toc" id="toc" data-pagefind-ignore hidden>
-    <summary class="toc-summary">Auf dieser Seite</summary>
-    <nav class="toc-nav" id="tocNav" aria-label="Inhaltsverzeichnis"></nav>
+    <summary class="toc-summary">{t.onThisPage}</summary>
+    <nav class="toc-nav" id="tocNav" aria-label={t.toc}></nav>
   </details>
 
-  <article class="content-inner" data-pagefind-body={indexed ? true : undefined}>
+  <article class="content-inner" data-pagefind-body={indexed ? true : undefined} data-pagefind-filter={indexed ? "section:news" : undefined}>
     <!-- Print-only header (hidden on screen, shown in print/PDF) -->
     <div class="print-head" aria-hidden="true">
-      <span class="print-head-brand">AI Weekly · Microsoft Partner Edition</span>
+      <span class="print-head-brand">AI Under the Hood · Weekly</span>
       <span class="print-head-date">{report.label}</span>
     </div>
 
     <div class="rel-filter" data-pagefind-ignore>
-      <span class="rel-filter-label">Filter:</span>
+      <span class="rel-filter-label">{t.filter}</span>
       <div class="rel-dd" id="relDd">
         <button class="rel-dd-btn" type="button" id="relDdBtn" aria-haspopup="true" aria-expanded="false">
-          <span id="relDdText">Alle</span>
+          <span id="relDdText">{t.all}</span>
           <svg class="rel-dd-chevron" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
             <path d="M1 1l4 4 4-4"/>
           </svg>
@@ -38,32 +41,32 @@ const { Content } = await render(report.entry);
         <div class="rel-dd-panel" id="relDdPanel" hidden>
           <label class="rel-opt">
             <input type="checkbox" value="high" checked>
-            <span class="rb rb-high">Hoch</span>
+            <span class="rb rb-high">{t.high}</span>
           </label>
           <label class="rel-opt">
             <input type="checkbox" value="medium" checked>
-            <span class="rb rb-mid">Mittel</span>
+            <span class="rb rb-mid">{t.medium}</span>
           </label>
           <label class="rel-opt">
             <input type="checkbox" value="low" checked>
-            <span class="rb rb-low">Gering</span>
+            <span class="rb rb-low">{t.low}</span>
           </label>
         </div>
       </div>
     </div>
 
-    <div class="md">
+    <div class="md" lang={report.contentLang}>
       <Content />
     </div>
 
     <footer class="report-footer" data-pagefind-ignore>
-      <button class="print-btn" id="printBtn" type="button" aria-label="Report drucken oder als PDF speichern">
+      <button class="print-btn" id="printBtn" type="button" aria-label={t.printLabel}>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 6V2h8v4" />
           <path d="M4 12H2.5A1.5 1.5 0 0 1 1 10.5v-3A1.5 1.5 0 0 1 2.5 6h11A1.5 1.5 0 0 1 15 7.5v3a1.5 1.5 0 0 1-1.5 1.5H12" />
           <rect x="4" y="10" width="8" height="4" rx="0.5" />
         </svg>
-        <span>Drucken / Als PDF</span>
+        <span>{t.print}</span>
       </button>
     </footer>
   </article>
@@ -77,14 +80,17 @@ const { Content } = await render(report.entry);
   // Relevanz-Badges + Filter (#08)
   // Replace 🔴/🟡/🟢 emoji in .md with styled badge spans, tag tbody rows with
   // data-relevance, then wire up the filter buttons above the report.
+  import { pageLang, UI } from '../lib/i18n';
+
   (function () {
+    const t = UI[pageLang()];
     const md = document.querySelector<HTMLElement>('.md');
     if (!md) return;
 
     const BADGE: Record<string, [string, string]> = {
-      '🔴': ['rb-high', 'Hoch'],
-      '🟡': ['rb-mid',  'Mittel'],
-      '🟢': ['rb-low',  'Gering'],
+      '🔴': ['rb-high', t.high],
+      '🟡': ['rb-mid',  t.medium],
+      '🟢': ['rb-low',  t.low],
     };
 
     // Replace every relevance emoji in text nodes with a badge <span>.
@@ -141,7 +147,7 @@ const { Content } = await render(report.entry);
     if (ddBtn && ddPanel && ddText) {
       const rows = Array.from(md.querySelectorAll<HTMLTableRowElement>('tbody tr[data-relevance]'));
       const cbs  = Array.from(ddPanel.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
-      const LABEL: Record<string, string> = { high: 'Hoch', medium: 'Mittel', low: 'Gering' };
+      const LABEL: Record<string, string> = { high: t.high, medium: t.medium, low: t.low };
 
       const applyFilter = () => {
         const checked = new Set(cbs.filter((c) => c.checked).map((c) => c.value));
@@ -149,8 +155,8 @@ const { Content } = await render(report.entry);
         for (const row of rows) {
           row.style.display = (all || checked.has(row.dataset.relevance || '')) ? '' : 'none';
         }
-        ddText.textContent = all ? 'Alle'
-          : checked.size === 0 ? 'Keine'
+        ddText.textContent = all ? t.all
+          : checked.size === 0 ? t.none
           : [...checked].map((v) => LABEL[v] || v).join(', ');
       };
 
@@ -186,6 +192,8 @@ const { Content } = await render(report.entry);
   // gets a hover link button that copies its deep-link to the clipboard.
   // On load / hashchange we scroll the matching section into view — needed
   // because the content scrolls inside #contentArea, not the document.
+  import { pageLang, UI } from '../lib/i18n';
+
   const headings = document.querySelectorAll<HTMLElement>('.md h2[id], .md h3[id]');
 
   const copy = async (text: string) => {
@@ -210,7 +218,7 @@ const { Content } = await render(report.entry);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'section-anchor';
-    btn.setAttribute('aria-label', 'Link zu diesem Abschnitt kopieren');
+    btn.setAttribute('aria-label', UI[pageLang()].copySection);
     btn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8.5a2.5 2.5 0 0 0 3.5 0l2-2a2.5 2.5 0 0 0-3.5-3.5l-1 1"/><path d="M9.5 7.5a2.5 2.5 0 0 0-3.5 0l-2 2a2.5 2.5 0 0 0 3.5 3.5l1-1"/></svg>';
     btn.addEventListener('click', async () => {
       const url = `${location.origin}${location.pathname}#${h.id}`;
@@ -244,7 +252,11 @@ const { Content } = await render(report.entry);
   );
 
   if (toc && tocNav && headings.length >= 3) {
+    // Each h2 becomes a group; the h3 links below it only show while that group is the current one.
     const linkFor = new Map<string, HTMLAnchorElement>();
+    const groupFor = new Map<string, HTMLElement>();
+    let group: HTMLElement | null = null;
+    let subs: HTMLElement | null = null;
     for (const h of headings) {
       const a = document.createElement('a');
       a.className = `toc-link toc-${h.tagName.toLowerCase()}`;
@@ -257,8 +269,27 @@ const { Content } = await render(report.entry);
         h.scrollIntoView({ behavior: 'smooth', block: 'start' });
         if (toc.open && window.matchMedia('(max-width: 1199px)').matches) toc.open = false;
       });
-      tocNav.appendChild(a);
+      if (h.tagName === 'H2' || !group) {
+        group = document.createElement('div');
+        group.className = 'toc-group';
+        subs = null;
+        tocNav.appendChild(group);
+      }
+      if (h.tagName === 'H2') {
+        group.appendChild(a);
+      } else {
+        if (!subs) {
+          const wrap = document.createElement('div');
+          wrap.className = 'toc-subs';
+          subs = document.createElement('div');
+          subs.className = 'toc-subs-in';
+          wrap.appendChild(subs);
+          group.appendChild(wrap);
+        }
+        subs.appendChild(a);
+      }
       linkFor.set(h.id, a);
+      groupFor.set(h.id, group);
     }
 
     toc.hidden = false;
@@ -268,23 +299,49 @@ const { Content } = await render(report.entry);
     wide.addEventListener('change', (e) => { toc.open = e.matches; });
 
     let activeId = '';
+    let openGroup: HTMLElement | null = null;
+    const keepVisible = (a: HTMLElement) => {
+      // The wide layout scrolls the list itself: keep the current link in view.
+      const r = a.getBoundingClientRect();
+      const c = toc.getBoundingClientRect();
+      if (r.bottom > c.bottom) toc.scrollTop += r.bottom - c.bottom + 8;
+      else if (r.top < c.top) toc.scrollTop -= c.top - r.top + 8;
+    };
     const setActive = (id: string) => {
       if (id === activeId) return;
       if (activeId) linkFor.get(activeId)?.classList.remove('active');
       activeId = id;
-      linkFor.get(id)?.classList.add('active');
+      const link = linkFor.get(id);
+      link?.classList.add('active');
+      const next = groupFor.get(id) ?? null;
+      if (next !== openGroup) {
+        openGroup?.classList.remove('open');
+        next?.classList.add('open');
+        openGroup = next;
+      }
+      if (link) setTimeout(() => keepVisible(link), 280);
     };
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // Pick the heading nearest the top edge of the viewport band.
-        const visible = entries
-          .filter((en) => en.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length) setActive((visible[0].target as HTMLElement).id);
-      },
-      { root: area, rootMargin: '0px 0px -78% 0px', threshold: 0 }
-    );
-    headings.forEach((h) => observer.observe(h));
+    // The current heading is the last one that has scrolled past the top quarter of the content area.
+    // Computed from positions (not from enter/leave events), so jumps and deep links stay correct.
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const limit = (area?.getBoundingClientRect().top ?? 0) + (area?.clientHeight ?? window.innerHeight) * 0.25;
+      let current = headings[0];
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top > limit) break;
+        current = h;
+      }
+      setActive(current.id);
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+    area?.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
   }
 </script>
 

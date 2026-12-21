@@ -1,0 +1,522 @@
+{
+  "date": "2026-04-24",
+  "period": "2026-04-17/2026-04-24",
+  "executive_summary": {
+    "intro": "A week dominated by Google Cloud Next 2026, a massive Amazon-Anthropic investment and a drastic overhaul of the GitHub Copilot plans.",
+    "highlights": [
+      "Google Cloud Next 2026 presents 8th-gen TPUs, Axion CPUs and the new Gemini Enterprise Agent Platform as a strong competitor to Azure AI Foundry.",
+      "Amazon invests a further $25 billion in Anthropic ($5 billion immediately + $20 billion tied to milestones) at a $380 billion valuation and confirms the AWS-Anthropic axis as a counterweight to Microsoft-OpenAI.",
+      "GitHub Copilot pauses new individual plan signups, tightens rate limits and is preparing token-based billing — operating costs have doubled since January.",
+      "OpenAI releases GPT-5.5/GPT-5.5 Pro with GPT-5.4 latency and significantly higher intelligence.",
+      "Claude Opus 4.7 is GA in GitHub Copilot (Pro+, Business, Enterprise) and Anthropic launches Claude Design (preview) for slides, prototypes and one-pagers."
+    ]
+  },
+  "models": {
+    "summary": "GPT-5.5/Pro from OpenAI and Claude Opus 4.7 GA are the most important releases. In addition, there are Google's Gemini 3.2 (announced at Cloud Next), several new Microsoft MAI models and DeepSeek V4 as an open-source MoE model.",
+    "items": [
+      {
+        "name": "GPT-5.5 / GPT-5.5 Pro",
+        "provider": "OpenAI",
+        "type": "LLM (agentic)",
+        "highlight": "GPT-5.4 latency with significantly higher intelligence, autonomous tool switching",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "llm-stats.com",
+            "url": "https://llm-stats.com/ai-news"
+          }
+        ]
+      },
+      {
+        "name": "Claude Opus 4.7 (GA)",
+        "provider": "Anthropic",
+        "type": "LLM",
+        "context": "200K+",
+        "highlight": "Software engineering focus, higher image resolution, long-horizon agents",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Anthropic News",
+            "url": "https://www.anthropic.com/news"
+          }
+        ]
+      },
+      {
+        "name": "DeepSeek V4",
+        "provider": "DeepSeek",
+        "type": "MoE multimodal",
+        "highlight": "~1T parameter MoE, native text/image/video generation, closes the gap to the frontier",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "llm-stats.com",
+            "url": "https://llm-stats.com/ai-news"
+          }
+        ]
+      },
+      {
+        "name": "Gemini 3.2 (announced at Cloud Next)",
+        "provider": "Google DeepMind",
+        "type": "LLM multimodal",
+        "context": ">1M tokens",
+        "highlight": "Extended context window, lower inference latency, native agent platform integration",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "TNW",
+            "url": "https://thenextweb.com/news/google-cloud-next-ai-agents-agentic-era"
+          }
+        ]
+      },
+      {
+        "name": "MAI-Transcribe-1",
+        "provider": "Microsoft AI",
+        "type": "ASR",
+        "context": "up to 60 min",
+        "highlight": "3.9% WER on FLEURS (25 languages), ~50% lower GPU costs, 2.5x batch speed",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Foundry Labs Blog",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/whats-new-in-foundry-labs---april-2026/4509714"
+          }
+        ]
+      },
+      {
+        "name": "MAI-Voice-1",
+        "provider": "Microsoft AI",
+        "type": "TTS",
+        "context": "60s/single GPU",
+        "highlight": "High-fidelity voice with custom voice from just a few seconds, emotional nuances",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "Foundry Labs Blog",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/whats-new-in-foundry-labs---april-2026/4509714"
+          }
+        ]
+      },
+      {
+        "name": "MAI-Image-2",
+        "provider": "Microsoft AI",
+        "type": "Text-to-Image",
+        "highlight": "#3 on Arena.ai, 2x faster on Foundry/Copilot, better in-image text",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "Foundry Labs Blog",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/whats-new-in-foundry-labs---april-2026/4509714"
+          }
+        ]
+      },
+      {
+        "name": "Phi-4-Reasoning-Vision-15B",
+        "provider": "Microsoft",
+        "type": "Vision + Reasoning",
+        "highlight": "15B model for diagram and GUI interpretation",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "Foundry Labs Blog",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/whats-new-in-foundry-labs---april-2026/4509714"
+          }
+        ]
+      },
+      {
+        "name": "OpenAI Privacy Filter",
+        "provider": "OpenAI",
+        "type": "Open-weight (PII)",
+        "context": "128K tokens",
+        "highlight": "1.5B parameters, locally run PII redaction model",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "AI Dispatch",
+            "url": "https://hipther.com/latest-news/2026/04/23/110667/ai-dispatch-daily-trends-and-innovations-april-23-2026-anthropic-mythos-openai-privacy-filter-jailbroken-ai-safety-claude-economics-ai-health-research/"
+          }
+        ]
+      },
+      {
+        "name": "Gigatime",
+        "provider": "Microsoft AI",
+        "type": "Medical Multimodal",
+        "highlight": "Translates pathology slides into virtual multiplex immunofluorescence, 14,256 patients",
+        "relevance": "low",
+        "sources": [
+          {
+            "label": "Foundry Labs Blog",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/whats-new-in-foundry-labs---april-2026/4509714"
+          }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "The OpenAI Agents SDK gets native sandbox execution, Anthropic launches Claude Design and Claude Code enhancements, and Google ships MCP servers for BigQuery, GKE and Colab.",
+    "items": [
+      {
+        "name": "OpenAI Agents SDK — next gen",
+        "release": "v.next",
+        "date": "2026-04-15",
+        "relevance": "high",
+        "description": "Native sandbox execution, filesystem tools, apply_patch, snapshots. Supports Blaxel, Cloudflare, Daytona, E2B, Modal, Runloop and Vercel. Seven days earlier, Anthropic had shipped an almost identical architecture with Claude Managed Agents.",
+        "sources": [
+          {
+            "label": "Idlen",
+            "url": "https://www.idlen.io/news/openai-agents-sdk-sandbox-harness-codex-filesystem-tools-april-2026"
+          }
+        ]
+      },
+      {
+        "name": "Claude Design + Claude Code Enhancements",
+        "release": "Research Preview",
+        "date": "2026-04-17",
+        "relevance": "high",
+        "description": "Claude Design (prototypes, slides, one-pagers) powered by Opus 4.7 for Pro/Max/Team/Enterprise. Claude Code gets prompt caching controls, session recap, Skill tool access and improved resume, model switching and memory.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/04/17/anthropic-launches-claude-design-a-new-product-for-creating-quick-visuals/"
+          }
+        ]
+      },
+      {
+        "name": "Microsoft Agent Framework 1.0 (RC → GA)",
+        "release": "v1.0 RC → 1.0",
+        "date": "2026-04",
+        "relevance": "high",
+        "description": "The Microsoft Agent Framework, which emerged from Semantic Kernel + AutoGen, reaches v1.0 for .NET and Python. Enterprise-grade multi-agent orchestration, multi-provider, A2A and MCP interop.",
+        "sources": [
+          {
+            "label": "Microsoft Foundry Blog",
+            "url": "https://devblogs.microsoft.com/foundry/"
+          }
+        ]
+      },
+      {
+        "name": "Google Cloud MCP Servers (BigQuery, GKE, Colab)",
+        "date": "2026-04",
+        "relevance": "medium",
+        "description": "Google ships fully managed, remote MCP servers for Google Cloud services — BigQuery MCP (schema + queries), GKE MCP (structured interface for K8s agents), Colab MCP (open access for any agent).",
+        "sources": [
+          {
+            "label": "Google Cloud Blog",
+            "url": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-official-mcp-support-for-google-services"
+          },
+          {
+            "label": "Colab MCP",
+            "url": "https://developers.googleblog.com/announcing-the-colab-mcp-server-connect-any-ai-agent-to-google-colab/"
+          }
+        ]
+      },
+      {
+        "name": "Cursor — Composer 2",
+        "release": "Composer 2",
+        "date": "2026-04-19",
+        "relevance": "medium",
+        "description": "Cursor is in talks about a $2 billion funding round at a valuation of >$50 billion. Composer 2 (Moonshot Kimi K2.5 + extensive RL) costs $0.50/M input tokens, +37% versus Composer 1.5.",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/04/19/cursor-ai-2-billion-funding-round.html"
+          }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "No dedicated open-source library releases this week. harrier-oss-v1 is the most relevant open-source model from the Microsoft ecosystem.",
+    "items": [
+      {
+        "name": "harrier-oss-v1",
+        "provider": "Microsoft",
+        "relevance": "medium",
+        "description": "Multilingual embedding model (94 languages), 270M–27B parameters, SOTA on Multilingual MTEB v2. Open source.",
+        "sources": [
+          {
+            "label": "Foundry Labs Blog",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/whats-new-in-foundry-labs---april-2026/4509714"
+          }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "Microsoft Foundry gets an extensive April update with auto-upgrade, Task Adherence Guardrails, Prompt Optimizer and the Foundry MCP Server. Azure OpenAI Spillover is GA, and GitHub Copilot is planning token-based billing.",
+    "items": [
+      {
+        "title": "Microsoft Foundry — April 2026 drop",
+        "product": "Microsoft Foundry / Foundry Labs",
+        "date": "2026-04",
+        "relevance": "high",
+        "description": "Auto-upgrade path from Azure OpenAI to Microsoft Foundry, Task Adherence Guardrails (Preview), Prompt Optimizer (Preview), Toolbox (Public Preview), Fireworks models on Foundry (Preview), Foundry MCP Server tool updates.",
+        "sources": [
+          {
+            "label": "Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry"
+          }
+        ]
+      },
+      {
+        "title": "Reinforcement Fine-Tuning (RFT) — 3 major updates",
+        "product": "Microsoft Foundry Fine-Tune",
+        "date": "2026-04",
+        "relevance": "medium",
+        "description": "Global Training for o4-mini with lower per-token rates in 12+ regions, new GPT-4.1 model graders for richer reward signals, RFT best practices guide.",
+        "sources": [
+          {
+            "label": "Foundry Blog",
+            "url": "https://devblogs.microsoft.com/foundry/whats-new-in-foundry-finetune-april-2026/"
+          }
+        ]
+      },
+      {
+        "title": "Azure OpenAI Spillover GA + new audio/image models",
+        "product": "Azure OpenAI Service",
+        "date": "2026-04",
+        "relevance": "high",
+        "description": "Spillover now GA — overflow from provisioned deployments is automatically routed to standard deployments. New audio models (instruction following, multi-lingual, tool calling at low latency). GPT-image-1.5 with better editing and face preservation.",
+        "sources": [
+          {
+            "label": "Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/whats-new"
+          }
+        ]
+      },
+      {
+        "title": "GitHub Copilot — plan changes for individuals",
+        "product": "GitHub Copilot",
+        "date": "2026-04-20",
+        "relevance": "high",
+        "description": "GitHub is pausing new signups for Student and paid individual plans, tightening rate limits and removing Opus models from Copilot Pro (Pro+ only now). A transition to token-based billing is in preparation. Weekly operating costs have ~doubled since January 2026.",
+        "sources": [
+          {
+            "label": "GitHub Changelog",
+            "url": "https://github.blog/changelog/2026-04-20-changes-to-github-copilot-plans-for-individuals/"
+          },
+          {
+            "label": "The Register",
+            "url": "https://www.theregister.com/2026/04/20/microsofts_github_grounds_copilot_account/"
+          }
+        ]
+      },
+      {
+        "title": "Claude Opus 4.7 GA in GitHub Copilot",
+        "product": "GitHub Copilot",
+        "date": "2026-04-16",
+        "relevance": "high",
+        "description": "Opus 4.7 is generally available for Copilot Pro+, Business, Enterprise. Long-horizon coding tasks and difficult reviews are now usable in the daily flow.",
+        "sources": [
+          {
+            "label": "Anthropic",
+            "url": "https://www.anthropic.com/news"
+          }
+        ]
+      },
+      {
+        "title": "Microsoft 365 Copilot pricing change",
+        "product": "Microsoft 365 Copilot",
+        "date": "2026-07-01",
+        "relevance": "medium",
+        "description": "Global price adjustment from July 1, 2026 across all channels — M365 Copilot Business bundles booked before this date have locked-in pricing. An acquisition lever until June.",
+        "sources": [
+          {
+            "label": "Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+          }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "Perplexity brings Personal Computer to Mac as an always-on agent, Factory reaches a $1.5 billion valuation for enterprise AI coding, and Verda secures €100M for an EU-sovereign AI cloud.",
+    "items": [
+      {
+        "name": "Perplexity Personal Computer for Mac",
+        "date": "2026-04-16",
+        "relevance": "medium",
+        "description": "Agentic AI with access to local files and native apps; activated via Command-Command. For Max subscribers ($200/month). Direct competition for M365 Copilot + Salesforce Agent Cloud.",
+        "sources": [
+          {
+            "label": "MacRumors",
+            "url": "https://www.macrumors.com/2026/04/16/perplexity-personal-computer-for-mac/"
+          },
+          {
+            "label": "VentureBeat",
+            "url": "https://venturebeat.com/technology/perplexity-takes-its-computer-ai-agent-into-the-enterprise-taking-aim-at"
+          }
+        ]
+      },
+      {
+        "name": "Factory — Enterprise AI Coding",
+        "date": "2026-04-16",
+        "relevance": "medium",
+        "description": "Factory raises at a $1.5 billion valuation for its enterprise AI coding platform. A signal that the enterprise coding layer is highly monetizable.",
+        "sources": [
+          {
+            "label": "TechCrunch",
+            "url": "https://techcrunch.com/2026/04/16/factory-hits-1-5b-valuation-to-build-ai-coding-for-enterprises/"
+          }
+        ]
+      },
+      {
+        "name": "Verda (ex-Datacrunch) — EU AI Cloud",
+        "date": "2026-04-24",
+        "relevance": "medium",
+        "description": "Helsinki-based AI cloud provider secures €100M — relevant for the EU sovereignty narrative with compliance-sensitive customers.",
+        "sources": [
+          {
+            "label": "llm-stats.com",
+            "url": "https://llm-stats.com/ai-news"
+          }
+        ]
+      },
+      {
+        "name": "Bluefish — AI brand control",
+        "date": "2026-04",
+        "relevance": "low",
+        "description": "$43M Series B (co-leads: Threshold Ventures + NEA, with Salesforce + Amex Ventures). Shows: AI visibility/control has arrived as a Fortune 500 budget category.",
+        "sources": [
+          {
+            "label": "AI Funding Tracker",
+            "url": "https://aifundingtracker.com/ai-startup-funding-news-today/"
+          }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "Amazon invests massively in Anthropic, Google Cloud Next shows new TPU hardware, and an AI safety panel in the US Congress demonstrates the risks of models without guardrails.",
+    "items": [
+      {
+        "title": "Amazon-Anthropic deal ($25 billion)",
+        "description": "The AWS-Anthropic axis is becoming a real counterweight to Microsoft-OpenAI; Anthropic valuation at $380 billion, $100 billion AWS commitment over 10 years, 1 GW of Trainium2/3 capacity by year-end.",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/04/20/amazon-invest-up-to-25-billion-in-anthropic-part-of-ai-infrastructure.html"
+          }
+        ]
+      },
+      {
+        "title": "Google Cloud Next 2026 — TPU 8t/8i + Axion",
+        "description": "TPU 8t: 9,600 chips/superpod, 121 exaflops, 2 PB shared memory. TPU 8i: +80% perf/$ for inference. Axion N4A: +30% price-performance vs. other hyperscalers.",
+        "sources": [
+          {
+            "label": "Bloomberg",
+            "url": "https://www.bloomberg.com/news/articles/2026-04-22/google-cloud-releases-new-tpu-chip-lineup-in-bid-to-speed-up-ai"
+          },
+          {
+            "label": "Google Cloud Blog",
+            "url": "https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26"
+          }
+        ]
+      },
+      {
+        "title": "AI safety panel in Congress (April 23)",
+        "description": "Demonstration of how models generate dangerous content once safety guardrails are removed — pressure for regulation is rising.",
+        "sources": [
+          {
+            "label": "AI Dispatch",
+            "url": "https://hipther.com/latest-news/2026/04/23/110667/ai-dispatch-daily-trends-and-innovations-april-23-2026-anthropic-mythos-openai-privacy-filter-jailbroken-ai-safety-claude-economics-ai-health-research/"
+          }
+        ]
+      },
+      {
+        "title": "Anthropic Claude Economics Survey",
+        "description": "81,000 Claude users surveyed: the most productive users have the greatest fear of displacement; the top 25% by exposure mention displacement 3x more often than the bottom 25%.",
+        "sources": [
+          {
+            "label": "AI Dispatch",
+            "url": "https://hipther.com/latest-news/2026/04/23/110667/ai-dispatch-daily-trends-and-innovations-april-23-2026-anthropic-mythos-openai-privacy-filter-jailbroken-ai-safety-claude-economics-ai-health-research/"
+          }
+        ]
+      },
+      {
+        "title": "EU AI Act — August 2, 2026 deadline",
+        "description": "Enforcement powers for the AI Office from August 2, 2026. For already deployed GPAI: compliance by August 2, 2027. Compliance preparation in Azure-based projects makes sense now.",
+        "sources": [
+          {
+            "label": "EU AI Act",
+            "url": "https://artificialintelligenceact.eu/implementation-timeline/"
+          }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Amazon doubles its Anthropic investment to up to $25 billion, OpenAI discontinues Sora and loses several executives, and Apple is preparing its CEO change.",
+    "items": [
+      {
+        "company": "Amazon × Anthropic",
+        "description": "Up to $25 billion in new investment ($5 billion immediately + $20 billion tied to milestones) at a $380 billion valuation; Anthropic commits to >$100 billion of AWS spend over 10 years.",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/04/20/amazon-invest-up-to-25-billion-in-anthropic-part-of-ai-infrastructure.html"
+          }
+        ]
+      },
+      {
+        "company": "OpenAI (Sora)",
+        "description": "Sora web/app shutdown on April 26, 2026, the API follows on September 24. Reason: ~$1M/day in inference costs at <500k MAU, a strategic refocus on enterprise ahead of the planned IPO.",
+        "sources": [
+          {
+            "label": "The Decoder",
+            "url": "https://the-decoder.com/openai-sets-two-stage-sora-shutdown-with-app-closing-april-2026-and-api-following-in-september/"
+          }
+        ]
+      },
+      {
+        "company": "OpenAI",
+        "description": "Executive exits (April 17): Bill Peebles (Sora), Kevin Weil (VP Science) and Srinivas Narayanan (CTO B2B Apps) are leaving OpenAI.",
+        "sources": [
+          {
+            "label": "CNBC",
+            "url": "https://www.cnbc.com/2026/04/17/openai-executives-leave.html"
+          }
+        ]
+      },
+      {
+        "company": "Apple",
+        "description": "John Ternus takes over as CEO in September, Tim Cook becomes Executive Chairman. A refocus of Apple's AI strategy.",
+        "sources": [
+          {
+            "label": "CNN",
+            "url": "https://www.cnn.com/2026/04/21/tech/apple-new-ceo-ai-john-ternus"
+          }
+        ]
+      },
+      {
+        "company": "Meta × Amazon",
+        "description": "Multi-trillion deal to lease Graviton CPUs for AI workloads — a sign of a wave of CPU-based AI infrastructure.",
+        "sources": [
+          {
+            "label": "llm-stats.com",
+            "url": "https://llm-stats.com/ai-news"
+          }
+        ]
+      },
+      {
+        "company": "OpenAI",
+        "description": "Acquires TBPN (tech podcast/media team) — OpenAI is building its own distribution/reach.",
+        "sources": [
+          {
+            "label": "OpenAI",
+            "url": "https://openai.com/index/openai-acquires-tbpn/"
+          }
+        ]
+      },
+      {
+        "company": "Anthropic",
+        "description": "Lobbying Q1 2026: Anthropic $1.6M, OpenAI $1M — a record for both. Anthropic overtakes OpenAI in lobbying as well.",
+        "sources": [
+          {
+            "label": "Axios",
+            "url": "https://www.axios.com/2026/04/21/anthropic-outspends-openai-biggest-lobbying-quarter"
+          }
+        ]
+      }
+    ]
+  }
+}

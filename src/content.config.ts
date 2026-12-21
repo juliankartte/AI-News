@@ -6,7 +6,12 @@ import { glob } from 'astro/loaders';
 // e.g. "2026-06-12_AI_Weekly". Schema is intentionally loose: reports currently have
 // NO frontmatter (that is issue #19). Metadata is derived from the filename instead.
 const reports = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './Reports' }),
+  loader: glob({ pattern: '*.md', base: './Reports' }),
 });
 
-export const collections = { reports };
+// English translations, same filenames as the German originals.
+const reportsEn = defineCollection({
+  loader: glob({ pattern: '*.md', base: './Reports/en' }),
+});
+
+export const collections = { reports, reportsEn };

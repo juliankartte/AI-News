@@ -1,0 +1,268 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { publishedEpisodes } from '../../../lib/episodes';
+import { PODCAST } from '../../../lib/podcastConfig';
+import { getReports } from '../../../lib/reports';
+import { fmtDate, langPaths, UI, type Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const t = UI[lang].podcast;
+const reports = await getReports(lang);
+const episodes = publishedEpisodes();
+const base = import.meta.env.BASE_URL;
+const minutes = (seconds: number) => Math.max(1, Math.round(seconds / 60));
+---
+<Base title={`${PODCAST.title} — Podcast`} reports={reports} lang={lang}>
+  <div class="podcast-page" data-more={t.more} data-less={t.less} data-play={t.play} data-pause={t.pause}>
+    <header class="pc-hd">
+      <div class="pc-cover" style={`--cover: url(${base}${PODCAST.cover})`} aria-hidden="true"></div>
+      <div class="pc-main">
+        <div>
+          <h1 class="pc-title" lang="en">{PODCAST.title}</h1>
+          <p class="pc-sub">{[t.subtitle, t.topic].join(' ')}</p>
+        </div>
+        <div class="pc-listen">
+          {PODCAST.spotifyUrl && (
+            <a class="pc-btn pc-btn--spotify" href={PODCAST.spotifyUrl} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" fill="#000" />
+                <g fill="none" stroke="#1ed760" stroke-linecap="round">
+                  <path d="M5.5 8.8c4.3-1.3 9.4-.9 13 1.3" stroke-width="2.1" />
+                  <path d="M6.3 12.2c3.6-1 7.7-.7 10.7 1.1" stroke-width="1.8" />
+                  <path d="M7 15.4c2.9-.8 6-.5 8.4.9" stroke-width="1.5" />
+                </g>
+              </svg>
+              {t.spotify}
+            </a>
+          )}
+          {PODCAST.appleUrl && (
+            <a class="pc-btn" href={PODCAST.appleUrl} target="_blank" rel="noopener">{t.apple}</a>
+          )}
+          <span class="pc-chip">{t.days}</span>
+          <span class="pc-chip">{t.language}</span>
+          <span class="pc-note">{t.note}</span>
+        </div>
+      </div>
+    </header>
+
+    <h2 class="pc-label">{t.episodes}</h2>
+    {episodes.length === 0 && <p class="pc-empty">{t.empty}</p>}
+
+    <div class="pc-list" data-pagefind-body data-pagefind-filter="section:podcast">
+      {episodes.map((e) => (
+        <article class="pc-ep" id={e.id} data-src={e.audio.url} data-duration={e.audio.durationSeconds}>
+          <button class="pc-zone" type="button" aria-label={t.play} aria-pressed="false">
+            <span class="pc-play">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" /></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2" /><rect x="14" y="4" width="4.5" height="16" rx="1.2" /></svg>
+            </span>
+          </button>
+          <h3 class="pc-ep-title" id={`${e.id}-title`} lang="en">{e.title}</h3>
+          <p class="pc-ep-desc" lang="en">{e.summary}</p>
+          <div class="pc-ep-meta">
+            <span><time datetime={e.date}>{fmtDate(e.date, lang)}</time> · {t.minutes(minutes(e.audio.durationSeconds))}</span>
+            <button class="pc-toggle" type="button" aria-expanded="false" aria-label={t.more}>
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4" /></svg>
+            </button>
+          </div>
+          <div class="pc-ep-extra">
+            <details class="pc-sources-box">
+              <summary>{t.sources(e.sources.length)}</summary>
+              <ul class="pc-sources" lang="en">
+                {e.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+              </ul>
+            </details>
+          </div>
+          <div class="pc-bar" aria-hidden="true"><div class="pc-fill"></div></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<script>
+  const page = document.querySelector<HTMLElement>('.podcast-page');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.pc-ep'));
+  if (page && cards.length) {
+    const { more, less, play, pause } = page.dataset;
+    const audio = new Audio();
+    audio.preload = 'none';
+    let current: HTMLElement | null = null;
+
+    const fillOf = (card: HTMLElement) => card.querySelector<HTMLElement>('.pc-fill')!;
+    const duration = (card: HTMLElement) => Number(card.dataset.duration) || audio.duration || 1;
+    const show = (card: HTMLElement, playing: boolean) => {
+      card.classList.toggle('playing', playing);
+      const button = card.querySelector<HTMLButtonElement>('.pc-zone')!;
+      button.setAttribute('aria-pressed', String(playing));
+      button.setAttribute('aria-label', (playing ? pause : play) ?? '');
+    };
+    const select = (card: HTMLElement) => {
+      if (current === card) return;
+      if (current) {
+        audio.pause();
+        show(current, false);
+        fillOf(current).style.width = '0%';
+      }
+      current = card;
+      audio.src = card.dataset.src ?? '';
+    };
+
+    for (const card of cards) {
+      // Left zone: play / pause. Title, description and meta: expand / collapse.
+      card.querySelector('.pc-zone')!.addEventListener('click', () => {
+        if (current === card && !audio.paused) audio.pause();
+        else { select(card); audio.play().catch(() => show(card, false)); }
+      });
+      const toggle = card.querySelector<HTMLElement>('.pc-toggle')!;
+      const expand = () => {
+        if (window.getSelection()?.toString()) return; // the user is selecting text, not clicking
+        const open = card.classList.toggle('open');
+        toggle.setAttribute('aria-label', (open ? less : more) ?? '');
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+      card.querySelectorAll('.pc-ep-title, .pc-ep-desc, .pc-ep-meta').forEach((el) => el.addEventListener('click', expand));
+      card.querySelector('.pc-bar')!.addEventListener('click', (e) => {
+        const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
+        const target = ((e as MouseEvent).clientX - box.left) / box.width;
+        const seek = () => { audio.currentTime = target * duration(card); };
+        if (current === card && audio.readyState > 0) { seek(); return; }
+        select(card);
+        audio.addEventListener('loadedmetadata', () => { seek(); audio.play(); }, { once: true });
+        audio.load();
+      });
+    }
+
+    audio.addEventListener('play', () => current && show(current, true));
+    audio.addEventListener('pause', () => current && show(current, false));
+    audio.addEventListener('timeupdate', () => {
+      if (current) fillOf(current).style.width = `${Math.min(100, (audio.currentTime / duration(current)) * 100)}%`;
+    });
+    audio.addEventListener('ended', () => { if (current) fillOf(current).style.width = '0%'; });
+
+    // The feed links to podcast/#<episode id>, search results to podcast/#<episode id>-title: open that episode.
+    const openFromHash = () => {
+      const card = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest<HTMLElement>('.pc-ep');
+      if (!card) return;
+      if (!card.classList.contains('open')) card.querySelector<HTMLElement>('.pc-toggle')!.click();
+      card.scrollIntoView({ block: 'start' });
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+
+    // Search results link to podcast/?q=<term>#<episode>-title: mark the term and show where it occurs.
+    const query = new URLSearchParams(location.search).get('q');
+    const tokens = (query ?? '').trim().split(/\s+/).filter((token) => token.length >= 2)
+      .map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (tokens.length) {
+      const pattern = new RegExp(`(${tokens.join('|')})`, 'gi');
+      const walker = document.createTreeWalker(document.querySelector('.pc-list')!, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => (node.nodeValue?.trim() && !(node as Text).parentElement?.closest('mark, button')
+          ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+      });
+      const texts: Text[] = [];
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) texts.push(node as Text);
+      const marks: HTMLElement[] = [];
+      for (const text of texts) {
+        const value = text.nodeValue ?? '';
+        if (!new RegExp(pattern.source, 'i').test(value)) continue;
+        const fragment = document.createDocumentFragment();
+        let last = 0;
+        for (const match of value.matchAll(pattern)) {
+          const index = match.index ?? 0;
+          if (index > last) fragment.appendChild(document.createTextNode(value.slice(last, index)));
+          const mark = document.createElement('mark');
+          mark.className = 'search-hl';
+          mark.textContent = match[0];
+          marks.push(mark);
+          fragment.appendChild(mark);
+          last = index + match[0].length;
+        }
+        if (last < value.length) fragment.appendChild(document.createTextNode(value.slice(last)));
+        text.parentNode?.replaceChild(fragment, text);
+      }
+      // Prefer the episode the link points to; open it (and its sources) if the term is hidden there.
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('.pc-ep');
+      const first = marks.find((mark) => mark.closest('.pc-ep') === target) ?? marks[0];
+      if (first) {
+        const card = first.closest<HTMLElement>('.pc-ep')!;
+        if (!card.classList.contains('open')) card.querySelector<HTMLElement>('.pc-toggle')!.click();
+        const box = first.closest('details');
+        if (box) box.open = true;
+        requestAnimationFrame(() => first.scrollIntoView({ block: 'center' }));
+      }
+    }
+  }
+</script>
+
+<style>
+  .podcast-page { padding: 2rem 2.5rem 4rem; }
+  .pc-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 0.7rem; }
+
+  /* Header: the cover panel is as tall as the text block. The cover art has the panel's own
+     background colour, so a taller panel simply extends the art. */
+  .pc-hd { --cv: 120px; display: grid; grid-template-columns: var(--cv) minmax(0, 1fr); gap: 1.4rem; margin-bottom: 1.25rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
+  .pc-cover { align-self: stretch; min-height: var(--cv); border-radius: 8px; background: #1f4d39 var(--cover) center / var(--cv) var(--cv) no-repeat; }
+  .pc-main { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 0.9rem; }
+  .pc-title { font-family: 'Instrument Serif', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.1; color: var(--ink); margin-bottom: 0.3rem; }
+  .pc-sub { font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; max-width: 82ch; }
+  .pc-listen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; }
+  .pc-btn { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.5rem 1.1rem; border: 1px solid var(--rule-2); border-radius: 999px; font-size: 0.88rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .pc-btn svg { width: 20px; height: 20px; }
+  .pc-btn--spotify { background: #1ed760; border-color: #1ed760; color: #000; }
+  .pc-btn--spotify:hover { background: #3be477; border-color: #3be477; }
+  .pc-chip { display: inline-flex; align-items: center; min-height: 38px; padding: 0 1rem; border: 1px solid var(--rule-2); border-radius: 999px; background: var(--paper-2); font-size: 0.82rem; font-weight: 500; color: var(--ink-2); }
+  .pc-note, .pc-empty { font-size: 0.78rem; color: var(--ink-3); }
+  .pc-note { margin-left: 0.4rem; }
+
+  /* Episodes */
+  .pc-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .pc-ep { position: relative; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: stretch; padding-right: 1rem; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  /* The whole left zone starts playback; the round button is only its visual. */
+  .pc-zone { display: flex; justify-content: center; align-items: flex-start; padding: 0.8rem 0 0; background: none; border: 0; cursor: pointer; color: var(--green); }
+  .pc-play { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--green); transition: background 0.15s, color 0.15s; }
+  .pc-zone:hover .pc-play, .pc-zone:focus-visible .pc-play, .pc-ep.playing .pc-play { background: var(--green); color: var(--paper); }
+  .pc-play svg { width: 46%; height: 46%; fill: currentColor; }
+  .pc-play .i-pause { display: none; }
+  .pc-ep.playing .pc-play .i-play { display: none; }
+  .pc-ep.playing .pc-play .i-pause { display: block; }
+  /* Title and meta share the first row, the description runs under both, open or closed. */
+  .pc-zone { grid-column: 1; grid-row: 1 / span 2; }
+  .pc-ep-title { grid-column: 2; grid-row: 1; min-width: 0; padding-top: 0.8rem; font-size: 0.95rem; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .pc-ep-desc { grid-column: 2 / 4; grid-row: 2; min-width: 0; padding-bottom: 0.9rem; font-family: 'Lora', serif; font-size: 0.8rem; line-height: 1.5; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .pc-ep.open .pc-ep-title { white-space: normal; overflow: visible; }
+  .pc-ep.open .pc-ep-desc { white-space: normal; overflow: visible; color: var(--ink-2); }
+  .pc-ep-meta { grid-column: 3; grid-row: 1; display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 0 0 0.9rem; font-size: 0.75rem; color: var(--ink-3); white-space: nowrap; cursor: pointer; }
+  .pc-toggle { display: grid; place-items: center; width: 18px; height: 18px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--green); }
+  .pc-toggle svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.18s; }
+  .pc-ep.open .pc-toggle svg { transform: rotate(180deg); }
+  .pc-ep-extra { display: none; grid-column: 2 / 4; grid-row: 3; padding: 0 0 1rem; }
+  .pc-ep.open .pc-ep-extra { display: block; }
+  .pc-sources-box > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+  .pc-sources-box > summary::-webkit-details-marker { display: none; }
+  .pc-sources-box > summary::after { content: '▾'; font-size: 0.8rem; letter-spacing: 0; }
+  .pc-sources-box[open] > summary::after { content: '▴'; }
+  .pc-sources-box > summary:hover { color: var(--green); }
+  .pc-sources { margin: 0.5rem 0 0 1.1rem; font-size: 0.8rem; line-height: 1.7; }
+  .pc-sources a { color: var(--green); }
+  :global(.pc-list mark.search-hl) { background: #ffe6a3; color: #1c1917; border-radius: 2px; padding: 0 1px; }
+  .pc-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--rule); cursor: pointer; }
+  .pc-bar::before { content: ''; position: absolute; inset: -5px 0 0; } /* larger click area */
+  .pc-fill { height: 100%; width: 0; background: var(--green-mid); }
+
+  @media (max-width: 640px) {
+    .podcast-page { padding: 1.25rem 1rem 3rem; }
+    .pc-hd { --cv: 96px; grid-template-columns: 1fr; }
+    .pc-cover { align-self: start; width: var(--cv); height: var(--cv); }
+    .pc-ep { grid-template-columns: 64px minmax(0, 1fr); }
+    .pc-zone { grid-row: 1 / span 3; }
+    .pc-ep-desc { grid-column: 2; padding-bottom: 0.3rem; }
+    .pc-ep-meta { grid-column: 2; grid-row: 3; justify-content: space-between; padding: 0 0 0.9rem; }
+    .pc-ep-extra { grid-column: 1 / -1; grid-row: 4; padding: 0 1rem 1rem 1rem; }
+    .pc-note { margin-left: 0; }
+  }
+</style>

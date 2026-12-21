@@ -1,0 +1,296 @@
+{
+  "date": "2026-12-11",
+  "period": "2026-12-04/2026-12-11",
+  "executive_summary": {
+    "intro": "The week of December 4–11, 2026 was shaped by an accelerating race for agent platforms at Google, Anthropic and Microsoft, new open specialized models, and major regulatory and financial events around AI infrastructure.",
+    "highlights": [
+      "Agent arms race: Google launches Gemini Agent for Workspace with \"Minis\" and Claude support, while Anthropic introduces a new Explore page for shared Artifacts.",
+      "Microsoft Foundry: New governance tools for agents' web access and a managed reinforcement learning infrastructure open up new consulting areas for Microsoft partners.",
+      "Open specialized models: Alibaba's Qwen4 (1M-token context, on-device MoE) and Cohere's open Transcribe 2 ASR models show the trend toward compact, powerful open-weight models.",
+      "Big capital: Blue Origin raises more than $10 billion with OpenAI and Nvidia as investors, and Anthropic moves into the Nasdaq-100.",
+      "Regulation: The US consultation on an investment ban on foreign \"superintelligence\" developers ended on December 7."
+    ]
+  },
+  "models": {
+    "summary": "The week brought mainly open and multimodal specialized models as well as new impulses for measuring the capabilities of frontier models: Alibaba released Qwen4, a compact on-device MoE model with a 1M-token context, Anthropic delivered a fundamental answer on benchmark metrics, and OpenAI demonstrated a new scientific benchmark for cryo-electron microscopy.",
+    "items": [
+      {
+        "name": "Qwen4-35B-A3B",
+        "provider": "Alibaba (Qwen Team)",
+        "type": "Open multimodal MoE language model (on-device)",
+        "context": "1M tokens",
+        "highlight": "Released on Hugging Face on December 4, 2026: a natively multimodal mixture-of-experts model with 256 experts and about 35 billion total parameters (only about 3.8 billion active per token). Processes text, images and video, is licensed under Apache 2.0 and usable from day 0 in transformers, vLLM, SGLang, llama.cpp and MLX, including FP8/GGUF quantizations. According to the Qwen team, it partly reaches the performance of the much larger Qwen3.8-Flash-Next; on a single H200 GPU via vLLM it achieves around 330 tokens/s (single request) and 2,660 tokens/s with 64 parallel requests.",
+        "relevance": "high",
+        "sources": [{"label": "Hugging Face Blog: Welcome Qwen4", "url": "https://huggingface.co/blog/qwen4"}]
+      },
+      {
+        "name": "Measuring Model Capabilities for Pacing the Frontier",
+        "provider": "Anthropic",
+        "type": "Research contribution on benchmarks/evals and AI safety policy",
+        "highlight": "Published on December 4, 2026 in response to OpenAI Chief Scientist Jakub Pachocki: Anthropic shows why pretraining loss alone is unsuitable as a measure of frontier progress – Claude 3.5/3.6/3.7 Sonnet had almost identical loss but AECI capability scores of 130, 133 and 140; GPT-4.5 had a lower loss than o3 (0.876 vs. 0.902) but a lower AECI score (137 vs. 149). The proposal is a multi-metric regime including automated misalignment scores: Haiku 5.5 3.19, Sonnet 5.5 3.10, Opus 5.5 2.79, Fable 5.2 2.67 (scale of 1–10, lower = better).",
+        "relevance": "high",
+        "sources": [{"label": "Anthropic: Measuring model capabilities for pacing the frontier", "url": "https://www.anthropic.com/news/measuring-capabilities-pacing-frontier"}]
+      },
+      {
+        "name": "Transcribe 2 & Transcribe 2 Nano",
+        "provider": "Cohere",
+        "type": "Open multimodal audio/speech recognition models (ASR)",
+        "context": "14 languages",
+        "highlight": "Released on December 7, 2026: two Apache 2.0-licensed ASR models – Transcribe 2 (2 billion parameters) and Transcribe 2 Nano (450 million parameters, for edge devices). According to Cohere, Transcribe 2 leads the Hugging Face Open ASR Leaderboard among open models (4.39% word error rate as the 7-dataset mean for English, 2.99% on FLEURS across 14 languages) and offers word timestamps and automatic language detection. On a single H100 GPU, the model runs in batch mode at around 8,700 times real time.",
+        "relevance": "medium",
+        "sources": [{"label": "Cohere Blog: Transcribe 2", "url": "https://cohere.com/blog/transcribe-2"}]
+      },
+      {
+        "name": "Ash-Droid & Ash-Libero",
+        "provider": "Multiverse Computing",
+        "type": "Compressed vision-language-action model for robotics (edge)",
+        "highlight": "Released on Hugging Face on December 4, 2026: using its CompactifAI compression technology, Multiverse Computing shrinks Physical Intelligence's open robotics model π0.5 (3.62 billion parameters) by around 60% into Ash-Droid (1.51 billion, generalist) and Ash-Libero (1.46 billion, tabletop specialist). This lets the models run for the first time on an 8 GB edge board (Jetson Orin Nano Super) at around 221–230 ms per decision. In the vendor's own simulation tests, Ash in part clearly outperforms the original (RoboLab: 41.8% vs. 30.6% success rate); tests on physical robots are still pending. License: free for organizations with less than USD 20 million in annual revenue.",
+        "relevance": "medium",
+        "sources": [{"label": "Hugging Face Blog: Ash – a compact robot model", "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"}]
+      },
+      {
+        "name": "GPT-6.2 Astra / CryoAnalysisBench",
+        "provider": "OpenAI (with Ligo Biosciences)",
+        "type": "New scientific benchmark / agentic model demonstration",
+        "highlight": "Presented on December 10, 2026: with the new CryoAnalysisBench benchmark (100 tasks covering map reconstruction, model building and end-to-end workflows), OpenAI shows that the GPT-6.2 Astra agent can independently turn raw cryo-electron microscopy data into atomic molecular structures – including self-written GPU-native analysis software without RELION or Coot. For three standard proteins, the corrected resolution was within 0.1 Å of the reference values, and for more than 80% of the complexes a backbone Cα lDDT of at least 0.85 was reached; on average, the analysis was about twice as fast as with specialized software.",
+        "relevance": "medium",
+        "sources": [{"label": "OpenAI: Reconstructing molecular structures with AI", "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"}]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "The week was all about agent tooling and developer productivity: LangChain brought tool search middleware, GitHub Copilot introduced programmatic tool calling via sandboxed JavaScript, and both Cursor and the Microsoft Agent Framework expanded their multi-agent capabilities. There was no new specification or SDK version for the Model Context Protocol itself in this window.",
+    "items": [
+      {
+        "name": "LangChain 1.6.0 / langchain-core 1.9.x",
+        "release": "langchain 1.6.0, langchain-core 1.9.1–1.9.4",
+        "date": "2026-12-04 to 2026-12-10",
+        "relevance": "high",
+        "description": "LangChain 1.6.0 (December 10) introduces native as well as client-side Tool Search Middleware, adds a new fallback_on parameter for ModelFallbackMiddleware and fixes a bug so that jump_to=\"tools\" now only executes pending tool calls. Before that came several langchain-core patches: 1.9.3 (December 9) introduces a new IncompleteStreamError when a stream ends without a completion signal; 1.9.2 (December 7) cleanly terminates chat model runs when ainvoke is cancelled; 1.9.1 (December 4) corrects the comparison of RemoveMessage IDs. In parallel, langchain 1.5.3 (December 9) received MCP call timeouts.",
+        "sources": [{"label": "LangChain GitHub Releases", "url": "https://github.com/langchain-ai/langchain/releases"}]
+      },
+      {
+        "name": "CrewAI 1.15.50 / 1.15.51",
+        "release": "crewAI 1.15.50, 1.15.51",
+        "date": "2026-12-04 to 2026-12-08",
+        "relevance": "high",
+        "description": "crewAI 1.15.50 (December 4) introduces an \"Approval Stand-in\" that logs the reason for a resumed tool call, fixes problems with strict anyof/oneof schemas and now requires transformers ≥5.17.0 due to a security advisory. crewAI 1.15.51 (December 8) adds a paginated, read-only SQLite history of the state, corrects provider-specific catalog windows for OpenAI-compatible providers as well as an arXiv parsing error, and lets the Linkup, Scrapfly and Invoke Automation tools now accept BaseTool options.",
+        "sources": [{"label": "crewAI GitHub Releases", "url": "https://github.com/crewAIInc/crewAI/releases"}]
+      },
+      {
+        "name": "Programmatic Tool Calling in GitHub Copilot",
+        "release": "Public Preview",
+        "date": "2026-12-10",
+        "relevance": "high",
+        "description": "Using a new run_program tool, GitHub Copilot can now execute a short JavaScript program locally that chains dependent tool calls, iterates over lists, filters large outputs and returns only the final result – instead of going back to the model after every tool call. This reduces model round trips, context window usage and token consumption in predictable workflows. The programs run in a restricted, sandboxed JS environment without direct file, network or shell access beyond existing Copilot tools. Disabled by default (opt-in), it can be enabled individually in Copilot CLI, the Copilot app, VS Code and the Copilot SDK.",
+        "sources": [{"label": "GitHub Changelog: Programmatic tool calling in GitHub Copilot", "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot"}]
+      },
+      {
+        "name": "Visual Studio Code 1.150",
+        "release": "VS Code 1.150",
+        "date": "2026-12-09",
+        "relevance": "medium",
+        "description": "VS Code 1.150 brings several agent-related additions: experimental multi-root workspace support for agent sessions across multiple local folders/Git repos, automatic resumption of active local Copilot harness sessions after a restart, bring-your-own-key models and local model routers now also in remote agent host sessions (experimental), and resuming agent sessions on web/mobile including a QR code handoff to GitHub Mobile. The \"Local harness\" is considered deprecated and will be removed in February 2027.",
+        "sources": [{"label": "Visual Studio Code Updates", "url": "https://code.visualstudio.com/updates"}]
+      },
+      {
+        "name": "Cursor: Multiplayer Agents Everywhere You Work",
+        "release": "Changelog entry",
+        "date": "2026-12-07",
+        "relevance": "medium",
+        "description": "Cursor now lets team members give an already running agent additional context or steer it via @Build in Slack or Microsoft Teams, or @cursor in GitHub PRs. Agents on these shared surfaces run under team-owned service accounts but use the auth, attribution and billing of the person steering them; personal secrets, files and skills are not loaded.",
+        "sources": [{"label": "Cursor Changelog", "url": "https://cursor.com/changelog"}]
+      },
+      {
+        "name": "Microsoft Agent Framework (Python 1.27.0 / .NET 1.29.0)",
+        "release": "python-1.27.0, dotnet-1.29.0",
+        "date": "2026-12-07 to 2026-12-08",
+        "relevance": "high",
+        "description": "Microsoft Agent Framework – the successor to Semantic Kernel and the now archived AutoGen – received python-1.27.0 (December 8): MCP label information is now preserved on tool results, plus a new \"Freehand\" harness sample. Several breaking changes affect checkpoint storage, shell/Docker tools and Foundry embeddings. dotnet-1.29.0 was released in parallel: optional saving of incomplete messages when streaming is cancelled, net11.0 support, replacement of the GitHub Copilot integration with the Microsoft Copilot SDK, and an A2A client as a release candidate with mandatory validation via allowedHosts.",
+        "sources": [{"label": "Microsoft Agent Framework GitHub Releases", "url": "https://github.com/microsoft/agent-framework/releases"}]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "In the past week, mainly smaller, still unknown projects stood out: a lean Hugging Face memory tool for coding agents along with its own benchmark, a novel folder structure paradigm for agent workspaces, and several patch releases of a niche inference framework for local LLMs.",
+    "items": [
+      {
+        "name": "funes + recall-eval",
+        "languageType": "Python / Hugging Face Dataset",
+        "stars": "821 (funes repo)",
+        "date": "2026-12-09",
+        "relevance": "high",
+        "description": "In the blog post \"Can Your Agent's Memory Find the Answer? Introducing recall-eval\", Hugging Face released both the new benchmark dataset huggingface/recall-eval and the accompanying open-source memory tool funes (Apache 2.0) for AI coding agents. With 676 questions across six sets, recall-eval measures whether memory tools retrieve the right message from real agent session histories. Key result: keyword search (BM25) fails considerably more often on coding agent transcripts than on chat histories (the top 30 miss the answer in 19–33% of cases), while funes 1.14.0 with reranking achieves 82–92% found@8 on the four coding sets.",
+        "sources": [
+          {"label": "Hugging Face Blog: recall-eval", "url": "https://huggingface.co/blog/recall-eval"},
+          {"label": "GitHub: huggingface/funes", "url": "https://github.com/huggingface/funes"}
+        ]
+      },
+      {
+        "name": "icm-architect",
+        "languageType": "Agent Skill (SKILL.md format) / Python helper scripts",
+        "stars": "approx. 11,000 (growing fast)",
+        "date": "2026-12-06/07",
+        "relevance": "high",
+        "description": "RinDig released icm-architect, an \"Agent Skill\" (compatible with Claude Code, Codex, Gemini CLI, Cursor; MIT license) that translates processes, ideas or existing repos/folders into a structured \"ICM workspace\", based on the \"Interpretable Context Methodology\". Instead of orchestration code, the folder structure itself provides the architecture: numbered folders encode the order, and CONTEXT.md files define input/process/output/checks for each step. Two modes: \"Build\" (generate a new workspace structure from a description) and \"Restructure\" (audit and migrate an existing folder/repo). It was trending on GitHub on December 6/7 and has hardly been picked up by major tech media so far.",
+        "sources": [
+          {"label": "GitHub: RinDig/icm-architect", "url": "https://github.com/RinDig/icm-architect"},
+          {"label": "arXiv:2603.16021", "url": "https://arxiv.org/abs/2603.16021"}
+        ]
+      },
+      {
+        "name": "ExLlamaV3 (Releases 1.7.0–1.7.2)",
+        "languageType": "Python/CUDA/ROCm",
+        "stars": "approx. 2,000",
+        "date": "2026-12-04 to 2026-12-09",
+        "relevance": "medium",
+        "description": "The niche inference and quantization framework ExLlamaV3 (its own EXL3 quantization format based on QTIP) shipped three patch releases: v1.7.0 (December 4) adds Qwen4 support and fixes a ROCm regression with dense models; v1.7.1 (December 7) reduces VRAM overhead at large chunk sizes and fixes tensor-parallel bugs; v1.7.2 (December 9) brings DFlash2 support for looped models plus faster autotuning. With only around 2,000 stars, the project goes unnoticed by the mainstream press but is technically relevant for GPU quantization in the local LLM community.",
+        "sources": [{"label": "GitHub Releases: turboderp-org/exllamav3", "url": "https://github.com/turboderp-org/exllamav3/releases"}]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "In the week after Ignite 2026, Microsoft Foundry delivers several practically relevant additions: granular governance for agents' web access, a new managed RL training infrastructure, native support for coding harnesses in Hosted Agents and a significantly extended speech model for transcription. For Microsoft partners, this yields concrete new delivery and consulting areas in agent governance, fine-tuning and multilingual speech workloads.",
+    "items": [
+      {
+        "title": "Web Grounding for Enterprises: Web IQ Scopes and APIM gateway controls",
+        "product": "Azure AI Foundry / Web IQ",
+        "date": "2026-12-08",
+        "relevance": "high",
+        "description": "Microsoft Foundry introduces \"Web IQ Scopes\" – named, reusable lists of domains/paths/URLs for deliberately including or excluding sources. A reference setup shows how Azure API Management is placed in front of Web IQ to centrally enforce authentication, tool permissions, content safety checks and rate/quota limits. Practical impact for partners: this makes it possible to run a shared Web IQ backend with multi-tenancy for multiple customer teams, with central governance and compliance evidence – a concrete selling point for regulated industries such as banking and insurance.",
+        "sources": [{"label": "Microsoft Foundry Blog: Web Grounding for Enterprises", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/web-grounding-for-enterprises/4578442"}]
+      },
+      {
+        "title": "Three ways to connect an agent to the web: Web IQ, Foundry Web Search, Harness Web",
+        "product": "Azure AI Foundry Agent Service",
+        "date": "2026-12-08",
+        "relevance": "high",
+        "description": "Microsoft explains the three web access options for Foundry agents (Web IQ, Foundry Web Search, Harness Web) and shows large differences in token consumption (direct path approx. 24,600 input tokens vs. toolbox path approx. 1,700 tokens for the same request) and in citation quality. Practical impact for partners: the choice of connection method determines both data protection/compliance boundaries and cost – important for architecture decisions and customer consulting in agent projects; the recommended pattern is \"search-then-fetch\" with an audit trail.",
+        "sources": [{"label": "Microsoft Foundry Blog: Search, Wrap, Fetch", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/search-wrap-fetch-three-ways-to-connect-an-agent-to-the-web/4578897"}]
+      },
+      {
+        "title": "Managed reinforcement learning infrastructure in Microsoft Foundry (Preview)",
+        "product": "Azure AI Foundry / Fine-Tuning",
+        "date": "2026-12-09",
+        "relevance": "high",
+        "description": "Foundry newly offers a managed RL training infrastructure (preview) with reusable RL environments, rollout execution and GPU-backed training. A case study (code review agent on Qwen3.8-27B) shows: after SFT+RL, the model reached 18.2% adjusted F2 with only 27.8 million tokens, beating the frontier comparison (gpt-6-sol, high reasoning: 17.3% at 79.7 million tokens) with 2.9x fewer tokens. Practical impact for partners: this opens up a new consulting/delivery business of \"custom model fine-tuning with RL\" – smaller open-weight models tailored to a specific customer can beat frontier models on specific tasks while lowering inference costs.",
+        "sources": [{"label": "Microsoft Foundry Blog: RL infrastructure in Foundry", "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/rl-infrastructure-in-foundry-own-your-intelligence/4580110"}]
+      },
+      {
+        "title": "Foundry Hosted Agents support the coding harnesses OpenCode and Pi",
+        "product": "Azure AI Foundry Agent Service / Hosted Agents",
+        "date": "2026-12-08",
+        "relevance": "medium",
+        "description": "Foundry Hosted Agents can now directly run CLI coding agents such as Pi and OpenCode, with their own sandbox and authentication via Microsoft Entra Agent Identity instead of an API key. Practical impact for partners: makes it easier to build their own governance-compliant coding agent offerings on Azure infrastructure as an alternative/complement to GitHub Copilot – relevant for developer tooling projects at customers, but requires careful role/sandbox management because there are no approval prompts for bash commands.",
+        "sources": [{"label": "Microsoft Foundry Blog: Foundry hosted agents – coding harnesses", "url": "https://devblogs.microsoft.com/foundry/coding-harnesses-hosted-agents/"}]
+      },
+      {
+        "title": "Azure Speech LLM 11-2026: 103 languages across 166 locales",
+        "product": "Azure AI Services / Azure Speech",
+        "date": "2026-12-07",
+        "relevance": "medium",
+        "description": "The new version of the LLM-based Azure Speech transcription model expands language coverage from 50 to 103 languages across 166 locales. According to the article, the Fast Transcription API (Enhanced Mode) reaches a 156x real-time factor – a 10-minute recording is transcribed in about 4 seconds. Practical impact for partners: significantly less integration effort for multilingual transcription workloads (e.g., call center analytics, meeting transcription) for customers with an international footprint; automatic rollout without code changes.",
+        "sources": [{"label": "Microsoft Foundry Blog: Announcing Azure Speech LLM 11-2026", "url": "https://devblogs.microsoft.com/foundry/announcing-azure-ai-speech-llm-11-2026/"}]
+      }
+    ]
+  },
+  "products": {
+    "summary": "The week was shaped by major agentic product launches (Google Gemini Agent for Workspace with \"Minis\", Nano Banana 3, Anthropic Claude Explore) as well as significant enterprise funding rounds around AI-powered software modernization – a race for agent platforms in the enterprise that is strategically relevant for Microsoft partners.",
+    "items": [
+      {
+        "name": "Google Gemini Agent for Workspace launches globally, including \"Minis\" and Claude support",
+        "date": "2026-12-09",
+        "relevance": "high",
+        "description": "Google has moved its persistent cloud agent Gemini Agent from private preview into a global rollout for Google Workspace. New are \"Minis\": personal Minis act as a private extension of an individual employee, while team Minis get their own Workspace identity including an email address. From December 9, admins can additionally select Claude Opus 5.5 and Claude Sonnet 5.5 on Google Cloud as the model, with OpenAI models following a week later in preview. The agent is included at no extra cost in Business Standard ($14/user/month) and Business Plus ($22/user/month). For an IT consultancy with a Microsoft partnership, this is strategically relevant as a direct competitor to Copilot Studio/Agents.",
+        "sources": [
+          {"label": "VentureBeat: Google launches Gemini Agent for Workspace", "url": "https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees"},
+          {"label": "TechCrunch: Google launches Gemini minis", "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"}
+        ]
+      },
+      {
+        "name": "Google Nano Banana 3: new image model with layer editing and 8K upscaling",
+        "date": "2026-12-08",
+        "relevance": "high",
+        "description": "Google DeepMind has released Nano Banana 3, according to Demis Hassabis \"our best image model yet\". New capabilities: scene decomposition into editable layers, pinpoint spot editing, native alpha transparency, exact brand/color control, editable SVG export and upscaling up to 8K. API prices: $1.50 per million input tokens, $30 per million tokens for standard image output; a 1K image costs about $0.034, an 8K image about $0.34. In Google's own benchmark, it surpasses OpenAI's GPT-Image-2.5 in Layered SVG (1093 vs. 994 Elo) and Layer Decomposition (1109 vs. 997 Elo).",
+        "sources": [{"label": "VentureBeat: Nano Banana 3 report", "url": "https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api"}]
+      },
+      {
+        "name": "Anthropic launches Claude \"Explore\" page for shared Artifacts",
+        "date": "2026-12-09",
+        "relevance": "high",
+        "description": "Anthropic has released a new \"Explore\" feature for Claude in beta (web and desktop, worldwide except the EU/UK). Users can find Artifacts created by colleagues and adapt them for their own purposes to avoid duplicated work within the team. Company pages are limited to Team and Enterprise plans; Explore shows only content that the user's own company already has access to.",
+        "sources": [{"label": "TechCrunch: Claude's new explore page", "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/"}]
+      },
+      {
+        "name": "Conduct (ex-Palantir team) reaches a $1.35 billion valuation",
+        "date": "2026-12-10",
+        "relevance": "high",
+        "description": "Conduct, a startup founded by three former Palantir employees, has closed a $100 million round led by Iconiq; the post-money valuation rose to $1.35 billion – 4.5 times the valuation of less than six months ago. Conduct helps large enterprises use AI to understand and modernize existing software (SAP, Oracle, Salesforce and others) before any code is generated at all – an approach with direct relevance for IT consulting projects in legacy modernization.",
+        "sources": [{"label": "TechCrunch: Palantir alums hit $1.35B valuation", "url": "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/"}]
+      },
+      {
+        "name": "Hercules: Fig founder raises $41 million for \"vibe coding\" of business software",
+        "date": "2026-12-09",
+        "relevance": "medium",
+        "description": "Hercules has closed a $41 million Series A round led by General Catalyst. The platform lets companies use AI to build their own custom software (CRM, ERP, supply chain systems) as a replacement for standard tools – including their own hosting, identity management and payments. Target groups are manufacturing, construction, logistics and wholesale.",
+        "sources": [{"label": "TechCrunch: Fig founder raises $41M for vibe coding", "url": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/"}]
+      },
+      {
+        "name": "Meta's business agent Muse gets new integrations",
+        "date": "2026-12-10",
+        "relevance": "medium",
+        "description": "Meta has extended its business AI agent Muse with integrations for Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero and Zendesk. This allows Muse to pull data from sales, operations and marketing and to trigger workflows on its own. Meta is also testing higher usage limits and a dedicated business workspace as part of the Meta One Professional plans starting at $14.99 per month.",
+        "sources": [{"label": "TechCrunch: Muse integrates with Adobe, HubSpot and more", "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/"}]
+      },
+      {
+        "name": "AI assistant Instinct comes to default messaging apps via RCS",
+        "date": "2026-12-09",
+        "relevance": "low",
+        "description": "The AI assistant Instinct (most recently valued at $10 billion) is now reachable directly through the default SMS/RCS apps on iPhone and Android, no longer only via iMessage, WhatsApp, Telegram and email. The rollout starts in the US with global expansion \"coming soon\"; connected accounts, tasks and memory are retained when switching apps.",
+        "sources": [{"label": "TechCrunch: Instinct brings its AI agent to Google Messages", "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/"}]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "In an overall quiet week for policy news, the US consultation on a planned investment ban on foreign \"superintelligence\" developers ended on December 7; several other candidates (including items on Anthropic's model delay and Google DeepMind's CellGemma) were not included for lack of a core event within the strict 7-day window.",
+    "items": [
+      {
+        "title": "US Treasury wants to ban investments in foreign \"superintelligence\" developers",
+        "description": "The US Treasury Office of Investment Security has proposed a new Part 851 (Title 31 CFR) that prohibits US persons from investing in \"covered foreign persons\" that are developing a superintelligence (SI) system. Unlike the existing Part 850 regulation, there is to be no threshold system for SI systems; the de minimis threshold of USD 50,000 is eliminated, and exceptions are only possible via a \"national interest\" exemption granted by the Treasury Secretary. The public comment period on the rule, which is based on the COINS Act, ended on December 7, 2026 – a final text is not yet available. This is relevant for IT service providers with US foreign business or US investor exposure, since even building an agent layer on a third-party model could count as \"development\".",
+        "sources": [
+          {"label": "Haynes Boone: Treasury Seeks to Bar Investments in Foreign Superintelligence Developers", "url": "https://www.haynesboone.com/news/alerts/treasury-seeks-to-bar-investments-in-foreign-super-intelligence-developers"},
+          {"label": "Fortune: Treasury China/Russia AI/biotech investment rule", "url": "https://www.fortune.com/2026/10/23/treasury-china-russia-ai-biotech-investment-rule/"}
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "Big capital movements around AI infrastructure dominated: Blue Origin brings in more than $10 billion with OpenAI and Nvidia as investors, Anthropic moves into the Nasdaq-100 on an accelerated basis, and the bankruptcy sale of Character.AI reached the decisive hearing in court.",
+    "items": [
+      {
+        "company": "Blue Origin / OpenAI / Nvidia / Amazon",
+        "description": "On December 7, 2026, Blue Origin closed its first external funding round of more than $10 billion at a $140 billion valuation, led by Coatue and Jeff Bezos himself; OpenAI and Nvidia participated as investors alongside Amazon. The capital goes into a higher New Glenn launch cadence, the TeraWave satellite network and Project Sunrise, Nvidia's plan for AI data centers in orbit.",
+        "sources": [
+          {"label": "SiliconANGLE", "url": "https://siliconangle.com/2026/12/07/jeff-bezos-blue-origin-raises-10b-in-first-outside-funding-round/"},
+          {"label": "GeekWire", "url": "https://www.geekwire.com/2026/blue-origin-raises-10b-in-its-first-outside-funding-round-with-amazon-among-the-investors/"}
+        ]
+      },
+      {
+        "company": "Anthropic",
+        "description": "Nasdaq announced that it will add Anthropic (ticker ANT) to the Nasdaq-100 under the fast entry rule as of December 21, 2026 as part of the annual December reconstitution, only about 32 trading days after its market debut on November 19; JPMorgan estimates resulting index buying of around $12.7 billion. The full reconstitution list will be published on December 11, 2026 after market close.",
+        "sources": [
+          {"label": "Finviz/Nasdaq announcement", "url": "https://finviz.com/news/430113/anthropic-shares-rise-as-nasdaq-100-inclusion-is-scheduled-for-december-21-under-fast-entry-rule"},
+          {"label": "Bloomberg Government", "url": "https://news.bgov.com/artificial-intelligence/anthropic-to-join-nasdaq-100-at-annual-index-review"}
+        ]
+      },
+      {
+        "company": "Character.AI (Character Technologies)",
+        "description": "In the Chapter 11 proceedings before the Delaware bankruptcy court, the sale hearing took place before Judge Brendan Shannon on December 7/8, 2026: the consumer platform had been auctioned to Smirks and Pangs Acquisition LLC for $24.7 million plus consideration, while Disney Worldwide Services received a separate, non-exclusive IP license for $20 million. 42 attorneys general had previously tried to block the sale because of the chat data of more than 21 million US accounts.",
+        "sources": [
+          {"label": "Unite.AI", "url": "https://www.unite.ai/character-ai-selects-smirks-and-pangs-as-platform-buyer/"},
+          {"label": "Bloomberg Law/BGOV", "url": "https://news.bgov.com/bankruptcy-law/character-ai-consumer-platform-bidder-cleared-after-backer-named"}
+        ]
+      }
+    ]
+  }
+}

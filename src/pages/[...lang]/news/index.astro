@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SummaryDashboard from '../../../components/SummaryDashboard.astro';
+import { getReports } from '../../../lib/reports';
+import { langPaths, UI, type Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const reports = await getReports(lang);
+
+type Sidecars = Record<string, { default: any }>;
+const german: Sidecars = import.meta.glob('../../../../Reports/*_AI_Weekly.json', { eager: true });
+const english: Sidecars = lang === 'en' ? import.meta.glob('../../../../Reports/en/*_AI_Weekly.json', { eager: true }) : {};
+
+const summaries: Record<string, { intro: string; highlights: string[] } | null> = {};
+// English entries come last and replace the German ones.
+for (const [path, mod] of [...Object.entries(german), ...Object.entries(english)]) {
+  const m = path.match(/(\d{4}-\d{2}-\d{2})/);
+  if (m) summaries[m[1]] = mod.default?.executive_summary ?? null;
+}
+---
+<Base title={`AI Under the Hood — ${UI[lang].overviewTitle}`} reports={reports} lang={lang}>
+  <SummaryDashboard reports={reports} summaries={summaries} lang={lang} />
+</Base>
