@@ -63,5 +63,110 @@
       }
     ],
     "script": "Podcast/scripts/2026-12-20-mcp-apps.md"
+  },
+  {
+    "id": "2026-12-21-recursive-self-improvement",
+    "date": "2026-12-21",
+    "title": "Recursive Self-Improvement: What Really Exists Today",
+    "topic": "Recursive self-improvement",
+    "summary": "Walks through the real mechanisms behind AI systems improving themselves: archive-based self-modifying coding agents such as the Darwin Gödel Machine, evaluator-driven program evolution in AlphaEvolve, and weight-level self-training loops. The common thread is that every loop is bounded by an outside, automatic evaluator, which can be gamed. The episode works through a prompt-optimisation example with GEPA and the Microsoft Foundry Agent Optimizer, and covers measured limits: cost, objective hacking, and the open question of whether the improver itself gets better.",
+    "tags": [
+      "self-improvement",
+      "agents",
+      "evaluators",
+      "alphaevolve",
+      "prompt-optimization"
+    ],
+    "sources": [
+      {
+        "label": "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents (arXiv 2505.22954, v3 Mar 2026)",
+        "url": "https://arxiv.org/abs/2505.22954"
+      },
+      {
+        "label": "Huxley-Gödel Machine (arXiv 2510.21614)",
+        "url": "https://arxiv.org/abs/2510.21614"
+      },
+      {
+        "label": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving? (arXiv 2612.06167, Dec 2026)",
+        "url": "https://arxiv.org/abs/2612.06167"
+      },
+      {
+        "label": "AIDE2: autonomous rewriting of a research agent (arXiv 2609.26457, Sep 2026)",
+        "url": "https://arxiv.org/abs/2609.26457"
+      },
+      {
+        "label": "AlphaEvolve: A coding agent for scientific and algorithmic discovery (arXiv 2506.13131)",
+        "url": "https://arxiv.org/abs/2506.13131"
+      },
+      {
+        "label": "DeepMind blog: AlphaEvolve (May 2025)",
+        "url": "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+      },
+      {
+        "label": "Mathematical exploration and discovery at scale (arXiv 2511.02864)",
+        "url": "https://arxiv.org/abs/2511.02864"
+      },
+      {
+        "label": "Mind the Gap: Examining the Self-Improvement Capabilities of LLMs (arXiv 2412.02674)",
+        "url": "https://arxiv.org/abs/2412.02674"
+      },
+      {
+        "label": "Self-Rewarding Language Models (arXiv 2401.10020)",
+        "url": "https://arxiv.org/abs/2401.10020"
+      },
+      {
+        "label": "Self-Improvement in Language Models: The Sharpening Mechanism (arXiv 2412.01951)",
+        "url": "https://arxiv.org/abs/2412.01951"
+      },
+      {
+        "label": "R-Zero (arXiv 2508.05004)",
+        "url": "https://arxiv.org/abs/2508.05004"
+      },
+      {
+        "label": "Absolute Zero (arXiv 2505.03335)",
+        "url": "https://arxiv.org/abs/2505.03335"
+      },
+      {
+        "label": "SEAL: Self-Adapting Language Models (arXiv 2506.10943)",
+        "url": "https://arxiv.org/abs/2506.10943"
+      },
+      {
+        "label": "Is Model Collapse Inevitable? (arXiv 2404.01413)",
+        "url": "https://arxiv.org/abs/2404.01413"
+      },
+      {
+        "label": "GEPA: Reflective Prompt Evolution (arXiv 2507.19457)",
+        "url": "https://arxiv.org/abs/2507.19457"
+      },
+      {
+        "label": "DSPy GEPA source code",
+        "url": "https://raw.githubusercontent.com/stanfordnlp/dspy/main/dspy/teleprompt/gepa/gepa.py"
+      },
+      {
+        "label": "Microsoft Learn: Foundry Agent Optimizer overview",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview"
+      },
+      {
+        "label": "Microsoft Command Line: the agent optimization loop in Foundry",
+        "url": "https://commandline.microsoft.com/the-agent-optimization-loop-and-how-we-built-it-in-foundry/"
+      },
+      {
+        "label": "Evaluating AGENTS.md (arXiv 2602.11988)",
+        "url": "https://arxiv.org/abs/2602.11988"
+      },
+      {
+        "label": "METR: independent assessment of AI R&D acceleration at Anthropic (Nov 2026)",
+        "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+      },
+      {
+        "label": "OpenAI: Introducing GPT-5.3-Codex (Feb 2026)",
+        "url": "https://openai.com/index/introducing-gpt-5-3-codex/"
+      },
+      {
+        "label": "Anthropic: Risk report updates (Dec 2026)",
+        "url": "https://www.anthropic.com/news/risk-report-updates"
+      }
+    ],
+    "script": "Podcast/scripts/2026-12-21-recursive-self-improvement.md"
   }
 ]
