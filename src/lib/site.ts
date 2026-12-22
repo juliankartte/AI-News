@@ -1,1 +1,1 @@
-export const REPO_URL = 'https://github.com/juliankartte/AI-News';
+export const REPO_URL = 'https://github.com/juliankartte/aiunderthehood';

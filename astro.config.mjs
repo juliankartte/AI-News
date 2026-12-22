@@ -78,11 +78,11 @@ function rehypeReportTitle() {
   };
 }
 
-// GitHub Pages: served at https://juliankartte.github.io/AI-News/
-// -> site = origin, base = repo subpath. import.meta.env.BASE_URL becomes "/AI-News/".
+// GitHub Pages: served at https://juliankartte.github.io/aiunderthehood/
+// -> site = origin, base = repo subpath. import.meta.env.BASE_URL becomes "/aiunderthehood/".
 export default defineConfig({
   site: 'https://juliankartte.github.io',
-  base: '/AI-News',
+  base: '/aiunderthehood',
   trailingSlash: 'always',
   build: { format: 'directory' },
   markdown: {

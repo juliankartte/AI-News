@@ -5,7 +5,7 @@ import { langPaths, rootPath, UI, type Lang } from '../../lib/i18n';
 
 export const getStaticPaths = () => langPaths();
 
-// Build-time RSS feed (covers issue #15's core). Served at /AI-News/rss.xml and /AI-News/en/rss.xml
+// Build-time RSS feed (covers issue #15's core). Served at /aiunderthehood/rss.xml and /aiunderthehood/en/rss.xml
 export async function GET(context: APIContext) {
   const lang = context.props.lang as Lang;
   const reports = await getReports(lang);

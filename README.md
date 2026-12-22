@@ -2,7 +2,7 @@
 
 Weekly AI news for AI engineers and a podcast with technical deep dives. Both are researched and written by AI.
 
-**[Read the news](https://juliankartte.github.io/AI-News/en/news/)** ([Deutsch](https://juliankartte.github.io/AI-News/news/))  
+**[Read the news](https://juliankartte.github.io/aiunderthehood/en/news/)** ([Deutsch](https://juliankartte.github.io/aiunderthehood/news/))  
 **[Listen to the podcast on Spotify](https://open.spotify.com/show/0oIkKi5NieRbLTUuHae2VM)**
 
 ## Weekly: the news
@@ -16,7 +16,7 @@ A new report every Friday, covering the past seven days with a focus on the Micr
 - AI products and startups
 - Industry, policy and business news
 
-Every item has a relevance rating and a link to its source. The site is available in German and English, with full-text search and RSS feeds ([English](https://juliankartte.github.io/AI-News/en/rss.xml), [German](https://juliankartte.github.io/AI-News/rss.xml)).
+Every item has a relevance rating and a link to its source. The site is available in German and English, with full-text search and RSS feeds ([English](https://juliankartte.github.io/aiunderthehood/en/rss.xml), [German](https://juliankartte.github.io/aiunderthehood/rss.xml)).
 
 ## Podcast
 
@@ -29,7 +29,7 @@ Each episode takes one topic around AI models, agents and developer tools and go
 | Language | English                                             |
 | Format   | A conversation between a host and an expert         |
 
-Listen on [Spotify](https://open.spotify.com/show/0oIkKi5NieRbLTUuHae2VM) or on the [episode page](https://juliankartte.github.io/AI-News/en/podcast/), which also lists the sources of every episode.
+Listen on [Spotify](https://open.spotify.com/show/0oIkKi5NieRbLTUuHae2VM) or on the [episode page](https://juliankartte.github.io/aiunderthehood/en/podcast/), which also lists the sources of every episode.
 
 Scripts and voices are AI-generated. Mistakes are possible, so check the linked sources if it matters.
 

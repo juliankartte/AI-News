@@ -45,7 +45,7 @@ interface Props {
 
 const { title, reports, activeSlug, lang } = Astro.props;
 const t = UI[lang];
-const base = import.meta.env.BASE_URL;            // "/AI-News/"
+const base = import.meta.env.BASE_URL;            // "/aiunderthehood/"
 const home = rootPath(lang);
 const reportHref = (slug: string) => `${home}reports/${slug}/`;
 // The same page in the other language, for the switch in the topbar.
@@ -239,7 +239,7 @@ const filterMonths = [...new Set(reports.map((r) => r.iso.slice(0, 7)))]
   // as cards — the whole card links to the report (clear "click = open report").
   import { fmtDate, pageLang, UI } from '../lib/i18n';
 
-  const base = import.meta.env.BASE_URL; // "/AI-News/"
+  const base = import.meta.env.BASE_URL; // "/aiunderthehood/"
   const lang = pageLang();
   const t = UI[lang];
 

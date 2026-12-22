@@ -9,7 +9,7 @@ export const LANGS: Lang[] = ['de', 'en'];
 export const langPaths = () =>
   LANGS.map((lang) => ({ params: { lang: lang === 'de' ? undefined : lang }, props: { lang } }));
 
-/** Start URL of a language, e.g. "/AI-News/" or "/AI-News/en/". */
+/** Start URL of a language, e.g. "/aiunderthehood/" or "/aiunderthehood/en/". */
 export const rootPath = (lang: Lang) => `${import.meta.env.BASE_URL}${lang === 'en' ? 'en/' : ''}`;
 
 /** Language of the current page, for client scripts. */
@@ -124,7 +124,7 @@ const de = {
         result: ['Website', 'Deutsch und Englisch, mit Suche und RSS.'],
       },
       podcast: {
-        trigger: ['Montag und Mittwoch, 05:00', 'Ein geplanter Lauf startet den Agenten.'],
+        trigger: ['Montag und Mittwoch, 01:00', 'Ein geplanter Lauf startet den Agenten.'],
         research: ['Claude-Agent', 'Drei Teilagenten recherchieren, ein Review korrigiert das Skript.'],
         publish: ['GitHub Action', 'Azure Speech vertont das Skript, die MP3 liegt in Azure Blob Storage.'],
         result: ['Spotify und RSS', 'Dazu die Folge hier auf der Seite.'],
@@ -249,7 +249,7 @@ const en: typeof de = {
         result: ['Website', 'German and English, with search and RSS.'],
       },
       podcast: {
-        trigger: ['Monday and Wednesday, 05:00', 'A scheduled run starts the agent.'],
+        trigger: ['Monday and Wednesday, 01:00', 'A scheduled run starts the agent.'],
         research: ['Claude agent', 'Three subagents research, a review corrects the script.'],
         publish: ['GitHub Action', 'Azure Speech voices the script, the MP3 lives in Azure Blob Storage.'],
         result: ['Spotify and RSS', 'Plus the episode here on the site.'],
