@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+// Since Astro 7 the default Markdown processor is Sätteri; our own rehype plugins need the unified processor.
+import { unified } from '@astrojs/markdown-remark';
 
 // Wraps every <table> in <div class="table-wrap"> so wide report tables can scroll
 // horizontally instead of being clipped at the right edge (issue #22).
@@ -86,6 +88,8 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   markdown: {
-    rehypePlugins: [rehypeReportTitle, rehypeHeadingIds, rehypeTableWrap],
+    processor: unified({
+      rehypePlugins: [rehypeReportTitle, rehypeHeadingIds, rehypeTableWrap],
+    }),
   },
 });
