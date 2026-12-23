@@ -1,10 +1,10 @@
 [
   {
-    "id": "2026-12-21-recursive-self-improvement",
-    "date": "2026-12-21",
+    "id": "2026-12-23-recursive-self-improvement",
+    "date": "2026-12-23",
     "title": "Recursive Self-Improvement: What Really Exists Today",
     "topic": "Recursive self-improvement",
-    "summary": "Walks through the real mechanisms behind AI systems improving themselves: archive-based self-modifying coding agents such as the Darwin Gödel Machine, evaluator-driven program evolution in AlphaEvolve, and weight-level self-training loops. The common thread is that every loop is bounded by an outside, automatic evaluator, which can be gamed. The episode works through a prompt-optimisation example with GEPA and the Microsoft Foundry Agent Optimizer, and covers measured limits: cost, objective hacking, and the open question of whether the improver itself gets better.",
+    "summary": "What self-improvement for AI systems really means today: a loop in which something proposes a change, an automatic scorer measures it and the better versions survive. The episode explains the idea with a kitchen picture, walks through a prompt-optimisation example for a support-ticket router, and covers when the loop is worth setting up, how scorers get cheated, what it costs, and why it is still an open question whether the improver itself gets better.",
     "tags": [
       "self-improvement",
       "agents",
@@ -102,14 +102,14 @@
         "url": "https://www.anthropic.com/news/risk-report-updates"
       }
     ],
-    "script": "Podcast/scripts/2026-12-21-recursive-self-improvement.md"
+    "script": "Podcast/scripts/2026-12-23-recursive-self-improvement.md"
   },
   {
-    "id": "2026-12-23-agent-framework-workflows",
+    "id": "2026-12-23-agent-framework-workflow-graphs",
     "date": "2026-12-23",
     "title": "Workflow Graphs, Checkpoints and Orchestration Patterns in Microsoft Agent Framework",
     "topic": "Microsoft Agent Framework workflows",
-    "summary": "Microsoft Agent Framework lets you decide how much control flow the model owns: a graph of executors and edges run in supersteps, with checkpoints written at each step boundary, or a free agent loop. The episode explains the superstep model, what a checkpoint contains and how resume works, how the five orchestration patterns are built on the same engine, and where it breaks: re-run side effects, version-bound checkpoints, pickle-based storage and a lack of published measurements for the patterns.",
+    "summary": "Microsoft Agent Framework lets you choose how much of the route the model decides: a free agent loop or a workflow graph that is drawn in advance. The episode explains rounds and checkpoints with a taxi-versus-train picture, follows an expense-report example that survives a crash and a manager on vacation, and covers the ready-made multi-agent shapes, when to use which, and the pitfalls: repeated outside actions, version-bound saves and the security of checkpoint storage.",
     "tags": [
       "agent-framework",
       "workflows",
@@ -187,7 +187,7 @@
         "url": "https://github.com/microsoft/autogen"
       }
     ],
-    "script": "Podcast/scripts/2026-12-23-agent-framework-workflows.md"
+    "script": "Podcast/scripts/2026-12-23-agent-framework-workflow-graphs.md"
   },
   {
     "id": "2026-12-23-mcp-apps",
