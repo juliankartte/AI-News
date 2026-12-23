@@ -5,8 +5,8 @@ import { pathToFileURL } from 'node:url';
 import { loadAudio, loadEpisodes } from '../../src/lib/episodes.ts';
 import { parseScript, wordCount } from './script.ts';
 
-export const MIN_WORDS = 2300;
-export const MAX_WORDS = 3200;
+export const MIN_WORDS = 2200;
+export const MAX_WORDS = 3100;
 export const MAX_TURN_CHARS = 2000;
 const TOPIC_SECTIONS = ['## Warteschlange', '## Vorschläge', '## Zurückgestellt'];
 
