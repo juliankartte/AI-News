@@ -34,7 +34,7 @@ test('reports each broken rule', () => {
   const has = (errors: string[], pattern: RegExp) => assert.ok(errors.some((e) => pattern.test(e)), errors.join('\n'));
   has(checkPodcast(repo([episode, episode])), /duplicate id/);
   has(checkPodcast(repo([{ ...episode, date: '2026-12-22' }])), /does not start with date/);
-  has(checkPodcast(repo([{ ...episode, script: '../x.md' }])), /script must be/);
+  has(checkPodcast(repo([{ ...episode, script: '../x.md' }])), /"script"/); // the schema rejects other paths
   has(checkPodcast(repo([episode], null)), /script file missing/);
   has(checkPodcast(repo([episode], 'HOST: too short')), /words, expected/);
   has(checkPodcast(repo([episode], `${longScript}\nHOST: ${'x'.repeat(2001)}`)), /longer than/);

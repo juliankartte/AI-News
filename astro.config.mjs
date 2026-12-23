@@ -80,16 +80,66 @@ function rehypeReportTitle() {
   };
 }
 
+// Security: report Markdown is written by an LLM routine that reads web pages (prompt-injection risk).
+// Raw HTML is dropped (only <br>, used inside table cells, survives); links/images keep only
+// http(s)/mailto/relative/# targets; on* handlers and style attributes are removed.
+function rehypeStrictHtml() {
+  const SAFE_URL = /^(https?:|mailto:|\/|#|\.{0,2}\/)/i;
+  const walk = (node) => {
+    if (!node.children) return;
+    node.children = node.children.flatMap((child) => {
+      if (child.type === 'raw') {
+        return /^<br\s*\/?>$/i.test(child.value.trim())
+          ? [{ type: 'element', tagName: 'br', properties: {}, children: [] }]
+          : [];
+      }
+      if (child.type === 'element') {
+        for (const attr of ['href', 'src']) {
+          const value = child.properties?.[attr];
+          if (typeof value === 'string' && !SAFE_URL.test(value.trim())) delete child.properties[attr];
+        }
+        for (const key of Object.keys(child.properties ?? {})) {
+          if (/^on/i.test(key) || key === 'style') delete child.properties[key];
+        }
+        walk(child);
+      }
+      return [child];
+    });
+  };
+  return (tree) => walk(tree);
+}
+
 // GitHub Pages: served at https://juliankartte.github.io/aiunderthehood/
 // -> site = origin, base = repo subpath. import.meta.env.BASE_URL becomes "/aiunderthehood/".
 export default defineConfig({
   site: 'https://juliankartte.github.io',
   base: '/aiunderthehood',
   trailingSlash: 'always',
+  // CSP with hashes for Astro's inline scripts (no 'unsafe-inline' for scripts). Astro writes it as a <meta> tag.
+  // Third-party requests are not allowed; audio may come from the public Azure blob container.
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "media-src 'self' https://saainews.blob.core.windows.net",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'none'",
+        "frame-src 'none'",
+      ],
+      // 'wasm-unsafe-eval' is needed by Pagefind (WebAssembly).
+      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+      // Astro and Shiki emit inline style attributes; hashes are not possible there.
+      styleDirective: { resources: ["'self'", "'unsafe-inline'"] },
+    },
+  },
   build: { format: 'directory' },
   markdown: {
     processor: unified({
-      rehypePlugins: [rehypeReportTitle, rehypeHeadingIds, rehypeTableWrap],
+      rehypePlugins: [rehypeStrictHtml, rehypeReportTitle, rehypeHeadingIds, rehypeTableWrap],
     }),
   },
 });

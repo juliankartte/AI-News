@@ -33,6 +33,11 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # Same validation as in the routine: the data is written by an LLM and must be checked before it is
+      # given Azure rights (script path, word count, unique ids, audio files).
+      - name: Validate podcast data
+        run: npm run podcast:check
+
       - name: Find episodes without audio
         id: pending
         run: |

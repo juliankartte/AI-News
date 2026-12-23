@@ -96,6 +96,9 @@ function upload(file: string, blobName: string, account: string, container: stri
   return `https://${account}.blob.core.windows.net/${container}/${blobName}`;
 }
 
+// Upper limit per run: protects the Speech quota and the storage if episodes.json is manipulated.
+const MAX_EPISODES_PER_RUN = 5;
+
 async function main() {
   const { values } = parseArgs({
     options: {
@@ -107,7 +110,7 @@ async function main() {
   });
 
   if (values['list-pending']) {
-    for (const episode of pendingEpisodes()) console.log(episode.id);
+    for (const episode of pendingEpisodes().slice(0, MAX_EPISODES_PER_RUN)) console.log(episode.id);
     return;
   }
 
@@ -132,7 +135,7 @@ async function main() {
   const container = process.env.STORAGE_CONTAINER || 'podcast';
   const failed: string[] = [];
 
-  for (const episode of pendingEpisodes()) {
+  for (const episode of pendingEpisodes().slice(0, MAX_EPISODES_PER_RUN)) {
     const dir = mkdtempSync(join(tmpdir(), 'podcast-mp3-'));
     try {
       const mp3 = join(dir, `${episode.id}.mp3`);

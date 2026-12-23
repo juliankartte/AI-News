@@ -9,7 +9,7 @@ export const EpisodeSchema = z.strictObject({
   summary: z.string().min(1),
   tags: z.array(z.string().min(1)),
   sources: z.array(z.strictObject({ label: z.string().min(1), url: z.url({ protocol: /^https?$/ }) })).min(2),
-  script: z.string().min(1),
+  script: z.string().regex(/^Podcast\/scripts\/[a-z0-9-]+\.md$/),
 });
 
 export const EpisodesSchema = z.array(EpisodeSchema);
