@@ -1,7 +1,6 @@
 # Themen
 
 ## Warteschlange
-- Microsoft Agent Framework 1.0: Graph-Workflows, Checkpoints und Orchestrierungsmuster (Sequential, Concurrent, Handoff, Group Chat, Magentic-One) — wann ein deterministischer Workflow-Graph besser ist als eine freie Agenten-Schleife und wie Checkpoints bei Fehlern funktionieren. Primärquellen: Microsoft Agent Framework Devblog und Learn. Aussagen wie "AutoGen im Maintenance-Mode" nur mit Primärquelle verwenden.
 - Entra Agent ID: Identität und Zero Trust für KI-Agenten — wie Least Privilege für einen autonomen Agenten aussieht, der im Namen eines Nutzers handelt (On-Behalf-Of, Token-Exchange), und was Agenten-Identität von einem Service Principal unterscheidet. Auf OAuth-Konzepte und Berechtigungsmodell fokussieren, keine Preise oder SKUs nennen.
 - MCP wird zustandslos: was sich in der MCP-Spezifikation 2026-07-28 ändert (kein Initialize-Handshake, keine `Mcp-Session-Id`, Metadaten pro Anfrage, `server/discover`, MRTR für Rückfragen) — warum Sticky Sessions das Skalierungsproblem waren und was dafür aufgegeben wird. Anschluss an die MCP-Apps-Folge. Exakte Header- und Feldnamen gegen den Spec-Text prüfen.
 - Agentjacking: wie ein gefälschter Fehlerbericht über einen MCP-Server einen Coding-Agenten übernimmt (indirekte Prompt Injection) — warum Modelle Daten und Anweisungen nicht trennen können und welche Architekturen helfen (CaMeL, Privilegtrennung, Rule of Two) statt Filtern. Zahlen der Entdecker (z. B. 85 % Erfolgsquote) als Herstellerangabe kennzeichnen.
@@ -19,5 +18,8 @@
 - GEPA und reflektive Prompt-Optimierung — wie Textfeedback statt Skalar-Reward Prompts evolvieren lässt, im Vergleich zu RL mit GRPO
 - Reward Hacking und Evaluator-Gaming — dokumentierte Fälle (DGM, AlphaEvolve, Frontier-Modelle) und wie man Evaluatoren härtet
 - Model Collapse und synthetische Daten — wann Training auf eigenen Outputs funktioniert (Akkumulation, Verifier-Filter) und wann nicht
+- Checkpoint-Sicherheit und Idempotenz in Agenten-Workflows — Pickle-Deserialisierung als Angriffsfläche und warum Wiederaufnahme keine Exactly-once-Semantik für externe Seiteneffekte liefert
+- Multi-Agent vs. Single-Agent: wann zusätzliche Agenten messbar helfen — Skalierungsstudien (Aufgabenform, Fehlerverstärkung, Token-Kosten) statt Bauchgefühl
+- Durable Execution für KI-Agenten (Durable Task, Azure Functions) — wie Replay-basierte Ausführung sich von Framework-Checkpoints unterscheidet
 
 ## Zurückgestellt

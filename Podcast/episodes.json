@@ -168,5 +168,90 @@
       }
     ],
     "script": "Podcast/scripts/2026-12-21-recursive-self-improvement.md"
+  },
+  {
+    "id": "2026-12-23-agent-framework-workflows",
+    "date": "2026-12-23",
+    "title": "Workflow Graphs, Checkpoints and Orchestration Patterns in Microsoft Agent Framework",
+    "topic": "Microsoft Agent Framework workflows",
+    "summary": "Microsoft Agent Framework lets you decide how much control flow the model owns: a graph of executors and edges run in supersteps, with checkpoints written at each step boundary, or a free agent loop. The episode explains the superstep model, what a checkpoint contains and how resume works, how the five orchestration patterns are built on the same engine, and where it breaks: re-run side effects, version-bound checkpoints, pickle-based storage and a lack of published measurements for the patterns.",
+    "tags": [
+      "agent-framework",
+      "workflows",
+      "checkpointing",
+      "multi-agent",
+      "orchestration"
+    ],
+    "sources": [
+      {
+        "label": "Microsoft Agent Framework Version 1.0 (devblog, Apr 2026)",
+        "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/"
+      },
+      {
+        "label": "Microsoft Learn: Workflow checkpoints",
+        "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints"
+      },
+      {
+        "label": "Microsoft Learn: Workflow builder and execution (supersteps)",
+        "url": "https://learn.microsoft.com/en-us/agent-framework/concepts/workflows/builder-and-execution"
+      },
+      {
+        "label": "Microsoft Learn: Agent Framework overview (agents vs workflows)",
+        "url": "https://learn.microsoft.com/en-us/agent-framework/overview/"
+      },
+      {
+        "label": "Microsoft Learn: Magentic orchestration",
+        "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/magentic"
+      },
+      {
+        "label": "Microsoft Learn: Handoff orchestration",
+        "url": "https://learn.microsoft.com/en-us/agent-framework/workflows/orchestrations/handoff"
+      },
+      {
+        "label": "Microsoft Learn: AI agent orchestration patterns (Azure Architecture Center)",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      },
+      {
+        "label": "Agent Framework devblog: Interactive experiences, memory and resilient execution (Sep 2026)",
+        "url": "https://devblogs.microsoft.com/agent-framework/interactive-experiences-memory-and-resilient-execution/"
+      },
+      {
+        "label": "Agent Framework devblog: Orchestration patterns reach 1.0 (Jul 2026)",
+        "url": "https://devblogs.microsoft.com/agent-framework/agent-frameworks-orchestration-patterns-reach-1-0/"
+      },
+      {
+        "label": "microsoft/agent-framework repository (checkpoint samples, runner source, changelog)",
+        "url": "https://github.com/microsoft/agent-framework"
+      },
+      {
+        "label": "Magentic-One: A Generalist Multi-Agent System (arXiv 2411.04468)",
+        "url": "https://arxiv.org/abs/2411.04468"
+      },
+      {
+        "label": "Why Do Multi-Agent LLM Systems Fail? (arXiv 2503.13657)",
+        "url": "https://arxiv.org/abs/2503.13657"
+      },
+      {
+        "label": "Towards a Science of Scaling Agent Systems (arXiv 2512.08296)",
+        "url": "https://arxiv.org/abs/2512.08296"
+      },
+      {
+        "label": "Anthropic: How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+      },
+      {
+        "label": "Pregel: A System for Large-Scale Graph Processing (SIGMOD 2010)",
+        "url": "https://kowshik.github.io/JPregel/pregel_paper.pdf"
+      },
+      {
+        "label": "The Register: AI agent framework vulnerabilities presented at Black Hat (Aug 2026)",
+        "url": "https://www.theregister.com/security/2026/08/05/prompt-injection-isnt-the-bug-ai-agent-frameworks-are/5283585"
+      },
+      {
+        "label": "microsoft/autogen README (archived notice)",
+        "url": "https://github.com/microsoft/autogen"
+      }
+    ],
+    "script": "Podcast/scripts/2026-12-23-agent-framework-workflows.md"
   }
 ]
