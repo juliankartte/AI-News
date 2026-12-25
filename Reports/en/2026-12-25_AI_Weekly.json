@@ -1,0 +1,707 @@
+{
+  "date": "2026-12-25",
+  "period": "2026-12-18/2026-12-25",
+  "executive_summary": {
+    "intro": "The week of December 18–25, 2026 was shaped by Anthropic's Claude Opus 5.6 and Sonnet 5.6, which were available in Microsoft Foundry, GitHub Copilot and Claude Code within hours, by OpenAI's Voyager early-access program with GPT-Ada, and by several AI acquisitions (SAP/Pigment, Palo Alto Networks/Terra Security, micro1/OpenHands).",
+    "highlights": [
+      "Claude Opus 5.6 and Sonnet 5.6: Anthropic released both models on December 21 at unchanged prices, and they are immediately available in Microsoft Foundry, GitHub Copilot (GA) and Claude Code – for Microsoft partners with data retention notes for Copilot admins.",
+      "OpenAI Voyager and GPT-Ada: OpenAI launches an early-access program for selected enterprises with the unreleased GPT-Ada model, which starts in parallel as a private preview in Microsoft Foundry and GitHub Copilot.",
+      "Azure governance: Microsoft adds a tag to Foundry for blocking preview features, an egress control walkthrough for hosted agents, and budgets for autonomous agent loops in Agent Framework 1.29.0.",
+      "AI M&A at year-end: SAP is in exclusive talks to acquire the planning platform Pigment, Palo Alto Networks plans to buy Terra Security, and Cohere has completed its merger with Aleph Alpha.",
+      "Agent security: Google DeepMind introduced a real-time security agent against prompt injection, and a new arXiv paper shows that the official graders of many agent benchmarks distort rankings."
+    ]
+  },
+  "models": {
+    "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on December 21; on the same day OpenAI introduced the Voyager early-access program with GPT-Ada as well as the cyber-specialized model GPT-6.2 Cyber. Moonshot added Kimi K3.2 Flash, an inexpensive multimodal model with 1 million tokens of context.",
+    "items": [
+      {
+        "name": "Claude Opus 5.6 and Claude Sonnet 5.6",
+        "provider": "Anthropic",
+        "type": "LLM (frontier, text/vision/agentic)",
+        "highlight": "Released on December 21, 2026. Opus 5.6 costs an unchanged $4 input / $20 output per million tokens, Sonnet 5.6 costs $2 / $10 and is now the default model in the Free plan. According to Anthropic (vendor figures, highest effort level), FrontierCode 2.0 rises for Opus from 47.3% to 57.6%, Terminal-Bench 4.1 from 69.2% to 73.0% and AutomationBench 1.5 from 27% to 63%; Sonnet 5.6 reaches 52.1% on FrontierCode 2.0 but, at 67.9% on Terminal-Bench 4.1, is slightly below Sonnet 5.5 (68.8%). Thinking is always on via the API; new classifiers mostly redirect blocked requests to an earlier model. An Opus 5.6 fast mode (up to 2.5x speed, $8 / $40) is initially available on Google Cloud. Also available on AWS and in Microsoft Foundry (model IDs claude-opus-5-6 and claude-sonnet-5-6); the announcement does not state the context window size.",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "Anthropic: Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+            "url": "https://www.anthropic.com/news/claude-opus-5-6"
+          }
+        ]
+      },
+      {
+        "name": "OpenAI Voyager and GPT-Ada",
+        "provider": "OpenAI",
+        "type": "Early-access program / LLM (code, 3D, robotics, chip design)",
+        "highlight": "Introduced on December 21, 2026. Voyager is an invitation-only program for enterprises and research institutions; GPT-Ada is the first model in it (partners include AMD, Shopify and Epic Games). Vendor figures: on a 64-bit RISC-V core task, 90% of designs meet all criteria, with on average 5.0x the throughput of the reference core (GPT-6.3 Astra: 2.1x); on GDPx it reaches 37.1 versus 15.6 for Claude Fable 5.2. Under the Preparedness Framework, GPT-Ada is rated Critical for cybersecurity and High for bio/chemistry and AI self-improvement. Prices and public access are not stated, and the benchmarks are not independently verified.",
+        "relevance": "high",
+        "sources": [
+          {
+            "label": "OpenAI: Voyager",
+            "url": "https://openai.com/index/voyager"
+          }
+        ]
+      },
+      {
+        "name": "GPT-6.2 Cyber",
+        "provider": "OpenAI",
+        "type": "LLM (cybersecurity specialist model)",
+        "highlight": "Announced on December 21, 2026: the model is meant to find exploit chains, patch the underlying bugs and test its own patches. According to OpenAI (vendor figures), it achieves arbitrary code execution in 82.7% of cases on ExploitBench Plus (Gemini Titanium: 63.5%) and solves 100% of tasks on RemoteExploitBench at maximum reasoning. Access only via the new Daybreak program (Red: selected customers, also via Amazon Bedrock; Blue: a larger group, broader access planned for the new year). Prices are not stated.",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "OpenAI: Introducing GPT-6.2 Cyber",
+            "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+          }
+        ]
+      },
+      {
+        "name": "Kimi K3.2 Flash",
+        "provider": "Moonshot AI",
+        "type": "LLM (multimodal, smaller Flash model)",
+        "context": "1 million tokens",
+        "highlight": "Released on December 22, 2026 as Moonshot's first Flash model, with native image and video input; currently runs in Kimi.com and the Kimi app, API access is to follow soon and open weights in the coming weeks. Planned API prices: $0.30 input / $1.20 output per million tokens. Moonshot cites 83.9 on MMMU-Pro (Claude Opus 5.5: 87.7). According to SiliconANGLE (secondary source), Artificial Analysis found the model very verbose (about 277,000 tokens per task versus a median of about 79,700), which can eat up the price advantage.",
+        "relevance": "medium",
+        "sources": [
+          {
+            "label": "Kimi: Kimi K3.2 Flash",
+            "url": "https://www.kimi.com/blog/kimi-k3-2-flash"
+          },
+          {
+            "label": "SiliconANGLE: Moonshot launches Kimi K3.2 Flash",
+            "url": "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work"
+          }
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "summary": "The week was shaped by Claude Opus 5.6 and Sonnet 5.6 in Claude Code; in addition there were Copilot for JetBrains updates with MCP elicitation and larger releases in the OpenAI Agents SDK (including a jump to MCP SDK 2.x) and in the LangChain ecosystem. No new MCP specification was published; Cursor, Cline, DSPy and LlamaIndex had no releases in the period.",
+    "items": [
+      {
+        "name": "Claude Code v2.1.354 to v2.1.358",
+        "release": "v2.1.354 – v2.1.358",
+        "date": "2026-12-21",
+        "relevance": "high",
+        "description": "Claude Code v2.1.354 (Dec 21) makes Opus 5.6 and Sonnet 5.6 (each with 1M context) the default on most plans and providers; on Enterprise plans the models are initially disabled and the default stays Opus 5.5 until an admin enables them. Effort starts at medium for the 5.6 models, and saved 5.5 settings for /effort and /autocompact are not carried over. New are fast mode for Opus 5.6 on Google Vertex, file transfer to and from connectors, and the sandbox setting sandbox.filesystem.ask. v2.1.355 to v2.1.357 (Dec 22–23) are pure bugfix releases; v2.1.358 (Dec 24) also checks rm calls without an explicit target in Git Bash on Windows in auto mode.",
+        "sources": [
+          {
+            "label": "GitHub: anthropics/claude-code Releases",
+            "url": "https://github.com/anthropics/claude-code/releases"
+          }
+        ]
+      },
+      {
+        "name": "GitHub Copilot for JetBrains: Automations cron trigger, MCP elicitation and remote sessions",
+        "date": "2026-12-24",
+        "relevance": "medium",
+        "description": "New in preview are cron triggers for Automations (scheduled agent tasks); Assisted Approvals for Copilot agent sessions are now GA. Also new are MCP elicitation (answering input requests from an MCP server during a tool call in chat or the browser), the \"No proxy for\" proxy setting for internal MCP servers, remote sessions in a connected remote environment, and Autopilot in the agent mode picker. If sandbox is enabled in the enterprise managed settings, the local harness is disabled.",
+        "sources": [
+          {
+            "label": "GitHub Changelog: Automations cron trigger and more in Copilot for JetBrains",
+            "url": "https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+          }
+        ]
+      },
+      {
+        "name": "OpenAI Agents SDK (Python) v0.29.0 and v0.30.0",
+        "release": "v0.29.0 / v0.30.0",
+        "date": "2026-12-24",
+        "relevance": "medium",
+        "description": "v0.29.0 (Dec 21) brings an optional A2A agent executor (Agent2Agent), cooperative cancellation for non-streaming runner tasks and fixes for, among others, A2A agent card validation and MCP retry backoff. v0.30.0 (Dec 24) makes the input format of the initial guardrails configurable and fixes resume and checkpoint problems. Notable is the dependency bump of the mcp package from 1.30.0 to 2.3.0, i.e. a major jump of the MCP Python SDK; the release notes contain no migration guidance, so check compatibility before upgrading.",
+        "sources": [
+          {
+            "label": "GitHub: openai-agents-python v0.30.0",
+            "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+          },
+          {
+            "label": "GitHub: openai/openai-agents-python Releases",
+            "url": "https://github.com/openai/openai-agents-python/releases"
+          }
+        ]
+      },
+      {
+        "name": "LangChain ecosystem: langchain 1.7.1, langchain-anthropic 1.9.3, langgraph 1.3.6",
+        "release": "langchain 1.7.1 / langchain-anthropic 1.9.3 / langgraph 1.3.6",
+        "date": "2026-12-22",
+        "relevance": "medium",
+        "description": "langchain-anthropic 1.9.3 (Dec 22) adds support for Claude Opus 5.6 and Sonnet 5.6 and parses structured output from the last text block. langchain 1.7.1 (Dec 21) applies the default trace policy to the model node, fixes IPv6 detection and checks new and edited user messages in PIIMiddleware. Several packages now support Python 3.15. langgraph 1.3.6 (Dec 22) adds per-entry search text in TranscriptChannel.",
+        "sources": [
+          {
+            "label": "GitHub: langchain-ai/langchain Releases",
+            "url": "https://github.com/langchain-ai/langchain/releases"
+          },
+          {
+            "label": "GitHub: langchain-ai/langgraph Releases",
+            "url": "https://github.com/langchain-ai/langgraph/releases"
+          }
+        ]
+      },
+      {
+        "name": "CrewAI 1.15.54",
+        "release": "1.15.54",
+        "date": "2026-12-19",
+        "relevance": "low",
+        "description": "Small bugfix release: fixes importing crewai and crewai-tools after a default installation. No new features.",
+        "sources": [
+          {
+            "label": "GitHub: crewAIInc/crewAI Releases",
+            "url": "https://github.com/crewAIInc/crewAI/releases"
+          }
+        ]
+      }
+    ]
+  },
+  "opensource": {
+    "summary": "The week mainly brings new inference and agent infrastructure on a small scale: a pure Rust/Metal inference engine for Apple Silicon, a tool for detecting dead neurons, and several agent security and memory tools. All benchmarks are self-reported by the authors; caution is warranted for some repos with conspicuously many stars within a few days.",
+    "items": [
+      {
+        "name": "inferrax (erfanzar/inferrax)",
+        "languageType": "Rust / Metal 4.1 (inference engine)",
+        "stars": "671",
+        "date": "2026-12-22",
+        "relevance": "high",
+        "description": "Pure inference engine and OpenAI/Anthropic-compatible server for Apple Silicon (macOS only) that reads MLX SafeTensors checkpoints directly via mmap – without Python, MLX runtime or llama.cpp; text only. Self-measured on an M5 Max: Qwen4-35B-A3B 182.8 tok/s versus 81.5 tok/s with MLX (2.2x) at 11–12.5 GiB instead of 19.72 GiB peak memory, with DFlash2 and MXFP4 274.9 tok/s (3.37x). MXFP4 costs quality (mean KLD about 0.078, top-1 agreement 86.5%). The Anthropic endpoint can be used with Claude Code via ANTHROPIC_BASE_URL. Repo created on December 22, 2026, no release yet, MIT license.",
+        "sources": [
+          {
+            "label": "GitHub: erfanzar/inferrax",
+            "url": "https://github.com/erfanzar/inferrax"
+          }
+        ]
+      },
+      {
+        "name": "weight-xray (aktor-lab/weight-xray)",
+        "languageType": "Python (CLI toolkit)",
+        "stars": "93",
+        "date": "2026-12-22",
+        "relevance": "high",
+        "description": "CPU-only toolkit (v0.5.0) that finds and safely removes dead neurons in open-weight LLMs without downloading entire shards: it reads tensor data via HTTP range requests. A neuron counts as dead if an entire output column is zero. Self-reported findings: NemoChonk-Flash-422B-A24B-Preview (MXFP4) 17.48% exactly dead neurons, the Mistral series from Mixtral-8x7B to Large-4 0.00%. Pruning is not guaranteed to be bit-exact, and downstream evaluation is recommended. Repo created on December 22, 2026, MIT.",
+        "sources": [
+          {
+            "label": "GitHub: aktor-lab/weight-xray",
+            "url": "https://github.com/aktor-lab/weight-xray"
+          }
+        ]
+      },
+      {
+        "name": "agentaudit (abdelrahmanwesamgad/agentaudit)",
+        "languageType": "Rust (CLI, no dependencies)",
+        "stars": "246",
+        "date": "2026-12-21",
+        "relevance": "medium",
+        "description": "Read-only CLI that checks cloned repos for risky agent and editor configuration before opening them: auto-run tasks, hooks and MCP servers that load code, overly broad permissions and exposed keys (only type and length are reported). Severity levels HIGH/MEDIUM/LOW, JSON output, GitHub Action available. According to the author, of 287 public repos with folder-open tasks, 51 had malicious-looking code. Heuristic, false positives possible. License since v0.1.26 is MIT + Commons Clause (not freely usable commercially). Relevant for consulting projects with coding agents.",
+        "sources": [
+          {
+            "label": "GitHub: abdelrahmanwesamgad/agentaudit",
+            "url": "https://github.com/abdelrahmanwesamgad/agentaudit"
+          }
+        ]
+      },
+      {
+        "name": "lfm3-metal and LFM3-DFlash2 drafters (Liquid AI)",
+        "languageType": "Metal / Swift-C runtime (reference inference engine)",
+        "stars": "47",
+        "date": "2026-12-21",
+        "relevance": "medium",
+        "description": "Liquid AI releases speculative decoding drafters (LFM3-1.7B-DFlash2, LFM3-VL-2B-DFlash2) that predict a block of future tokens in one pass; the target model verifies them in one forward pass, and the output stays identical. The reference engine lfm3-metal runs on Apple Silicon (M5 or newer) and iPhone (A19+). Measured (4-bit, batch 1): M5 Max LFM3-1.7B 1,353 vs. 400 tok/s (3.4x); Samsung Galaxy S26 Ultra 178 vs. 40 tok/s (4.5x). Neither the blog nor the README names a license.",
+        "sources": [
+          {
+            "label": "Hugging Face Blog: Up to 4.5x faster LFM3 with DFlash2 drafters",
+            "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+          },
+          {
+            "label": "GitHub: Liquid4All/lfm3-metal",
+            "url": "https://github.com/Liquid4All/lfm3-metal"
+          }
+        ]
+      },
+      {
+        "name": "NemoSand (RNA4219/NemoSand)",
+        "languageType": "Python (research tooling, llama.cpp patches)",
+        "stars": "254",
+        "date": "2026-12-20",
+        "relevance": "medium",
+        "description": "Experimental method for transferring an Engram lookup table (196.6B parameters, donor: DeepSeek-V4.1-Flash-1214) across tokenizers and architectures onto a frozen model without modifying either of the two GGUF files; additional VRAM requirement about 153 MiB. Author results: AAII-128 from 60/128 to 71/128 (p = 0.0074); AA-Omniscience-100 from 14.0% to 18.0%, but not significant (p = 0.2188). The README itself states the significance gaps. License: \"MIT + NO CLAUDE\" (MITNC-1.0), i.e. not standard MIT.",
+        "sources": [
+          {
+            "label": "GitHub: RNA4219/NemoSand",
+            "url": "https://github.com/RNA4219/NemoSand"
+          }
+        ]
+      },
+      {
+        "name": "baremetal.llm (quanliew28/baremetal.llm)",
+        "languageType": "Rust (bare-metal kernel)",
+        "stars": "233",
+        "date": "2026-12-22",
+        "relevance": "medium",
+        "description": "Alpha research project (0.1.0-alpha.1): a Rust kernel without an operating system that boots a Xiaomi POCO F3 directly into an LLM via fastboot; the same engine also runs as an Android app, CLI and in QEMU. Reported: Qwen3.5 0.8B bare metal 26.5 tok/s; the Android app reaches 40.4 vs. 33.3 tok/s generation compared with llama.cpp (CPU, Q4_K_M). Only one device tested, security reviews internal and AI-assisted. Apache-2.0. More of a technical curiosity than productively usable.",
+        "sources": [
+          {
+            "label": "GitHub: quanliew28/baremetal.llm",
+            "url": "https://github.com/quanliew28/baremetal.llm"
+          }
+        ]
+      },
+      {
+        "name": "pretrain-index (Sudhendra/pretrain-index)",
+        "languageType": "TypeScript/Markdown (knowledge base with REST API and MCP server)",
+        "stars": "1.8k",
+        "date": "2026-12-19",
+        "relevance": "medium",
+        "description": "Markdown-based knowledge base on pre-training techniques for foundation models, intended for humans and AI agents: according to the README 360 technique specifications, 1,480 typed graph edges, 39 milestone recipes and 1,121 canonicalized sources, with evidence graded from T1 (replicated ablations) to T5 (untested hypotheses). Access via a SQLite-backed REST API and an MCP server with 15 read-only tools. CC0 license. The counts in the About field and README differ slightly.",
+        "sources": [
+          {
+            "label": "GitHub: Sudhendra/pretrain-index",
+            "url": "https://github.com/Sudhendra/pretrain-index"
+          }
+        ]
+      },
+      {
+        "name": "Pirate Context Protocol (thom-heinrich/piratecontextprotocol)",
+        "languageType": "Python (protocol and reference server 0.5.10)",
+        "stars": "777",
+        "date": "2026-12-20",
+        "relevance": "low",
+        "description": "Open protocol that lets agents use applications through ordinary HTTPS links restricted by the owner, without a plugin or SDK; positioned as a complement to MCP. Writes run as atomic batches with dry run and receipts. The README itself admits the central risk: writing via GET violates HTTP semantics, and a link prefetch could trigger a write action. Security model questionable for enterprise use; the star count seems high for a project of this age. MIT.",
+        "sources": [
+          {
+            "label": "GitHub: thom-heinrich/piratecontextprotocol",
+            "url": "https://github.com/thom-heinrich/piratecontextprotocol"
+          }
+        ]
+      },
+      {
+        "name": "BloodDB (0xkernveil/BloodDB)",
+        "languageType": "Blood (language, pre-alpha) with Python, C, Node.js and MCP bindings",
+        "stars": "75",
+        "date": "2026-12-23",
+        "relevance": "low",
+        "description": "Embedded, versioned single-file database for local data and agent memory (\"Git for local data & AI agent memory\"): snapshots, branches for isolated agent work, field diffs, 3-way merges, cosine vector search and BM25 text search, plus MCP tools. Author benchmarks (Apple M4): point get on a 1 GiB DB 2.01 ms p95, exact vector search over 10,000 x 768d 14.08 ms p95. Limitations per README: pre-alpha, one writer per file, unencrypted, no ANN indexes. MIT. Conceptually interesting, not yet production-ready.",
+        "sources": [
+          {
+            "label": "GitHub: 0xkernveil/BloodDB",
+            "url": "https://github.com/0xkernveil/BloodDB"
+          }
+        ]
+      },
+      {
+        "name": "ElasticKV (jjiantong/ElasticKV)",
+        "languageType": "Python (vLLM 0.15.0 extension, CUDA/ROCm)",
+        "stars": "3",
+        "date": "2026-12-21",
+        "relevance": "low",
+        "description": "Mixed-fidelity KV cache runtime for LLM serving from the paper \"Does Execution Require Target KV Fidelity?\": under GPU memory pressure, requests continue on compact BASE KV states and are asynchronously lifted back to TARGET fidelity. Requirements: Python 3.12, FP16, decoder-only models, single GPU or single-node TP. The README states no measurements. Apache-2.0. Pure research repo with 3 stars.",
+        "sources": [
+          {
+            "label": "GitHub: jjiantong/ElasticKV",
+            "url": "https://github.com/jjiantong/ElasticKV"
+          }
+        ]
+      },
+      {
+        "name": "LeRobot StreamingLeRobotDataset",
+        "languageType": "Python (extension of the LeRobot library)",
+        "date": "2026-12-22",
+        "relevance": "low",
+        "description": "New episode-based streaming loader for robot datasets of over 100 TB that reads episodes directly from the Hugging Face Hub without a local video copy. Figures from the blog: π0.5 training over 8 hours on 4x H100 at 42.5 samples/s per node and only 0.52% wait time for data; on the SO-101 dataset with 4 workers 607 vs. 283 samples/s (2.1x). Available on the main branch. Note: a feature of an existing library, not a new project.",
+        "sources": [
+          {
+            "label": "Hugging Face Blog: Streaming 100 TB+ Robot Datasets",
+            "url": "https://huggingface.co/blog/lerobot/streaming-dataloader"
+          }
+        ]
+      }
+    ]
+  },
+  "azure": {
+    "summary": "The week was shaped by new models in Microsoft Foundry and GitHub Copilot: Claude Opus 5.6 and Sonnet 5.6 are GA, and GPT-Ada starts as a private preview. There are also governance news items (a lock for preview features, egress controls) and an Agent Framework release; the Christmas week was otherwise quiet.",
+    "items": [
+      {
+        "title": "Claude Opus 5.6 and Sonnet 5.6 generally available in Microsoft Foundry",
+        "product": "Microsoft Foundry / Anthropic Claude",
+        "date": "2026-12-21",
+        "relevance": "high",
+        "description": "Both models are GA in Microsoft Foundry: Opus 5.6 as Global Standard (hosted by Anthropic), Sonnet 5.6 as Global Standard and US Datazone. Prices per 1 million tokens: Opus 5.6 $4 input / $20 output (cache hit $0.20), Sonnet 5.6 $2 / $10. Developers can define fallbacks that route flagged requests to another Claude model; according to the post, the models are also available in GitHub Copilot, Microsoft 365 Copilot and Copilot Studio and can be combined with Foundry Agent Service, Microsoft Agent Framework, Entra ID/RBAC and Foundry Control Plane. Not stated: context window, benchmarks, rate limits. Practical benefit for partners: customers who prefer Claude can implement agent projects entirely within the Azure governance framework; with Global Standard, however, data stays hosted at Anthropic, which is relevant for data residency discussions (US Datazone for Sonnet only).",
+        "sources": [
+          {
+            "label": "Tech Community: Claude Opus 5.6 and Claude Sonnet 5.6 now available in Microsoft Foundry",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/claude-opus-5-6-and-claude-sonnet-5-6-now-available-in-microsoft-foundry/4583401"
+          }
+        ]
+      },
+      {
+        "title": "GPT-Ada as private preview in Foundry and GitHub Copilot; GPT-6.3 Astra with Provisioned Throughput",
+        "product": "Microsoft Foundry / OpenAI GPT-Ada / GitHub Copilot",
+        "date": "2026-12-21",
+        "relevance": "high",
+        "description": "GPT-Ada is available in Microsoft Foundry as a private preview for selected customers (application and eligibility review required); deployment types: Global Standard and Data Zone Standard (US and EU). Use cases per Microsoft: multi-agent software development, scientific workflows, code for interactive 3D scenes and audio and video understanding; also Entra ID (keyless), prompt injection protection and Azure Budgets. In parallel, GPT-Ada starts as a private preview in GitHub Copilot for selected Business and Enterprise customers (access via the GitHub account team, admins control it via model policy). For GPT-6.3 Astra, the post adds Global and Data Zone (US) Provisioned Throughput as well as Data Zone Standard (US, EU, APAC). Practical benefit for partners: interested customers should apply for preview access now via the Microsoft or GitHub account team; for production Astra workloads there are now PTU options including EU/APAC data zones.",
+        "sources": [
+          {
+            "label": "Azure Blog: GPT-Ada joins 6.3 Astra in Microsoft Foundry",
+            "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/"
+          },
+          {
+            "label": "GitHub Changelog: GPT-Ada is now in private preview for GitHub Copilot",
+            "url": "https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+          }
+        ]
+      },
+      {
+        "title": "Claude Opus 5.6 and Sonnet 5.6 GA in GitHub Copilot: policy notes on data retention",
+        "product": "GitHub Copilot",
+        "date": "2026-12-21",
+        "relevance": "high",
+        "description": "Both Claude models are GA in GitHub Copilot (Opus 5.6 in Pro+, Max, Business and Enterprise, Sonnet 5.6 additionally in Pro) and available in the model picker of VS Code, Visual Studio, Copilot CLI, Cloud Agent, JetBrains, Xcode and Eclipse (gradual rollout). Important for admins: Opus 5.6 is disabled by default for organizations without Zero Data Retention (ZDR) because Anthropic retains prompts and outputs for safety classifiers (no training); an admin must actively enable the policy. Sonnet 5.6 follows the normal standard model enablement. Practical benefit for partners: for Copilot rollouts, policy settings and data retention for Opus 5.6 should be clarified in advance, especially in regulated industries.",
+        "sources": [
+          {
+            "label": "GitHub Changelog: Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot",
+            "url": "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+          }
+        ]
+      },
+      {
+        "title": "Foundry Project API: blocking preview features for all callers via tag",
+        "product": "Microsoft Foundry",
+        "date": "2026-12-18",
+        "relevance": "high",
+        "description": "Resource admins can block preview calls to the Foundry Project API for all callers (SDKs, REST, custom integrations): tag DISABLE_PREVIEW_FEATURES=true on the Foundry resource. The gateway rejects requests with 403 and error code PreviewFeaturesDisabled if the api-version contains \"preview\"; there are no per-feature exceptions. Not covered include the ARM management plane and the Azure OpenAI, Speech and Language endpoints. Practical benefit for partners: a simple governance lever to restrict production and regulated environments to GA features; test in a non-production resource first.",
+        "sources": [
+          {
+            "label": "Foundry Blog: Disable Preview Features on the Foundry Project API",
+            "url": "https://devblogs.microsoft.com/foundry/disable-preview-features-on-the-foundry-project-api/"
+          }
+        ]
+      },
+      {
+        "title": "Meta Muse models in Microsoft Foundry (Wonder 1.0, Spark 1.3, Ember 1.1)",
+        "product": "Microsoft Foundry / Meta Muse",
+        "date": "2026-12-18",
+        "relevance": "medium",
+        "description": "Three models from Meta Superintelligence Labs are available in Foundry (Global Standard). Prices per 1 million tokens: Muse Wonder $4.00 input / $20.00 output, Spark 1.3 $1.25 / $4.25, Ember 1.1 $0.07 / $0.35. Spark and Ember have 1M tokens of context, and Ember accepts text, image, audio and video. The benchmarks come from Meta or third parties, not from Microsoft. The post contradictorily names both public preview and GA. Practical benefit for partners: Ember is a very inexpensive option for high-volume classification and sorting workloads; check the actual status in the portal before making commitments to customers.",
+        "sources": [
+          {
+            "label": "Tech Community: Announcing availability of Muse models from Meta in Microsoft Foundry",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/announcing-availability-of-muse-models-from-meta-in-microsoft-foundry/4582214"
+          }
+        ]
+      },
+      {
+        "title": "GPT-Live-1.2 in Foundry: real-time voice with live video via WebRTC",
+        "product": "Microsoft Foundry / Azure OpenAI Realtime API",
+        "date": "2026-12-18",
+        "relevance": "medium",
+        "description": "GPT-Live-1.2 is available in Foundry via the Azure OpenAI Realtime API (WebRTC or WebSocket). New compared with 1.1: native live video via WebRTC in the same session, better speech intelligibility in noisy environments and more reliable following of spoken instructions. Prices per minute: active audio $0.05, audio plus video $0.07, standby $0.02. An EU Data Zone is planned but not yet available. Practical benefit for partners: suitable for contact centers, field service and helpdesk; for EU customers with data residency requirements, the missing EU Data Zone is currently a blocker.",
+        "sources": [
+          {
+            "label": "Tech Community: GPT-Live-1.2 in Microsoft Foundry",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-live-1-2-in-microsoft-foundry-smarter-more-steerable-real-time-voice/4583700"
+          }
+        ]
+      },
+      {
+        "title": "Microsoft Agent Framework Python 1.29.0: budgets for autonomous agent loops",
+        "product": "Microsoft Agent Framework",
+        "date": "2026-12-18",
+        "relevance": "medium",
+        "description": "Python release 1.29.0 adds token, cost and time budgets for AgentLoopMiddleware along with loop signals for steering or stopping autonomous runs, MCP server identity in telemetry spans and structured logs for shell execution. Changes: AG-UI ACTIVITY_SNAPSHOT events no longer contain executor input and output data, and the Claude package requires Claude Agent SDK 0.2.158 or newer. Practical benefit for partners: cost and time budgets are a concrete building block for operating autonomous agents at customers in a plannable and billable way; heed the breaking changes when updating (including 1.28.0: split of the Foundry hosting package).",
+        "sources": [
+          {
+            "label": "GitHub: microsoft/agent-framework python-1.29.0",
+            "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0"
+          }
+        ]
+      },
+      {
+        "title": "Hosted agents in Foundry: network egress controls step by step",
+        "product": "Microsoft Foundry Agent Service",
+        "date": "2026-12-21",
+        "relevance": "low",
+        "description": "Walkthrough of the egress controls for hosted agents that are already GA (transform rules and secret references remain in preview). Rules live in an RAI policy at account level with mode Audit or Enforced, defaultAction (e.g. Deny) and ordered rules; the first matching rule applies. Recommended: audit phase first, then Enforced. Pitfalls: in audit mode, transform and rewrite are still executed, and rule order is decisive. The date in the post is inconsistent; the feature itself already went GA in November. Practical benefit for partners: practical guide for security reviews and landing zone designs with an allowlist for outbound agent traffic.",
+        "sources": [
+          {
+            "label": "Tech Community: Hosted agent network egress controls in Foundry, step by step",
+            "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/hosted-agent-network-egress-controls-in-foundry-step-by-step/4583398"
+          }
+        ]
+      }
+    ]
+  },
+  "products": {
+    "summary": "The holiday week brought no mega funding rounds, but several acquisitions (SAP/Pigment, Palo Alto Networks/Terra Security, micro1/OpenHands) and new agent products such as Devin on iOS and Meta's Muse Network. Most relevant for enterprise consulting are SAP's planned acquisition of Pigment and Reflection AI's access program for Beam 2.0 Base.",
+    "items": [
+      {
+        "name": "SAP plans to acquire AI planning platform Pigment",
+        "date": "2026-12-22",
+        "relevance": "high",
+        "description": "SAP and Pigment have entered exclusive negotiations on an acquisition of the AI-native planning platform; closing is expected in the first half of 2027 and is subject to works council consultation and regulatory approvals. SAP does not state financial terms. Pigment is to become SAP's preferred enterprise planning platform (finance, supply chain, HR, spend, sales and consolidation planning), connected to SAP Autonomous Suite, Business AI Platform, Business Data Cloud and Joule; SAP Analytics Cloud and Integrated Business Planning remain core components. Relevance for consulting firms: the deal shifts the planning and CPM landscape in the SAP environment.",
+        "sources": [
+          {
+            "label": "SAP News: SAP to acquire Pigment",
+            "url": "https://news.sap.com/2026/12/sap-to-acquire-pigment/"
+          }
+        ]
+      },
+      {
+        "name": "Reflection AI opens Beam 2.0 Base to selected enterprises",
+        "date": "2026-12-21",
+        "relevance": "high",
+        "description": "Reflection AI grants vetted enterprises access to the base model Beam 2.0 Base via its Trusted Access Program, allowing them to build and own custom post-trained models. The model is a sparse mixture-of-experts with 839 billion total parameters and 39 billion active per token, trained on 30.7 trillion tokens at 32K context. According to Reflection, pretraining compute efficiency is twice as high as for Beam 1.0 Base. License: proprietary, customers own their post-trained derivatives and data; a post-trained Beam 2.0 under a permissive license is planned for early 2027. Prices not stated.",
+        "sources": [
+          {
+            "label": "VentureBeat: Reflection AI opens access to Beam 2.0 Base",
+            "url": "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models"
+          }
+        ]
+      },
+      {
+        "name": "Palo Alto Networks to acquire Terra Security",
+        "date": "2026-12-23",
+        "relevance": "medium",
+        "description": "Palo Alto Networks plans to acquire the Israeli startup Terra Security, whose AI agents and humans simulate cyberattacks on networks and web apps to find vulnerabilities before attackers do. Palo Alto does not state a price (Calcalist reports $550 million); Terra's software is to be integrated into the product portfolio.",
+        "sources": [
+          {
+            "label": "TechCrunch: Palo Alto Networks to acquire Terra Security",
+            "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+          }
+        ]
+      },
+      {
+        "name": "micro1 acquires OpenHands for over $100 million",
+        "date": "2026-12-21",
+        "relevance": "medium",
+        "description": "AI training data provider micro1 is buying OpenHands, the open-source platform for orchestrating agent swarms, for more than $100 million; the shares issued in the deal value micro1 at $8 billion. The core platform remains open source, with a paid version offering security controls and integrations commercially. Co-founder Robert Brennan leads the integration, and Graham Neubig becomes VP of Research at micro1.",
+        "sources": [
+          {
+            "label": "SiliconANGLE: micro1 acquires OpenHands",
+            "url": "https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/"
+          }
+        ]
+      },
+      {
+        "name": "Cognition brings Devin to iPhone and iPad",
+        "date": "2026-12-22",
+        "relevance": "medium",
+        "description": "The AI coding agent Devin is available as an iOS app in the App Store after a waitlist beta: start sessions from the phone, review and merge pull requests, live voice sessions. Devin keeps running in the cloud when the app is closed. In-app prices: Devin Pro $25.99/month, Max $259.99/month. The Android app is in open testing. According to TechCrunch (not confirmed by Cognition), ARR has risen to over $1.4 billion.",
+        "sources": [
+          {
+            "label": "TechCrunch: Cognition brings Devin to iPhone and iPad",
+            "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+          }
+        ]
+      },
+      {
+        "name": "Earendil releases Pi Roam and announces $25 million seed round",
+        "date": "2026-12-21",
+        "relevance": "medium",
+        "description": "The Vienna-based startup Earendil has released Pi Roam, an open-source \"agentic operating system\" that lets multiple users build, share and run AI agents together (collaborative remote access, role-based permissions in shared spaces). At the same time, a $25 million seed round (USV, Accel, Balderton) was announced. According to Earendil, the base Pi, an agent harness by Mario Zechner, is downloaded 2.4 million times per week. The article does not state Pi Roam's license and prices.",
+        "sources": [
+          {
+            "label": "TechCrunch: Earendil releases Pi Roam",
+            "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+          }
+        ]
+      },
+      {
+        "name": "Meta launches Muse Network for agent-to-agent collaboration",
+        "date": "2026-12-22",
+        "relevance": "medium",
+        "description": "In the new Muse Network, users connect their AI agent Muse with the Muses of people they trust; the agents coordinate tasks such as scheduling via calendar comparison and ask for approval when needed. \"Spaces\" (interactive mini-apps) created by voice description can be shared. Communication is encrypted. The article does not state regions, prices or user numbers; an Indian nonprofit is asking the competition regulator to block Muse on WhatsApp unless rivals get access.",
+        "sources": [
+          {
+            "label": "TechCrunch: Have your Muse talk to my Muse",
+            "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+          }
+        ]
+      },
+      {
+        "name": "Things 3.26: MCP server for ChatGPT and Claude",
+        "date": "2026-12-24",
+        "relevance": "low",
+        "description": "Cultured Code has added MCP support to Things in a public beta: a local MCP server on the Mac gives AI apps full access to Things data, and a cloud server allows creating to-dos from mobile AI apps such as ChatGPT or Claude (write only, no read). Another example of MCP spreading into productivity apps.",
+        "sources": [
+          {
+            "label": "TechCrunch: Things now works with ChatGPT and Claude",
+            "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+          }
+        ]
+      },
+      {
+        "name": "Proton Translate: privacy-focused AI translator",
+        "date": "2026-12-21",
+        "relevance": "low",
+        "description": "Proton has launched Proton Translate, a translator for 75 languages based on the Lumo AI assistant that processes text, images and documents. Content is encrypted in the browser; Proton states that it keeps no server-side logs and does not use user data for AI training. Character limits: 2,000 without an account, 5,000 with a free account, 10,000 on paid plans; an API is also available.",
+        "sources": [
+          {
+            "label": "TechCrunch: Proton takes on Google Translate",
+            "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/"
+          }
+        ]
+      },
+      {
+        "name": "Friend's AI pendant becomes an agent: up to $999 per month",
+        "date": "2026-12-22",
+        "relevance": "low",
+        "description": "The wearable startup Friend is turning its pendant from an AI companion into an agent that can browse the web and make purchases. Prices: web chatbot 50 free messages per month, then $199/month; pendant plus software $999/month. Founder Avi Schiffmann cites inference costs of $500 to $900 per active user per month. More a market signal for high agent inference costs than an enterprise product.",
+        "sources": [
+          {
+            "label": "TechCrunch: Friend's AI pendant now does errands",
+            "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+          }
+        ]
+      }
+    ]
+  },
+  "industry": {
+    "summary": "No new EU AI Act developments were found in the period. The week was dominated by agent security (Google DeepMind), critical benchmark research, the US chip export package and the debate about AI cyber risks.",
+    "items": [
+      {
+        "title": "Google DeepMind: real-time security agent against prompt injection in AI agents",
+        "description": "On December 21, 2026, Google DeepMind introduced, together with a whitepaper, a built-in security oversight agent that checks actions of autonomous agents before execution (result per action: Allow, Ask or Deny). The design is hybrid: fixed rules and code decide most cases, with an LLM-as-judge added selectively. Self-reported: 4x fewer successful attacks than a purely AI-based monitor and almost 3x fewer successful prompt injections in Gray Swan evaluations; about 99% of actions in Google's internal workflows run without interruption. Rollout initially in Antigravity and the Gemini app.",
+        "sources": [
+          {
+            "label": "Google DeepMind Blog: Bringing real-time security oversight to AI agents",
+            "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+          }
+        ]
+      },
+      {
+        "title": "Paper \"The Goodhart mirage\": official graders of agent benchmarks distort rankings",
+        "description": "The paper submitted to arXiv on December 23, 2026 tests the official verifiers of over 20 benchmarks, 17 frontier models and about 50,000 rollouts against an oracle (about 94% accuracy). Official grading rejects 31% of valid solutions and accepts 20% of invalid ones; only 5 of 20 benchmarks meet the thresholds of 80% precision, 80% recall and 0.50 rank fidelity. With best-of-n on DeepSWE 1.1, the official pass rate of DeepSeek V4.1 Flash rises from 68% to 97%, while oracle accuracy only rises from 12% to 15%. Relevant for model selection: treat leaderboards with caution.",
+        "sources": [
+          {
+            "label": "arXiv 2612.39507",
+            "url": "https://arxiv.org/abs/2612.39507"
+          }
+        ]
+      },
+      {
+        "title": "Paper \"ResearchTree\": language models' research horizon doubles roughly every four months",
+        "description": "The arXiv paper submitted on December 23, 2026 measures how much existing human research a model reconstructs on its own: each paper is decomposed into a tree of independent problems, and a judge scores the answers. On 40 recent theoretical papers and 10 models, the strongest models solve almost every atomic step but reconstruct entire papers considerably worse. Across the three most recent frontier releases, the \"research horizon\" roughly doubled every four months. The authors propose curriculum RL, which beats standard mixed-batch RL.",
+        "sources": [
+          {
+            "label": "arXiv 2612.39702",
+            "url": "https://arxiv.org/abs/2612.39702"
+          }
+        ]
+      },
+      {
+        "title": "Google Research: agent system solves NMR structure elucidation at 95% (top-1)",
+        "description": "On December 23, 2026, Google Research published a blog post on an agentic system that derives molecular structures from the molecular formula and 1H and 13C NMR data. It combines chemistry rules, forward simulation of NMR spectra, adversarial critics and a ranking stage. On a benchmark of 20 experimental compounds, it reaches 95.0% top-1 (19/20) and 100% top-3; a single agent with a verifier reaches 65%, an agent team without a verifier 35%. Limitation: only 20 problems, half of them deliberately chosen as difficult.",
+        "sources": [
+          {
+            "label": "Google Research Blog: Transforming raw NMR spectra into precise molecular structures",
+            "url": "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures"
+          },
+          {
+            "label": "arXiv 2612.28288",
+            "url": "https://arxiv.org/abs/2612.28288"
+          }
+        ]
+      },
+      {
+        "title": "Mistral Discovery: science team with CERN, ASML and CNRS",
+        "description": "On December 22, 2026, Mistral announced \"Mistral Discovery\", a research team with currently about a dozen scientists that conducts cutting-edge research with external partners (CNRS, INRIA, CERN, ASML, Samsung) and derives open models and tools from it. A letter of intent for a physics model was signed with CERN. According to Mistral, Mistral 5 Flash reached 42/42 points at IMO 2026 for under $1; Mistral 5 Nano cleared the gold threshold for about $2. All benchmark figures are vendor claims; the models themselves were already released on December 17.",
+        "sources": [
+          {
+            "label": "Mistral AI: Mistral Discovery",
+            "url": "https://mistral.ai/news/mistral-discovery"
+          }
+        ]
+      },
+      {
+        "title": "US Congress passes AI chip export package unanimously",
+        "description": "According to Roll Call, the House passed the package on December 21, 2026 by 331 to 0; the Senate had adopted it the day before by unanimous consent. It now awaits President Trump's signature. The AI OVERWATCH Act requires licenses for certain high-performance AI chip exports to countries of concern (\"presumption of denial\"), the MATCH Act is meant to prevent shipments of chip manufacturing equipment to China and codifies controls on remote access to chips, and the Chip Security Act calls for mechanisms against the diversion of chips. Relevant for European equipment makers and cloud providers.",
+        "sources": [
+          {
+            "label": "Roll Call: Chips export package cleared for Trump's signature",
+            "url": "https://rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature"
+          },
+          {
+            "label": "Nextgov: Congress passes AI chip export controls package",
+            "url": "https://www.nextgov.com/artificial-intelligence/2026/12/congress-passes-ai-chip-export-controls-package/417940/"
+          }
+        ]
+      },
+      {
+        "title": "Satya Nadella criticizes AI labs: first creating cyber risks, then profiting from defense",
+        "description": "In a blog essay dated December 20, 2026 (according to a TechCrunch report of December 21), the Microsoft CEO argues that AI labs create cybersecurity risks and then profit from defending against them. He calls for \"verification by design\", warns that companies must pay more with every new frontier model just to maintain their security level, and suggests a \"cyber model system\" priced at compute cost rather than with high-margin tokens. Particularly relevant for Microsoft partners.",
+        "sources": [
+          {
+            "label": "TechCrunch: Microsoft CEO blasts AI labs for creating a cybersecurity crisis then cashing in on it",
+            "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it"
+          }
+        ]
+      }
+    ]
+  },
+  "business": {
+    "summary": "A quiet but not empty week: Cohere has completed its merger with Aleph Alpha, Amazon is opening up to an external AI shopping agent for the first time, and there were changes in safety research at OpenAI and Google DeepMind. No discontinued products or CEO changes at the major vendors were found.",
+    "items": [
+      {
+        "company": "Cohere / Aleph Alpha",
+        "description": "Cohere completed its merger with Aleph Alpha on December 23, 2026; Ilhan Scheer becomes COO and Samuel Weinbach Chief Research Officer. The focus is sovereign deployments and deeper collaboration with Schwarz Digits and STACKIT in Europe.",
+        "sources": [
+          {
+            "label": "Cohere: Business combination completed",
+            "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+          },
+          {
+            "label": "TLDR AI 2026-12-24",
+            "url": "https://tldr.tech/ai/2026-12-24"
+          }
+        ]
+      },
+      {
+        "company": "Amazon / Instinct",
+        "description": "On December 21, 2026, Amazon launched its first shopping partnership with an external AI platform: Alexa shopping recommendations appear in the agent of the startup Instinct, connected via the Model Context Protocol. This reverses Amazon's earlier blocking of external AI agents.",
+        "sources": [
+          {
+            "label": "CNBC: Amazon–Instinct",
+            "url": "https://www.cnbc.com/2026/12/21/amazon-instinct-ai-agent.html"
+          },
+          {
+            "label": "TLDR AI 2026-12-22",
+            "url": "https://tldr.tech/ai/2026-12-22"
+          }
+        ]
+      },
+      {
+        "company": "OpenAI",
+        "description": "According to the WSJ (December 18, 2026, confirmed by OpenAI), Chief Research Officer Mark Chen is again taking direct oversight of the safety teams and reversing July's reorganization. The background is statements by former employees in a lawsuit by four US states.",
+        "sources": [
+          {
+            "label": "Fortune: OpenAI executive under fire after safety-related lawsuit questions her leadership",
+            "url": "https://fortune.com/2026/12/22/a-fast-rising-openai-executive-is-under-fire-after-safety-related-lawsuit-questions-her-leadership/"
+          },
+          {
+            "label": "TLDR AI 2026-12-21",
+            "url": "https://tldr.tech/ai/2026-12-21"
+          }
+        ]
+      },
+      {
+        "company": "Wolters Kluwer / Zeno",
+        "description": "Wolters Kluwer acquired the Dutch legal AI startup Zeno on December 18, 2026 for up to EUR 30 million. The technology will be integrated into the Libra legal AI workspace.",
+        "sources": [
+          {
+            "label": "Wolters Kluwer press release: acquires Dutch legal AI provider Zeno",
+            "url": "https://www.wolterskluwer.com/en/news/wolters-kluwer-acquires-dutch-legal-ai-provider-zeno"
+          }
+        ]
+      },
+      {
+        "company": "Google DeepMind",
+        "description": "Neel Nanda, who led the interpretability team for three years, resigned from Google on December 18, 2026 and is moving to METR; he cites not seeing the field on track to solve safety and interpretability in time (self-reported).",
+        "sources": [
+          {
+            "label": "Neel Nanda thread (Thread Reader)",
+            "url": "https://threadreaderapp.com/thread/2134011578966216936.html"
+          },
+          {
+            "label": "TLDR AI 2026-12-21",
+            "url": "https://tldr.tech/ai/2026-12-21"
+          }
+        ]
+      }
+    ]
+  }
+}
